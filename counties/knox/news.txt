@@ -1,6 +1,12 @@
 # Knox County, The Town Crier. Articles are separated by a line of three dashes ---
 # Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use exactly one per article): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools | Military | Miscellaneous
+# Date is the issue date, written year-month-day, like 1904-02-19.
 Title: King News, January 1922
+Category: Community Letters
+Date: 1922-01-20
 # Place: King, Knox County, Kentucky   (location to be confirmed; remove the # to show it)
 Source: Mountain Advocate (Barbourville, Ky.), January 20, 1922, page 4
 Link: https://www.loc.gov/resource/sn87060032/1922-01-20/ed-1/?sp=4&r=0.72,0.693,0.441,0.229,0
@@ -31,6 +37,8 @@ Messrs. James Shelton, Caleb Runyon, Chester Fusan and L. E. Miracle, all of Pop
 A Farmer's Boy.
 ---
 Title: Riot at a Husking Bee, January 1898
+Category: Courts and Crime
+Date: 1898-01-27
 Place: Bullskin Water, Stinking Creek, Knox County, Kentucky
 Source: Evening Bulletin (Maysville, Ky.), January 27, 1898, page 1, column 2
 Link: https://www.loc.gov/resource/sn87060190/1898-01-27/ed-1/?sp=1&r=-1.156,0.496,3.312,1.72,0
@@ -38,6 +46,8 @@ Barboursville, Ky., Jan. 27.—News reached here by Joe Branscomb that on Bullsk
 Finally the crowd proposed a duel between the two, and all parties being drunk, a pitched battle was the result, Cooper being killed. Joe Harper, a bystander, received a wound in the side, from which he died in two hours. Elmore received wounds in the arm and leg.
 ---
 Title: Bimble News, January 1922
+Category: Community Letters
+Date: 1922-01-20
 Place: Bimble, Knox County, Kentucky
 Source: Mountain Advocate (Barbourville, Ky.), January 20, 1922, page 4
 Link: https://www.loc.gov/resource/sn87060032/1922-01-20/ed-1/?sp=4
@@ -53,6 +63,8 @@ Born to Mr. and Mrs. V. A. Jordan, a girl, Axie Thelma.
 Chester Payne and Miss Nannie Morris stole a march and surprised everyone by being married the 7th. All readers will wish them a long life and extreme happiness.
 ---
 Title: Mills News, January 1922
+Category: Community Letters
+Date: 1922-01-20
 Place: Mills, Knox County, Kentucky
 Source: Mountain Advocate (Barbourville, Ky.), January 20, 1922, page 4
 Link: https://www.loc.gov/resource/sn87060032/1922-01-20/ed-1/?sp=4
@@ -68,6 +80,8 @@ Mrs. T. J. Mills and Mrs. Henry Carnes visited Mrs. John H. Mills Friday.
 Blue Bird.
 ---
 Title: Artemus News, January 1922
+Category: Community Letters
+Date: 1922-01-20
 Place: Artemus, Knox County, Kentucky
 Source: Mountain Advocate (Barbourville, Ky.), January 20, 1922, page 4 ("From Last Week")
 Link: https://www.loc.gov/resource/sn87060032/1922-01-20/ed-1/?sp=4
@@ -79,6 +93,8 @@ Judge Hammons, of Turkey Creek, was here Monday on his way to town.
 Nevt [Newt?] Biggs gave a dandy birthday party Tuesday, Jan. 3rd, and received many beautiful presents. The guests were served cake, boiled custard and candy.
 ---
 Title: Business Cards, February 1904
+Category: Business and Advertisements
+Date: 1904-02-19
 Place: Barbourville, Knox County, Kentucky
 Source: Mountain Advocate (Barbourville, Ky.), February 19, 1904, page 3
 Link: https://www.loc.gov/resource/sn87060032/1904-02-19/ed-1/?sp=3&st=image&r=0.382,0.073,0.568,0.295,0
@@ -92,6 +108,8 @@ Fhr a pice [sic, For a nice], clean Shave or neat Hair cut call on John Carmicha
 Go to Miller and Son for Coffins and Caskets. [The advertisement shows a drawing of a horse-drawn hearse.] Robes, Burial Shoes and Everything in Undertakers Goods, Trimming for Home Made Coffins, Etc., Etc. Barbourville, Kentucky.
 ---
 Title: Store Advertisements, February 1904
+Category: Business and Advertisements
+Date: 1904-02-19
 Place: Barbourville, Knox County, Kentucky
 Source: Mountain Advocate (Barbourville, Ky.), February 19, 1904, page 3
 Link: https://www.loc.gov/resource/sn87060032/1904-02-19/ed-1/?sp=3&st=image&r=0.651,0.703,0.395,0.205,0
@@ -102,18 +120,9 @@ Look Out! We have moved to the South Side of Pubile [sic, Public] Square, next d
 We carry a full line of Staple and Fancy Groceries, also Fruits and Vegetables. Our Flour is always Fresh and Reliable. We have Tobaccos, Cigars and Candie [sic, Candies] in connection with Canned Goods of all kinds.
 Phone us your order or call and examine our Stock of Clean, Fresh Goods. Faulkner Bros. Free Delivery to all parts of the town.
 ---
-Title: Store Advertisements, February 1904
-Place: Barbourville, Knox County, Kentucky
-Source: Mountain Advocate (Barbourville, Ky.), February 19, 1904, page 3
-Link: https://www.loc.gov/resource/sn87060032/1904-02-19/ed-1/?sp=3&st=image&r=0.64,1.048,0.474,0.246,0
-Remember Hignite & Childers. Carry a complete line of Ladies' and Gent's Furnishings, Hats, Shoes, Rugs, Carpets, in fact a Full Line Dry Goods.
-They have $700.00 worth of Shoes more than they want. A hint to the wise is sufficient.
-See their Bargain Counter of Hats, Shoes, Boy's and Men's Suits, Overcoats. Most anything can be bought cheaper than at any other place in town from Hignite & Chilers [sic, Childers], West Side Public Sq. Successors to Dan H. Williams.
-Look Out! We have moved to the South Side of Pubile [sic, Public] Square, next door to the L. C. Miller Corner.
-We carry a full line of Staple and Fancy Groceries, also Fruits and Vegetables. Our Flour is always Fresh and Reliable. We have Tobaccos, Cigars and Candie [sic, Candies] in connection with Canned Goods of all kinds.
-Phone us your order or call and examine our Stock of Clean, Fresh Goods. Faulkner Bros. Free Delivery to all parts of the town.
----
 Title: Local News, February 1904
+Category: Local News
+Date: 1904-02-19
 Place: Barbourville, Knox County, Kentucky
 Source: Mountain Advocate (Barbourville, Ky.), February 19, 1904, page 3
 Link: https://www.loc.gov/resource/sn87060032/1904-02-19/ed-1/?sp=3&st=image&r=0.165,0.525,0.41,0.213,0
@@ -132,6 +141,8 @@ Mrs. Frank Letcher was called to the bedside of her mother, Mrs. Lucretia Miller
 Mr. Leon Summerlin, representing the A. N. Kellogg Newspaper Co., of Cincinnati, was in this city last Wednesday and paid this office a pleasant call. Mr. Summerlin is an . . . [The rest of this item is missing; the original newspaper page is torn here.]
 ---
 Title: A. W. Hopper Advertisement, February 1904
+Category: Business and Advertisements
+Date: 1904-02-19
 Place: Barbourville, Knox County, Kentucky
 Source: Mountain Advocate (Barbourville, Ky.), February 19, 1904, page 2
 Link: https://www.loc.gov/resource/sn87060032/1904-02-19/ed-1/?sp=2&st=image&r=0.326,1.021,0.656,0.341,0
@@ -140,8 +151,11 @@ To My Customer: I have just received a new and complete stock of Undertaker's Su
 Should it be your misfortune to n[ee]d any goods of this description, please give me an opportunity of quoting you before you purchase. I have plac[ed t]his department in the hands of an experienced man, who will attend to your wants carefully.
 A. W. Hopper, Dealer in Staple & Fancy G[r]oceries, Hardware and [T]inware.
 [Letters in brackets are missing where the original page is torn and have been filled in from context.]
+[KHGN note: The Hopper name remained well known in Barbourville for generations; the Hopper Funeral Home served the community into the 1970s. This note comes from local knowledge, not from the 1904 newspaper.]
 ---
 Title: Candidates for Office, June 1904
+Category: Candidates and Elections
+Date: 1904-06-24
 Place: Knox County, Kentucky
 Source: Mountain Advocate (Barbourville, Ky.), June 24, 1904, page 2
 Link: https://www.loc.gov/resource/sn87060032/1904-06-24/ed-1/?sp=2&st=image&r=0.059,0.369,0.308,0.16,0
@@ -168,6 +182,8 @@ For Magistrate 2nd District. We are authorized to announce Nelson Gray, of Flat 
 For Magistrate 1st District. We are authorized to announce W. H. Grace, of Bailey's Switch, as a candidate for the office of Magistrate of the First District, subject to the action of the Republican Primary Nov. 12, 1904.
 ---
 Title: Livery Advertisement, June 1904
+Category: Business and Advertisements
+Date: 1904-06-24
 Place: Barbourville, Knox County, Kentucky
 Source: Mountain Advocate (Barbourville, Ky.), June 24, 1904, page 2
 Link: https://www.loc.gov/resource/sn87060032/1904-06-24/ed-1/?sp=2&st=image&r=0.634,0.843,0.308,0.16,0
