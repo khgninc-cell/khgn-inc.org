@@ -5,6 +5,10 @@
 
    news.txt  (articles, separated by a line of three dashes ---)
        Title: King News, January 1922
+       Category: Community Letters          (optional, from the KHGN list)
+       Date: 1922-01-20                     (optional, issue date)
+       Feud: White-Baker-Howard             (optional, from the KHGN feud list)
+       Event: Goebel Assassination          (optional, for major events)
        Place: King, Knox County, Kentucky   (optional)
        Source: Mountain Advocate (Barbourville, Ky.), January 20, 1922, page 4
        Link: https://www.loc.gov/resource/...
@@ -41,8 +45,8 @@
       if (line.charAt(0) === "#") { return; }
       if (/^-{3,}$/.test(line)) { if (cur) { arts.push(cur); } cur = null; return; }
       if (!line) { return; }
-      if (!cur) { cur = { title: "", place: "", source: "", link: "", paras: [] }; }
-      var m = line.match(/^(Title|Place|Source|Link):\s*(.*)$/i);
+      if (!cur) { cur = { title: "", place: "", source: "", link: "", category: "", date: "", feud: "", event: "", paras: [] }; }
+      var m = line.match(/^(Title|Place|Source|Link|Category|Date|Feud|Event):\s*(.*)$/i);
       if (m && !cur.paras.length) { cur[m[1].toLowerCase()] = m[2]; return; }
       cur.paras.push(line);
     });
@@ -95,6 +99,12 @@
       "#town-crier .tc-toc span{display:block;font-size:15px;color:#5E5242;font-weight:400}",
       "#town-crier article{scroll-margin-top:120px}",
       "#town-crier article h3{font-family:'Rye',Georgia,serif;font-weight:400;color:#221A12;font-size:25px;margin:0 0 4px}",
+      "#town-crier .tc-cat{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#3A2C20;color:#EDE0C8;border-radius:999px;padding:3px 12px;margin:0 0 8px}",
+      "#town-crier .tc-tags{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px}",
+      "#town-crier .tc-tags .tc-cat{margin:0}",
+      "#town-crier .tc-feud{background:#7A2418;color:#fff}",
+      "#town-crier .tc-event{background:#1F4E5F;color:#fff}",
+      "#town-crier .tc-toc .tc-cat{display:inline-block;font-size:12px;padding:2px 10px;margin:4px 0 0}",
       "#town-crier .tc-place{font-size:17px;font-weight:700;color:#7A3A1E;margin:0 0 2px}",
       "#town-crier .tc-src{font-size:15.5px;color:#5E5242;font-style:italic;margin:0 0 14px}",
       "#town-crier p.tc-p{font-size:19px;line-height:1.7;margin:0 0 10px;color:#221A12}",
@@ -177,6 +187,9 @@
         var li = el("li"), link = el("a"); link.href = "#" + id;
         link.appendChild(document.createTextNode(a.title));
         if (a.place) { link.appendChild(el("span", "", a.place)); }
+        if (a.category) { link.appendChild(el("span", "tc-cat", a.category)); }
+        if (a.feud) { link.appendChild(el("span", "tc-cat tc-feud", "Feud: " + a.feud)); }
+        if (a.event) { link.appendChild(el("span", "tc-cat tc-event", "Event: " + a.event)); }
         if (a.source) { link.appendChild(el("span", "", a.source)); }
         li.appendChild(link); toc.appendChild(li); a.tocItem = li;
       });
@@ -187,6 +200,13 @@
     arts.forEach(function (a) {
       var art = el("section"); art.appendChild(el("article"));
       var body = art.firstChild; body.id = a.id;
+      if (a.category || a.feud || a.event) {
+        var tags = el("p", "tc-tags");
+        if (a.category) { tags.appendChild(el("span", "tc-cat", a.category)); }
+        if (a.feud) { tags.appendChild(el("span", "tc-cat tc-feud", "Feud: " + a.feud)); }
+        if (a.event) { tags.appendChild(el("span", "tc-cat tc-event", "Event: " + a.event)); }
+        body.appendChild(tags);
+      }
       body.appendChild(hl(el("h3"), a.title));
       if (a.place) { body.appendChild(hl(el("p", "tc-place"), a.place)); }
       if (a.source) { body.appendChild(el("p", "tc-src", "From the " + a.source)); }
@@ -198,7 +218,7 @@
       var back = el("a", "", "Back to the list of articles"); back.href = arts.length ? "#tc-list" : "#town-crier"; links.appendChild(back);
       body.appendChild(links);
       wrap.appendChild(art);
-      items.push({ box: art, toc: a.tocItem, text: (a.title + " " + a.place + " " + a.paras.join(" ")).toLowerCase() });
+      items.push({ box: art, toc: a.tocItem, text: (a.title + " " + a.place + " " + a.category + " " + a.feud + " " + a.event + " " + a.paras.join(" ")).toLowerCase() });
     });
 
     if (obits.length) {
