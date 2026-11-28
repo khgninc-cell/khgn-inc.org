@@ -178,7 +178,7 @@
       status = el("p", "tc-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite"); main.appendChild(status);
     }
 
-    var used = {};
+    var used = {}, feudMarked = false;
     if (arts.length) {
       main.appendChild(el("h3", "tc-h", "In This Edition"));
       var toc = el("ul", "tc-toc"); toc.id = "tc-list";
@@ -217,6 +217,7 @@
       }
       var back = el("a", "", "Back to the list of articles"); back.href = arts.length ? "#tc-list" : "#town-crier"; links.appendChild(back);
       body.appendChild(links);
+      if (!feudMarked && /^feuds?$/i.test(a.category)) { art.id = "tc-feuds"; feudMarked = true; }
       wrap.appendChild(art);
       items.push({ box: art, toc: a.tocItem, text: (a.title + " " + a.place + " " + a.category + " " + a.feud + " " + a.event + " " + a.paras.join(" ")).toLowerCase() });
     });
@@ -359,7 +360,8 @@
    ------------------------------------------------------------------
    Adds a row of buttons under the county's tabs that jump to each
    section on the page: At a Glance, Getting Started, The Town Crier,
-   Events (when a county has them), and Neighboring Counties. A button
+   Feuds (the first feud article), Obituaries, Events (when a county
+   has them), and Neighboring Counties. A button
    only appears when its section is on the page. On larger screens the
    row stays pinned under the site menu while scrolling. A short tip
    explains how to search the page with Ctrl+F.
@@ -371,6 +373,8 @@
     { id: "about", label: "At a Glance" },
     { id: "getting-started", label: "Getting Started" },
     { id: "town-crier", label: "The Town Crier" },
+    { id: "tc-feuds", label: "Feuds" },
+    { id: "tc-obituaries", label: "Obituaries" },
     { id: "events", label: "Events" },
     { id: "neighbors", label: "Neighboring Counties" }
   ];
@@ -387,6 +391,8 @@
       ".kc-jump a[aria-current='true']{background:#D4AF6A;border-color:#D4AF6A;color:#1C140F}",
       ".kc-jump a.kc-tc{border-color:#A63D2F}",
       ".kc-jump a.kc-tc[aria-current='true']{background:#A63D2F;border-color:#A63D2F;color:#fff}",
+      ".kc-jump a.kc-feud{border-color:#7A2418}",
+      ".kc-jump a.kc-feud[aria-current='true']{background:#7A2418;border-color:#7A2418;color:#fff}",
       ".kc-find-tip{font-size:15.5px;color:#E0D0AC;margin:0 0 22px 4px}",
       ".kc-find-tip kbd{font:700 14px 'Public Sans',Arial,sans-serif;background:#EDE0C8;color:#1C140F;border-radius:5px;padding:1px 6px}",
       "body section[id],#town-crier,#town-crier article{scroll-margin-top:var(--kc-offset,150px)}"
@@ -424,6 +430,7 @@
       var li = document.createElement("li"), a = document.createElement("a");
       a.href = "#" + s.id; a.textContent = s.label;
       if (s.id === "town-crier") { a.className = "kc-tc"; }
+      if (s.id === "tc-feuds") { a.className = "kc-feud"; }
       li.appendChild(a); list.appendChild(li);
     });
     bar.hidden = found.length < 2;
