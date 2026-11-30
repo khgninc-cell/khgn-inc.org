@@ -1,0 +1,8 @@
+# Bell County ticker. One item per line: Label | Text | Link
+# The link is optional. Lines starting with # are notes and are ignored.
+June 1899 | Robert Euster and Tillie Horr married under the Jewish rite at the Palace Hotel, Knoxville; the couple will live in Pineville. | /counties/bell/#town-crier
+June 1899 | J. Clifford McCain takes charge of Middlesborough's City Steam Laundry. | /counties/bell/#town-crier
+June 1899 | Edwards House, Pineville: 150 feet from the depot, $2 per day, Uncle Dan, Manager. | /counties/bell/#town-crier
+June 1899 | The Racket Store, J. Goodfriend, Proprietor: dry goods, millinery, carpets, stoves and wall paper. | /counties/bell/#town-crier
+June 1899 | S. R. Sneed & Company, Reliable Druggists, offers Nunnally's Candies and Ice Cream Soda Water. | /counties/bell/#town-crier
+June 1899 | D. M. Sampson sentenced to life imprisonment at Pineville by a special jury. | /counties/bell/#town-crier
