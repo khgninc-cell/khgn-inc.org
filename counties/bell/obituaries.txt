@@ -1,0 +1,2 @@
+# Bell County obituaries. One entry per line: Name | Date of death | Newspaper and date | Text
+# Items at least 100 years old (public domain), proofread against the original.
