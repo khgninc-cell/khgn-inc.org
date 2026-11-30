@@ -1,0 +1,3 @@
+# Bell County photographs. Photos are separated by a line of three dashes ---
+# Photos are described and linked to the Library of Congress; no image is stored on our site.
+# Always keep the credit line.
