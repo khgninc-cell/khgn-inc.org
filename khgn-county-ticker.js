@@ -207,7 +207,7 @@
   function fromIssues(list) {
     if (!list || !list.length) { return; }
     var items = list.map(function (is) {
-      return { label: is.paper, text: is.label + " \u2014 " + is.count + (is.count === 1 ? " story" : " stories") + " transcribed", href: "#issue=" + is.key };
+      return { label: is.paper, text: is.label + " \u2014 " + (is.count ? is.count + (is.count === 1 ? " story" : " stories") + " transcribed" : "read the whole paper"), href: "#issue=" + is.key };
     });
     var old = document.querySelector(".kt-bar"); if (old && old.parentNode) { old.parentNode.removeChild(old); }
     if (shell && shell.parentNode) { shell.parentNode.removeChild(shell); }
