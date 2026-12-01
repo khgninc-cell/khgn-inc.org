@@ -1,0 +1,38 @@
+# Knox County, stories from OTHER newspapers (not the Mountain Advocate). Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use exactly one per article): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools | Military | Miscellaneous
+# Date is the issue date, written year-month-day, like 1904-02-19.
+Title: Riot at a Husking Bee, January 1898
+Category: Courts and Crime
+Date: 1898-01-27
+Place: Bullskin Water, Stinking Creek, Knox County, Kentucky
+Source: Evening Bulletin (Maysville, Ky.), January 27, 1898, page 1, column 2
+Link: https://www.loc.gov/resource/sn87060190/1898-01-27/ed-1/?sp=1&r=-1.156,0.496,3.312,1.72,0
+Barboursville, Ky., Jan. 27.—News reached here by Joe Branscomb that on Bullskin Water, Stinking creek, this county, at a cornhusking at the home of George Hawkins, James Cooper and Brad Elmore got into a dispute as to which was the favorite with Miss Maud Garrett, with whom both had been keeping company.
+Finally the crowd proposed a duel between the two, and all parties being drunk, a pitched battle was the result, Cooper being killed. Joe Harper, a bystander, received a wound in the side, from which he died in two hours. Elmore received wounds in the arm and leg.
+---
+Title: A. P. Story of Feud Fight on Train, May 1922
+Category: Feuds
+Date: 1922-05-10
+Feud: White-Bailey
+Event: Held for Safekeeping
+Place: Versailles, Woodford County, Kentucky
+Source: Richmond Daily Register (Richmond, Madison County, Ky.), May 10, 1922, page 1
+Link: https://www.loc.gov/resource/sn86069168/1922-05-10/ed-1/?sp=1&q=Feud&r=0.548,0.138,0.195,0.101,0
+The Associated Press story of the feud fight on the train said:
+Versailles, Ky., May 10—The Bailey-White mountain feud came to the blue grass Tuesday. There were no casualties except a water cooler and a few bullet holes in a passenger car on the Louisville and Nashville railroad.
+Jim Bailey, of Knox county, however, was placed in the Jessamine county jail at Nicholasville charged with shooting at William and John White and the latter two are free on bonds of $500 each on charges of shooting at Bailey. Bailey was released on bond later in the day.
+The shooting occurred on the Frankfort-Beattyville train at the Versailles station, just as the train was pulling out.
+The White brothers, sons of Beverley D. White, who was shot and killed on April 7, 1921, at Heidrick's Station in Knox county by John Bailey, their mother and sister were enroute to London to attend a law suit.
+They placed the women in one of the rear coaches and started into the smoking car. Just as they entered the car, according to the story told by the Whites, they noticed a man slouch down in a seat and start to draw a gun. Some one shouted, "look out boys, there's Bailey. He's going to shoot you." At this William White crouched and a bullet went over his head and struck a water cooler.
+Bailey fired only once. He then jumped to his feet and ran out of the coach through a front door. The White brothers fired two or three shots at him. One shot passed through the clothing of a negro woman in the colored coach, it was said.
+Bailey jumped off the train and started east along the track. The train crew stopped and backed into the station where the Whites disembarked and went to the office of Sheriff Frank Bohannon and surrendered. A posse composed of Deputy Sheriff James Lewis and W. B. Cogar, chief of police A. B. Dawson, Captain I. W. Steele and George W. White followed Bailey along the railroad tracks and captured him. He was at once taken to Nicholasville for safekeeping.
+The Bailey-White feud has been of many years' duration and has cost perhaps a dozen lives. A quarter century ago Beverley D. White, who had been sheriff of Clay county during the height of feudal fighting in that section, moved to the blue grass in order that he might bring up his children away from the feud. He retained his business interests in the mountains, while maintaining his home in the edge of this city.
+In April 1921, Mr. White was in Rochester, Minn., in a hospital. After undergoing an operation he returned to Kentucky, but went to Clay county to look after his business interests. On the way back he encountered John Bailey at Heidrick's Station. Bailey, a mere youth, shot White to death and later was sentenced to life imprisonment by a jury in the Mt. Vernon circuit court.
+Jim Bailey, who was implicated in Tuesday's shooting, is a brother of John. He had been to Frankfort on business and was on his way home.
+Bailey Gives Bond
+Nicholasville, Ky., May 10—James Bailey, of Knox county, a member of the White-Bailey clan, who was lodged in jail here about noon Tuesday on a charge of firing at Will and John White, wase [sic, was] released Tuesday afternoon on bond when he was brought before Judge Scott. While Bailey was confined in jail here, he was heavily guarded by Jessamine county officials and special deputies. He was accompanied by his attorney Maury Smith, of Lexington.
+---
