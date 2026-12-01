@@ -359,9 +359,9 @@
    KHGN, Inc. — "On this page" jump bar for County Hubs
    ------------------------------------------------------------------
    Adds a row of buttons under the county's tabs that jump to each
-   section on the page: At a Glance, Getting Started, The Town Crier,
-   Feuds (the first feud article), Obituaries, Events (when a county
-   has them), and Neighboring Counties. A button
+   section on the page: At a Glance, Getting Started, Photographs,
+   The Town Crier, Feuds (the first feud article), Obituaries, Events
+   (when a county has them), and Neighboring Counties. A button
    only appears when its section is on the page. On larger screens the
    row stays pinned under the site menu while scrolling. A short tip
    explains how to search the page with Ctrl+F.
@@ -372,6 +372,7 @@
   var SECTIONS = [
     { id: "about", label: "At a Glance" },
     { id: "getting-started", label: "Getting Started" },
+    { id: "photos", label: "Photographs" },
     { id: "town-crier", label: "The Town Crier" },
     { id: "tc-feuds", label: "Feuds" },
     { id: "tc-obituaries", label: "Obituaries" },
@@ -478,6 +479,106 @@
     }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
     window.addEventListener("resize", offsets);
     if (location.hash) { setTimeout(function () { var t = document.getElementById(location.hash.slice(1)); if (t) { t.scrollIntoView(); } }, 400); }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
+})();
+
+/* ==================================================================
+   KHGN, Inc. — County photographs
+   ------------------------------------------------------------------
+   Each county page may read photos.txt in its own folder. Photos are
+   separated by a line of three dashes ---  Lines starting with # are
+   notes and are ignored.
+
+       Title: Noah Garland with his sons and some of their families
+       Image: photos/garland-family-1940.jpg   (optional: leave this line out
+                                                to describe and link only)
+       Description: What the picture shows, for readers who cannot see it.
+       Place: Near Barbourville, Knox County, Kentucky
+       Date: November 1940
+       Credit: Marion Post Wolcott, photographer. Library of Congress, ...
+       Link: https://www.loc.gov/item/2017805740/
+       ---
+
+   Use only pictures that are free to use, such as Library of Congress
+   items marked "No known restrictions," and always give the credit line.
+   When the file has entries, a "Photographs" section appears above The
+   Town Crier, with a "Photographs" button in the On this page bar.
+   ================================================================== */
+(function () {
+  "use strict";
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } return e; }
+  function parse(text) {
+    var out = [], cur = null;
+    (text || "").split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim();
+      if (!line || line.charAt(0) === "#") { return; }
+      if (/^-{3,}$/.test(line)) { if (cur) { out.push(cur); } cur = null; return; }
+      var m = line.match(/^(Title|Image|Description|Place|Date|Credit|Link):\s*(.*)$/i);
+      if (!m) { return; }
+      if (!cur) { cur = {}; }
+      cur[m[1].toLowerCase()] = m[2];
+    });
+    if (cur) { out.push(cur); }
+    return out.filter(function (p) { return p.description && (p.image || /^https?:\/\//i.test(p.link || "")); });
+  }
+  function addStyle() {
+    var css = [
+      "#photos h2{margin-top:0}",
+      "#photos .kc-photo{margin:0 0 28px;padding:0 0 22px;border-bottom:1px solid #D8C7A3}",
+      "#photos .kc-photo:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}",
+      "#photos .kc-photo img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#1C140F;border-radius:8px;border:1px solid #4A392A}",
+      "#photos .kc-photo h3{font-family:'Rye',Georgia,serif;font-weight:400;color:#221A12;font-size:22px;margin:14px 0 4px}",
+      "#photos .kc-photo .kc-pmeta{font-size:16px;font-weight:700;color:#7A3A1E;margin:0 0 8px}",
+      "#photos .kc-photo .kc-pdesc{font-size:18px;line-height:1.65;color:#221A12;margin:0 0 8px}",
+      "#photos .kc-photo .kc-pcredit{font-size:15px;font-style:italic;color:#5E5242;margin:0 0 8px}",
+      "#photos .kc-photo .kc-plink{font-size:17px}",
+      "#photos .kc-photo-text{border-left:5px solid #B08D57;padding-left:16px}",
+      "#photos .kc-plabel{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#3A2C20;color:#EDE0C8;border-radius:999px;padding:3px 12px;margin:0}",
+      "#photos .kc-photo-text h3{margin-top:8px}"
+    ].join("");
+    var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
+  }
+  function build(photos) {
+    addStyle();
+    var sec = el("section"); sec.id = "photos";
+    sec.appendChild(el("h2", "", "Photographs"));
+    photos.forEach(function (p) {
+      var fig = el("figure", "kc-photo");
+      var img = null;
+      if (p.image) { img = el("img"); img.src = p.image; img.alt = p.description; img.loading = "lazy"; img.decoding = "async"; }
+      if (!img) { fig.className = "kc-photo kc-photo-text"; }
+      else if (/^https?:\/\//i.test(p.link || "")) {
+        var a = el("a"); a.href = p.link; a.target = "_blank"; a.rel = "noopener";
+        a.setAttribute("aria-label", (p.title || "Photograph") + ", at the original source (opens in a new tab)");
+        a.appendChild(img); fig.appendChild(a);
+      } else { fig.appendChild(img); }
+      if (!img) { fig.appendChild(el("p", "kc-plabel", "Photograph")); }
+      var cap = el("figcaption");
+      if (p.title) { cap.appendChild(el("h3", "", p.title)); }
+      var meta = [p.place, p.date].filter(Boolean).join(" · ");
+      if (meta) { cap.appendChild(el("p", "kc-pmeta", meta)); }
+      cap.appendChild(el("p", "kc-pdesc", p.description));
+      if (p.credit) { cap.appendChild(el("p", "kc-pcredit", "Credit: " + p.credit)); }
+      if (/^https?:\/\//i.test(p.link || "")) {
+        var l = el("a", "kc-plink", img ? "See the original at the Library of Congress" : "View the photograph at the Library of Congress"); l.href = p.link; l.target = "_blank"; l.rel = "noopener";
+        if (!/loc\.gov/i.test(p.link)) { l.textContent = img ? "See the original" : "View the photograph"; }
+        var lp = el("p"); lp.appendChild(l); cap.appendChild(lp);
+      }
+      fig.appendChild(cap);
+      sec.appendChild(fig);
+    });
+    var crier = document.getElementById("town-crier"), note = document.querySelector("body > .small-note");
+    if (crier) { crier.parentNode.insertBefore(sec, crier); }
+    else if (note) { note.parentNode.insertBefore(sec, note); }
+    else { document.body.appendChild(sec); }
+    if (location.hash === "#photos") { sec.scrollIntoView(); }
+  }
+  function init() {
+    if (!document.body.hasAttribute("data-county-ticker") || window.KHGN_PHOTOS) { return; }
+    window.KHGN_PHOTOS = true;
+    fetch("photos.txt", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; })
+      .then(function (t) { var p = parse(t); if (p.length) { build(p); } });
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();
