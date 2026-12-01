@@ -15,6 +15,12 @@
    The title stays fixed and highlighted at the start of the ticker,
    like a news channel. Without a Title line, the county name is used.
 
+   ISSUES: on a county page with Town Crier stories, the ticker lists
+   each newspaper issue that has stories (name and date), read
+   automatically from news.txt. Clicking one chooses that issue in
+   The Town Crier. ticker.txt is then used only for its Title line,
+   and as a fallback for counties with no stories yet.
+
    The items crawl slowly from right to left. The crawl pauses when the
    mouse is over it or a link has keyboard focus, and the pause button
    stops it. Visitors whose device asks for reduced motion see one item
@@ -197,6 +203,18 @@
     updateToggle(); schedule();
   }
 
+  var fileTitle = "";
+  function fromIssues(list) {
+    if (!list || !list.length) { return; }
+    var items = list.map(function (is) {
+      return { label: is.paper, text: is.label + " \u2014 " + is.count + (is.count === 1 ? " story" : " stories") + " transcribed", href: "#issue=" + is.key };
+    });
+    var old = document.querySelector(".kt-bar"); if (old && old.parentNode) { old.parentNode.removeChild(old); }
+    if (shell && shell.parentNode) { shell.parentNode.removeChild(shell); }
+    build(items, "", fileTitle || "Read the Old Newspapers");
+  }
+  document.addEventListener("khgn:issues", function (e) { fromIssues(e.detail); });
+
   function init() {
     shell = makeShell();
     var holder = document.querySelector("[data-county-ticker]");
@@ -205,6 +223,8 @@
     var first = countyFile ? load(countyFile) : Promise.resolve("");
     first.then(function (t) {
       var items = parse(t);
+      fileTitle = items.title || "";
+      if (window.KHGN_ISSUES && window.KHGN_ISSUES.length) { fromIssues(window.KHGN_ISSUES); return; }
       if (items.length) { build(items, countyLabel + ":", items.title); return; }
       load(STATEWIDE).then(function (s) {
         var list = parse(s);
