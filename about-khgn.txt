@@ -1,0 +1,9 @@
+# About panel for every County Hub. Edit here once; all hubs update.
+# The "Short:" line is the line shown under each county's name.
+Short: Independent of local historical and genealogical societies.
+## About KHGN, Inc.
+KHGN, Inc. (Kentucky History and Genealogy Network, Inc.) is a 501(c)(3) nonprofit. It is independent of, and not affiliated with, any county historical or genealogical society. We encourage you to support your local society.
+
+Our research is free. Volunteers transcribe items from public records and newspapers at least 100 years old, list the source for each one, and link to the original wherever we can.
+
+Some content on this site is prepared with the help of AI, with human review and approval.
