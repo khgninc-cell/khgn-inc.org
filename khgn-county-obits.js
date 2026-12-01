@@ -36,6 +36,12 @@
    so a Facebook post can open the hub with that issue already chosen.
    The county ticker lists these issues automatically.
 
+   WHOLE-PAPER WORDING: a line at the top of news.txt reading
+       Town Crier style: whole paper
+   switches that county to wording that invites visitors to read each
+   whole newspaper, page by page. Counties without it keep the
+   standard wording.
+
    OTHER NEWSPAPERS: news.txt holds stories from the county's own
    newspaper(s). Clippings from outside papers go in other-news.txt, in
    the same format. Those are shown together under "Stories from Other
@@ -55,11 +61,13 @@
   }
 
   function normPaper(n) { return (n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  var wholePaper = false;
   function parseNews(text) {
     var arts = [], cur = null;
     (text || "").split(/\r?\n/).forEach(function (raw) {
       var line = raw.trim();
       if (line.charAt(0) === "#") { return; }
+      if (/^town crier style:\s*whole paper\s*$/i.test(line) && (!cur || (!cur.title && !cur.paras.length))) { wholePaper = true; return; }
       if (/^-{3,}$/.test(line)) { if (cur) { arts.push(cur); } cur = null; return; }
       if (!line) { return; }
       if (!cur) { cur = { title: "", place: "", source: "", link: "", category: "", date: "", feud: "", event: "", paras: [] }; }
@@ -157,7 +165,10 @@
       "#town-crier .tc-obits .tc-date{display:block;font-size:15px;color:#5E5242}",
       "#town-crier .tc-obits .tc-osrc{display:block;font-size:15px;color:#6B5A42;font-style:italic}",
       "#town-crier .tc-issues{background:#1C140F;border:2px solid #B08D57;border-radius:12px;padding:16px 18px;margin:0 0 18px;color:#EDE0C8}",
-      "#town-crier .tc-howto{margin:0 0 10px;font-size:18px;color:#EDE0C8}",
+      "#town-crier .tc-howto{margin:0 0 10px;font-size:18px;color:#EDE0C8;line-height:1.55}",
+      "#town-crier .tc-howto-h{margin:0 0 8px;font-family:'Rye',Georgia,serif;font-size:23px;color:#F6D57A}",
+      "#town-crier .tc-howto-i{font-style:italic;color:#E0D0AC}",
+      "#town-crier .tc-opens{flex-basis:100%;margin:2px 0 0;font-size:15px;color:#E0D0AC}",
       "#town-crier .tc-tocwrap{margin:0 0 18px}",
       "#town-crier .tc-tocwrap>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 0}",
       "#town-crier .tc-tocwrap>summary::-webkit-details-marker{display:none}",
@@ -254,7 +265,14 @@
       if (otherCount) {
         var og = el("option", "", "Stories from Other Newspapers (" + otherCount + (otherCount === 1 ? " item)" : " items)")); og.value = OTHER; issueSel.appendChild(og);
       }
-      issueBox.appendChild(el("p", "tc-howto", "Pick a newspaper issue, or search for a name below."));
+      if (wholePaper) {
+        issueBox.appendChild(el("p", "tc-howto-h", "Read the old newspapers, one whole issue at a time."));
+        issueBox.appendChild(el("p", "tc-howto", "Pick an issue to see the stories our volunteers transcribed from it, then turn every page of the original at the Library of Congress, just as your ancestors read it the day it came off the press."));
+        issueBox.appendChild(el("p", "tc-howto tc-howto-i", "Looking for a person? Search for a name below."));
+        ilab.textContent = "Choose a newspaper to read";
+      } else {
+        issueBox.appendChild(el("p", "tc-howto", "Pick a newspaper issue, or search for a name below."));
+      }
       issueBox.appendChild(ilab); issueBox.appendChild(issueSel);
       issueHead = el("div", "tc-issue-head"); issueHead.id = "tc-issue-head"; issueHead.hidden = true;
       issueBox.appendChild(issueHead);
@@ -403,12 +421,13 @@
           issueHead.appendChild(el("h3", "", is.paper + ", " + niceDate(is.date)));
           var btns = el("div", "tc-issue-btns");
           if (is.links) {
-            var rd = el("a", "tc-read", "Read the whole paper at the Library of Congress"); rd.href = is.links.read; rd.target = "_blank"; rd.rel = "noopener"; btns.appendChild(rd);
+            var rd = el("a", "tc-read", wholePaper ? "Read this whole newspaper, page by page" : "Read the whole paper at the Library of Congress"); rd.href = is.links.read; rd.target = "_blank"; rd.rel = "noopener"; btns.appendChild(rd);
             var bw = el("a", "tc-browse", "Browse every issue of this paper"); bw.href = is.links.browse; bw.target = "_blank"; bw.rel = "noopener"; btns.appendChild(bw);
           }
           var ab = el("button", "tc-allbtn", "Show all issues"); ab.type = "button";
           ab.addEventListener("click", function () { selectIssue("", false); if (issueSel) { issueSel.focus(); } });
           btns.appendChild(ab);
+          if (wholePaper && is.links) { btns.appendChild(el("p", "tc-opens", "Opens at the Library of Congress, where you can zoom in and turn the pages.")); }
           issueHead.appendChild(btns);
         }
       }
