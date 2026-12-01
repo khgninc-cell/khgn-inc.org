@@ -1,0 +1,7 @@
+# Knox County newspaper issues. One Library of Congress front-page link per line.
+# Order doesn't matter; the hub sorts them by date. Lines starting with # are notes.
+# Issues with transcribed stories show them; issues without show "read the whole paper."
+https://www.loc.gov/resource/sn87060032/1904-02-19/ed-1/?sp=1
+https://www.loc.gov/resource/sn87060032/1904-06-24/ed-1/?sp=1
+https://www.loc.gov/resource/sn87060032/1921-06-10/ed-1/?sp=1
+https://www.loc.gov/resource/sn87060032/1922-01-20/ed-1/?sp=1
