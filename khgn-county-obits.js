@@ -36,6 +36,16 @@
    so a Facebook post can open the hub with that issue already chosen.
    The county ticker lists these issues automatically.
 
+   EXTRA ISSUES (issues.txt): to let visitors read issues that have no
+   transcribed stories yet, list each issue's front-page link from the
+   Library of Congress, one per line, for example:
+       https://www.loc.gov/resource/sn87060032/1921-06-17/ed-1/?sp=1
+   The newspaper's name is taken from stories from the same paper; for
+   a paper with no stories yet, add it after a bar:
+       https://www.loc.gov/resource/sn87060032/1921-06-17/ed-1/?sp=1 | Mountain Advocate
+   Links copied from the Library of Congress issue list (loc.gov/item/...)
+   work too. These issues join the ticker and the issue list in date order.
+
    WHOLE-PAPER WORDING: a line at the top of news.txt reading
        Town Crier style: whole paper
    switches that county to wording that invites visitors to read each
@@ -105,7 +115,7 @@
   function issueKeyOf(paper, iso) { return iso + "-" + paper.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
   function fullPaperLink(link) {
     var m = (link || "").match(/^(https?:\/\/www\.loc\.gov\/resource\/([^\/]+)\/\d{4}-\d{2}-\d{2}\/ed-\d+\/)/i);
-    return m ? { read: m[1] + "?sp=1", browse: "https://www.loc.gov/item/" + m[2] + "/" } : null;
+    return m ? { read: m[1] + "?sp=1", browse: "https://www.loc.gov/item/" + m[2] + "/?st=calendar" } : null;
   }
 
   function countyInfo() {
@@ -199,7 +209,20 @@
   var searchable = [];
   function hl(node, text) { node.setAttribute("data-raw", text); node.textContent = text; searchable.push(node); return node; }
 
-  function build(arts, obits) {
+  function parseIssues(text) {
+    var out = [];
+    (text || "").split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim();
+      if (!line || line.charAt(0) === "#") { return; }
+      var parts = line.split("|"), url = parts[0].trim(), name = (parts[1] || "").trim();
+      var m = url.match(/loc\.gov\/(?:resource|item)\/([^\/]+)\/(\d{4}-\d{2}-\d{2})\/ed-(\d+)/i);
+      if (m) { out.push({ lccn: m[1].toLowerCase(), date: m[2], ed: m[3], name: name }); }
+    });
+    return out;
+  }
+
+  function build(arts, obits, extra) {
+    extra = extra || [];
     addStyle();
     var info = countyInfo();
     var wrap = el("div"); wrap.id = "town-crier";
@@ -247,6 +270,16 @@
       if (op && homePapers.indexOf(normPaper(op)) !== -1) { o.issue = noteIssue(op, dateOf("", o.source), ""); }
       else { o.issue = op ? noteOther() : ""; }
     });
+    /* issues listed in issues.txt (whole papers, with or without stories) */
+    var lccnName = {};
+    arts.forEach(function (a) { if (!a.other) { var m = (a.link || "").match(/loc\.gov\/resource\/([^\/]+)\//i); if (m && !lccnName[m[1].toLowerCase()]) { lccnName[m[1].toLowerCase()] = paperOf(a.source); } } });
+    extra.forEach(function (x) {
+      var paper = lccnName[x.lccn] || x.name || "Newspaper";
+      var key = issueKeyOf(paper, x.date);
+      var base = "https://www.loc.gov/resource/" + x.lccn + "/" + x.date + "/ed-" + x.ed + "/";
+      if (!issues[key]) { issues[key] = { key: key, paper: paper, date: x.date, count: 0, links: null }; issueOrder.push(key); }
+      if (!issues[key].links) { issues[key].links = { read: base + "?sp=1", browse: "https://www.loc.gov/item/" + x.lccn + "/?st=calendar" }; }
+    });
     issueOrder.sort(function (x, y) { return issues[x].date < issues[y].date ? -1 : issues[x].date > issues[y].date ? 1 : issues[x].paper < issues[y].paper ? -1 : 1; });
 
     var selIssue = "", selCat = "", issueBox = null, issueSel = null, issueHead = null, chipBox = null, tocHead = null;
@@ -259,7 +292,7 @@
       issueOrder.forEach(function (k) {
         var is = issues[k], yr = is.date.slice(0, 4);
         if (!groups[yr]) { groups[yr] = el("optgroup"); groups[yr].label = yr; issueSel.appendChild(groups[yr]); }
-        var op = el("option", "", is.paper + ", " + niceDate(is.date) + " (" + is.count + (is.count === 1 ? " item)" : " items)"));
+        var op = el("option", "", is.paper + ", " + niceDate(is.date) + (is.count ? " (" + is.count + (is.count === 1 ? " item)" : " items)") : " (whole paper)"));
         op.value = k; groups[yr].appendChild(op);
       });
       if (otherCount) {
@@ -422,13 +455,14 @@
           var btns = el("div", "tc-issue-btns");
           if (is.links) {
             var rd = el("a", "tc-read", wholePaper ? "Read this whole newspaper, page by page" : "Read the whole paper at the Library of Congress"); rd.href = is.links.read; rd.target = "_blank"; rd.rel = "noopener"; btns.appendChild(rd);
-            var bw = el("a", "tc-browse", "Browse every issue of this paper"); bw.href = is.links.browse; bw.target = "_blank"; bw.rel = "noopener"; btns.appendChild(bw);
+            var bw = el("a", "tc-browse", "Browse every issue on a calendar"); bw.href = is.links.browse; bw.target = "_blank"; bw.rel = "noopener"; btns.appendChild(bw);
           }
           var ab = el("button", "tc-allbtn", "Show all issues"); ab.type = "button";
           ab.addEventListener("click", function () { selectIssue("", false); if (issueSel) { issueSel.focus(); } });
           btns.appendChild(ab);
           if (wholePaper && is.links) { btns.appendChild(el("p", "tc-opens", "Opens at the Library of Congress, where you can zoom in and turn the pages.")); }
           issueHead.appendChild(btns);
+          if (!is.count) { issueHead.appendChild(el("p", "tc-howto tc-howto-i", "Our volunteers have not transcribed stories from this issue yet. Use the button above to read the whole newspaper.")); }
         }
       }
       setTocHead(key);
@@ -515,10 +549,10 @@
     window.KHGN_TOWN_CRIER = true;
     var obitBox = document.getElementById("obituaries");
     var obitSrc = (obitBox && obitBox.getAttribute("data-src")) || "obituaries.txt";
-    Promise.all([getText("news.txt"), getText(obitSrc), getText("other-news.txt")]).then(function (r) {
+    Promise.all([getText("news.txt"), getText(obitSrc), getText("other-news.txt"), getText("issues.txt")]).then(function (r) {
       var others = parseNews(r[2]); others.forEach(function (a) { a.other = true; });
-      var arts = parseNews(r[0]).concat(others), obits = parseObits(r[1]);
-      if (arts.length || obits.length) { build(arts, obits); }
+      var arts = parseNews(r[0]).concat(others), obits = parseObits(r[1]), extra = parseIssues(r[3]);
+      if (arts.length || obits.length || extra.length) { build(arts, obits, extra); }
     });
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
