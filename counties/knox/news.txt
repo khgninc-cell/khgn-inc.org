@@ -4,6 +4,7 @@
 #   Candidates and Elections | Obituaries and Deaths | Marriages | Births | Courts and Crime | Feuds | Churches |
 #   Schools | Military | Miscellaneous
 # Date is the issue date, written year-month-day, like 1904-02-19.
+Town Crier style: whole paper
 Title: King News, January 1922
 Category: Community Letters
 Date: 1922-01-20
