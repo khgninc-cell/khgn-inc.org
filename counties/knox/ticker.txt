@@ -1,0 +1,8 @@
+# Knox County ticker. One item per line: Label | Text | Link
+# The link is optional. Lines starting with # are notes and are ignored.
+Mountain Advocate, Feb. 19, 1904 | Read the whole paper as Barbourville did: shop ads, business cards and local news. | https://www.loc.gov/resource/sn87060032/1904-02-19/ed-1/?sp=1
+Mountain Advocate, June 24, 1904 | Twenty candidates for county office, a livery stable ad and more. Read the full issue. | https://www.loc.gov/resource/sn87060032/1904-06-24/ed-1/?sp=1
+Mountain Advocate, June 10, 1921 | Front page to back, including the obituary of Union veteran Larkin Hubbard of Hammons. | https://www.loc.gov/resource/sn87060032/1921-06-10/ed-1/?sp=1
+Mountain Advocate, Jan. 20, 1922 | News from King, Bimble, Mills and Artemus. Read the whole issue. | https://www.loc.gov/resource/sn87060032/1922-01-20/ed-1/?sp=1
+Town Crier | A feud fight on a train: the White-Bailey feud reaches the Versailles depot, May 1922. | /counties/knox/#town-crier
+Photographs | Noah Garland with his sons and their families, near Barbourville, November 1940. | /counties/knox/#photos
