@@ -1,5 +1,6 @@
 # Bell County ticker. One item per line: Label | Text | Link
 # The link is optional. Lines starting with # are notes and are ignored.
+Middlesborough News, June 17, 1899 | Weddings, shootings, steam laundries and straw hats. Read the whole paper as Middlesboro did. | https://www.loc.gov/resource/sn86069452/1899-06-17/ed-1/?sp=1
 June 1899 | Robert Euster and Tillie Horr married under the Jewish rite at the Palace Hotel, Knoxville; the couple will live in Pineville. | /counties/bell/#town-crier
 June 1899 | J. Clifford McCain takes charge of Middlesborough's City Steam Laundry. | /counties/bell/#town-crier
 June 1899 | Edwards House, Pineville: 150 feet from the depot, $2 per day, Uncle Dan, Manager. | /counties/bell/#town-crier
