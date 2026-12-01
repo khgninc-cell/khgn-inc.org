@@ -9,6 +9,16 @@
    The link is optional. Lines starting with # are notes and are ignored.
    Example:
        100 Years Ago | The Mountain Advocate reports a new bridge. |
+
+   OPTIONAL TITLE (one line anywhere in the file):
+       Title: Read the Old Newspapers
+   The title stays fixed and highlighted at the start of the ticker,
+   like a news channel. Without a Title line, the county name is used.
+
+   The items crawl slowly from right to left. The crawl pauses when the
+   mouse is over it or a link has keyboard focus, and the pause button
+   stops it. Visitors whose device asks for reduced motion see one item
+   at a time instead, with Previous and Next buttons.
    ================================================================== */
 (function () {
   "use strict";
@@ -31,14 +41,28 @@
     ".kt-btn:hover{border-color:#D4AF6A}",
     ".kt-btn:focus-visible{outline:3px solid #D4AF6A;outline-offset:2px}",
     "@media (max-width:700px){.kt-label{display:none}.kt-inner{min-height:66px}.kt-text{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}",
-    "@media (prefers-reduced-motion:reduce){.kt-item{transition:none}}"
+    "@media (prefers-reduced-motion:reduce){.kt-item{transition:none}}",
+    ".kt-title{flex-shrink:0;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#A63D2F;color:#FFF6E6;padding:7px 12px;border-radius:6px;white-space:nowrap;box-shadow:0 0 0 2px #D4AF6A inset}",
+    ".kt-crawl{flex:1 1 auto;min-width:0;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%)}",
+    ".kt-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:kt-crawl var(--kt-dur,60s) linear infinite}",
+    ".kt-crawl.kt-paused .kt-track{animation-play-state:paused}",
+    ".kt-track .kt-item{display:inline-flex;flex-shrink:0;padding-right:34px}",
+    ".kt-track .kt-text{overflow:visible;text-overflow:clip;white-space:nowrap;font-size:17px}",
+    ".kt-track .kt-item:after{content:'\\2022';color:#D4AF6A;margin-left:34px;font-size:18px}",
+    "@keyframes kt-crawl{from{transform:translateX(0)}to{transform:translateX(-50%)}}",
+    ".kt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
+    "@media (max-width:700px){.kt-title{font-size:12px;padding:5px 8px;white-space:normal;max-width:38%}.kt-track .kt-text{font-size:16px}}"
   ].join("");
+  var PIXELS_PER_SECOND = 45;
 
   function parse(text) {
     var items = [];
+    items.title = "";
     (text || "").split(/\r?\n/).forEach(function (line) {
       line = line.trim();
       if (!line || line.charAt(0) === "#") { return; }
+      var tm = line.match(/^title:\s*(.+)$/i);
+      if (tm && line.indexOf("|") === -1) { items.title = tm[1].trim(); return; }
       var parts = line.split("|").map(function (p) { return p.trim(); });
       if (parts.length < 2 || !parts[1]) { return; }
       var href = parts[2] || "";
@@ -65,15 +89,66 @@
     nav.appendChild(bar);
     return bar;
   }
-  function build(items, labelText) {
+  function makeItem(it, hidden) {
+    var node = document.createElement(it.href ? "a" : "div");
+    node.className = "kt-item";
+    if (it.href) { node.href = it.href; if (/^https?:/i.test(it.href)) { node.target = "_blank"; node.rel = "noopener"; } }
+    if (hidden && it.href) { node.tabIndex = -1; }
+    var tag = document.createElement("span"); tag.className = "kt-tag"; tag.textContent = it.label || "News";
+    var tx = document.createElement("span"); tx.className = "kt-text"; tx.textContent = it.text;
+    node.appendChild(tag); node.appendChild(tx);
+    return node;
+  }
+
+  function buildCrawl(items, titleText) {
+    var nav = document.querySelector(".site-nav");
+    var bar = document.createElement("div"); bar.className = "kt-bar";
+    bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "News ticker: " + titleText);
+    var inner = document.createElement("div"); inner.className = "kt-inner";
+    var title = document.createElement("span"); title.className = "kt-title"; title.textContent = titleText;
+    var crawl = document.createElement("div"); crawl.className = "kt-crawl";
+    var track = document.createElement("div"); track.className = "kt-track";
+    var copyA = document.createElement("div"); copyA.style.display = "inline-flex";
+    var copyB = document.createElement("div"); copyB.style.display = "inline-flex"; copyB.setAttribute("aria-hidden", "true");
+    items.forEach(function (it) { copyA.appendChild(makeItem(it, false)); copyB.appendChild(makeItem(it, true)); });
+    track.appendChild(copyA); track.appendChild(copyB); crawl.appendChild(track);
+    var ctrls = document.createElement("div"); ctrls.className = "kt-ctrls";
+    var toggle = document.createElement("button"); toggle.type = "button"; toggle.className = "kt-btn";
+    ctrls.appendChild(toggle);
+    inner.appendChild(title); inner.appendChild(crawl); inner.appendChild(ctrls);
+    bar.appendChild(inner); nav.appendChild(bar);
+
+    var playing = true, hovering = false;
+    function apply() {
+      crawl.classList.toggle("kt-paused", !playing || hovering);
+      toggle.textContent = playing ? "\u275A\u275A" : "\u25B6";
+      toggle.setAttribute("aria-label", playing ? "Pause ticker" : "Play ticker");
+    }
+    function setSpeed() {
+      var w = copyA.getBoundingClientRect().width;
+      if (w > 0) { track.style.setProperty("--kt-dur", Math.max(20, Math.round(w / PIXELS_PER_SECOND)) + "s"); }
+    }
+    toggle.addEventListener("click", function () { playing = !playing; apply(); });
+    crawl.addEventListener("mouseenter", function () { hovering = true; apply(); });
+    crawl.addEventListener("mouseleave", function () { hovering = false; apply(); });
+    crawl.addEventListener("focusin", function () { hovering = true; apply(); });
+    crawl.addEventListener("focusout", function () { hovering = false; apply(); });
+    window.addEventListener("resize", setSpeed);
+    setSpeed(); apply();
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(setSpeed); }
+  }
+
+  function build(items, labelText, titleText) {
     var nav = document.querySelector(".site-nav");
     if (shell && shell.parentNode) { shell.parentNode.removeChild(shell); }
     if (!nav || !items.length || document.querySelector(".kt-bar")) { return; }
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion) { buildCrawl(items, titleText || labelText.replace(/:$/, "")); return; }
 
     var bar = document.createElement("div"); bar.className = "kt-bar";
     bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "News ticker");
     var inner = document.createElement("div"); inner.className = "kt-inner";
-    var label = document.createElement("span"); label.className = "kt-label"; label.textContent = labelText;
+    var label = document.createElement("span"); label.className = titleText ? "kt-title" : "kt-label"; label.textContent = titleText || labelText;
     var stage = document.createElement("div"); stage.className = "kt-stage"; stage.setAttribute("aria-live", "polite");
     var ctrls = document.createElement("div"); ctrls.className = "kt-ctrls";
     function btn(txt, aria) { var b = document.createElement("button"); b.type = "button"; b.className = "kt-btn"; b.textContent = txt; b.setAttribute("aria-label", aria); return b; }
@@ -130,10 +205,10 @@
     var first = countyFile ? load(countyFile) : Promise.resolve("");
     first.then(function (t) {
       var items = parse(t);
-      if (items.length) { build(items, countyLabel + ":"); return; }
+      if (items.length) { build(items, countyLabel + ":", items.title); return; }
       load(STATEWIDE).then(function (s) {
         var list = parse(s);
-        if (list.length) { build(list, "On the Trail:"); }
+        if (list.length) { build(list, "On the Trail:", list.title); }
         else if (shell && shell.parentNode) { shell.parentNode.removeChild(shell); }
       });
     });
