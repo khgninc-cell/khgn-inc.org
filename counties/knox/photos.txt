@@ -1,0 +1,10 @@
+# Knox County photographs. Photos are separated by a line of three dashes ---
+# Photos are described and linked to the Library of Congress; no image is stored on our site.
+# Always keep the credit line.
+Title: Noah Garland with his sons and some of their families
+Description: A black-and-white photograph of a large family group, more than twenty people, gathered in front of a log house with a shingled roof and a curtained window. Men, women, teenagers, and small children stand close together on the bare ground beside the open doorway. Several of the women hold babies, and four small boys sit on the ground in front. Near the center stand an older man in a dark coat and hat and an older woman in a print dress.
+Place: Near Barbourville, Knox County, Kentucky
+Date: November 1940
+Credit: Marion Post Wolcott, photographer. Library of Congress, Prints & Photographs Division, Farm Security Administration/Office of War Information Black-and-White Negatives. Southern Appalachian Project, intermediary roll film.
+Link: https://www.loc.gov/resource/fsa.8c14155/
+---
