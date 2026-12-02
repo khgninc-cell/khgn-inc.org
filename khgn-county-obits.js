@@ -314,7 +314,7 @@
       main.appendChild(issueBox);
     }
     if (arts.length + obits.length >= SEARCH_MIN) {
-      var srch = el("div", "tc-search");
+      var srch = el("div", "tc-search"); srch.id = "tc-searchbox";
       var lab = el("label", "", "Search The Town Crier for a name:"); lab.setAttribute("for", "tc-find");
       var inp = el("input"); inp.type = "search"; inp.id = "tc-find"; inp.placeholder = "Type a name, such as a surname"; inp.autocomplete = "off";
       var nextBtn = el("button", "tc-next", "Go to next mention"); nextBtn.type = "button"; nextBtn.id = "tc-next"; nextBtn.hidden = true;
@@ -540,7 +540,7 @@
     window.addEventListener("hashchange", function () { fromHash(true); });
 
     /* share the issue list with the county ticker */
-    window.KHGN_ISSUES = issueOrder.map(function (k) { var is = issues[k]; return { key: k, paper: is.paper, date: is.date, label: niceDate(is.date), count: is.count }; });
+    window.KHGN_ISSUES = issueOrder.map(function (k) { var is = issues[k]; return { key: k, paper: is.paper, date: is.date, label: niceDate(is.date), count: is.count, browse: is.links ? is.links.browse : "" }; });
     try { document.dispatchEvent(new CustomEvent("khgn:issues", { detail: window.KHGN_ISSUES })); } catch (e) {}
   }
 
@@ -707,7 +707,7 @@
       ".kc-jump a:focus-visible,.kc-jump button:focus-visible{outline:3px solid #D4AF6A;outline-offset:2px}",
       ".kc-indep{font-size:16px;color:#E0D0AC;margin:-4px 0 14px}",
       ".kc-indep button{background:none;border:0;padding:0 2px;color:#D4AF6A;font:700 16px 'Public Sans',Arial,sans-serif;text-decoration:underline;cursor:pointer}",
-      "body section[id],#town-crier,#town-crier article,#tc-read{scroll-margin-top:var(--kc-offset,150px)}"
+      "body section[id],#town-crier,#town-crier article,#tc-read,#tc-searchbox{scroll-margin-top:var(--kc-offset,150px)}"
     ].join("");
     var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
   }
@@ -898,9 +898,23 @@
 
     var crier = addDrop("The Town Crier", "kc-tc", function (m) {
       if (has["town-crier"]) { menuLink(m, "#town-crier", "The Town Crier"); }
-      if (document.getElementById("tc-read")) {
-        menuLink(m, "#tc-read", "Read a Newspaper").addEventListener("click", function () {
-          setTimeout(function () { var sel = document.getElementById("tc-issue"); if (sel) { sel.focus({ preventScroll: true }); } }, 400);
+      /* Read a Newspaper opens the Library of Congress calendar of every issue */
+      var cal = [], seen = {};
+      (window.KHGN_ISSUES || []).forEach(function (x) {
+        if (x.browse && !seen[x.browse]) { seen[x.browse] = true; cal.push(x); }
+      });
+      if (cal.length === 1) {
+        menuLink(m, cal[0].browse, "Read a Newspaper", true).setAttribute("aria-label", "Read a Newspaper: every " + cal[0].paper + " issue on a calendar at the Library of Congress (opens in a new tab)");
+      } else if (cal.length > 1) {
+        cal.forEach(function (x) {
+          menuLink(m, x.browse, "Read the " + x.paper.replace(/^the /i, ""), true).setAttribute("aria-label", "Read the " + x.paper.replace(/^the /i, "") + ": every issue on a calendar at the Library of Congress (opens in a new tab)");
+        });
+      } else if (document.getElementById("tc-read")) {
+        menuLink(m, "#tc-read", "Read a Newspaper");
+      }
+      if (document.getElementById("tc-find")) {
+        menuLink(m, "#tc-searchbox", "Search for a Name").addEventListener("click", function () {
+          setTimeout(function () { var f = document.getElementById("tc-find"); if (f) { f.focus({ preventScroll: true }); } }, 400);
         });
       }
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
