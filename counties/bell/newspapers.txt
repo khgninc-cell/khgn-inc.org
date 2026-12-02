@@ -1,0 +1,16 @@
+# Bell County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Bell County Newspapers at the Library of Congress
+The Middlesborough News | Middlesborough | 1889 on | sn86069452
+The Daily News | Middlesborough | 1890 to 1891 | sn86060451
+Mining Journal | Middlesborough | 1891 | sn86069533 | About two months of 1891 online.
+The Daily Herald | Middlesborough | 1891 | sn86069526 | About three months of 1891 online.
+The Daily Democrat | Middlesborough | 1891 | sn86069529 | About two months of 1891 online.
+The Democrat | Middlesborough | 1891 | sn86069528 | A few 1891 issues online.
+Cumberland Republican | Middlesborough | 1891 | sn86069530 | About one month of 1891 online.
+The Weekly Herald | Middlesborough | 1895 to 1898 | sn86069524 | Issues from 1896 and 1898 online.
+# The Herald (Middlesboro), 1898 on, sn86069525: no issues found in 1898. Check later years before adding.
+Note: Pineville: no newspapers are online yet.
