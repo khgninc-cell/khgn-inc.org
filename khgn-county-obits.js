@@ -669,28 +669,31 @@
     "Our research is free. Volunteers transcribe items from public records and newspapers at least 100 years old, list the source for each one, and link to the original wherever we can."
   ].join("\n");
 
-  var bar, list, panel, morebtn, menu, sig = "", spy = null, helpText = null, aboutText = null, tabLinks = [], fbLink = null;
+  var CATS = ["photos", "tc-feuds", "tc-obituaries", "getting-started", "events"];
+  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
 
   function addStyle() {
     var css = [
-      ".kc-jump{background:#1C140F;border:1px solid #4A392A;border-radius:12px;padding:8px 10px;margin:0 0 14px;z-index:900}",
+      ".kc-jump{position:relative;background:#1C140F;border:1px solid #4A392A;border-radius:12px;padding:8px 10px;margin:0 0 14px;z-index:900}",
       "@media (min-width:701px){.kc-jump{position:sticky;top:var(--kc-nav-h,68px)}}",
       ".kc-row{display:flex;align-items:center;gap:8px}",
-      ".kc-jump ul.kc-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;flex:1 1 auto;min-width:0}",
+      ".kc-jump ul.kc-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px;flex:1 1 auto;min-width:0}",
       "@media (max-width:700px){.kc-jump ul.kc-list{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:4px}}",
       ".kc-jump ul.kc-list li{flex-shrink:0}",
-      ".kc-jump a,.kc-jump button.kc-b{display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:999px;border:2px solid #B08D57;color:#EDE0C8;background:transparent;text-decoration:none;font:700 17px 'Public Sans',Arial,sans-serif;cursor:pointer;white-space:nowrap}",
+      ".kc-jump a,.kc-jump button.kc-b{display:inline-flex;align-items:center;min-height:46px;padding:8px 13px;border-radius:999px;border:2px solid #B08D57;color:#EDE0C8;background:transparent;text-decoration:none;font:700 16px 'Public Sans',Arial,sans-serif;cursor:pointer;white-space:nowrap}",
       ".kc-jump a:hover,.kc-jump button.kc-b:hover{background:#3A2C20;color:#D4AF6A}",
       ".kc-jump a[aria-current='true']{background:#D4AF6A;border-color:#D4AF6A;color:#1C140F}",
       ".kc-jump a.kc-tc{border-color:#A63D2F}",
       ".kc-jump a.kc-tc[aria-current='true']{background:#A63D2F;border-color:#A63D2F;color:#fff}",
       ".kc-jump a.kc-feud{border-color:#7A2418}",
       ".kc-jump a.kc-feud[aria-current='true']{background:#7A2418;border-color:#7A2418;color:#fff}",
-      ".kc-jump a.kc-fb{background:#2F5F8A;border-color:#2F5F8A;color:#fff}",
-      ".kc-jump a.kc-fb:hover{background:#3B72A3;color:#fff}",
-      ".kc-more{position:relative;flex-shrink:0}",
+      ".kc-jump a.kc-fb,.kc-jump button.kc-b.kc-fb{background:#2F5F8A;border-color:#2F5F8A;color:#fff}",
+      ".kc-jump a.kc-fb:hover,.kc-jump button.kc-b.kc-fb:hover{background:#3B72A3;color:#fff}",
+      ".kc-jump button.kc-b.kc-here{background:#D4AF6A;border-color:#D4AF6A;color:#1C140F}",
+      ".kc-menu .kc-sep{border-top:1px solid #4A392A;margin:6px 4px}",
+      ".kc-menu .kc-note{padding:8px 12px;color:#E0D0AC;font-size:16px}",
       ".kc-jump button.kc-b[aria-expanded='true']{background:#D4AF6A;border-color:#D4AF6A;color:#1C140F}",
-      ".kc-menu{position:absolute;right:0;top:calc(100% + 6px);background:#1C140F;border:2px solid #B08D57;border-radius:10px;padding:6px;min-width:230px;z-index:950;box-shadow:0 8px 24px rgba(0,0,0,.45)}",
+      ".kc-menu{position:absolute;max-height:70vh;overflow:auto;background:#1C140F;border:2px solid #B08D57;border-radius:10px;padding:6px;min-width:230px;z-index:950;box-shadow:0 8px 24px rgba(0,0,0,.45)}",
       ".kc-menu a,.kc-menu button{display:flex;width:100%;min-height:46px;align-items:center;padding:8px 12px;border:0;border-radius:6px;background:transparent;color:#EDE0C8;font:700 17px 'Public Sans',Arial,sans-serif;text-align:left;text-decoration:none;cursor:pointer}",
       ".kc-menu a:hover,.kc-menu button:hover,.kc-menu a:focus-visible,.kc-menu button:focus-visible{background:#3A2C20;color:#D4AF6A;outline:none}",
       ".kc-panel{margin:10px 2px 2px;padding:14px 16px;background:#2B211A;border:1px solid #4A392A;border-radius:10px;color:#EDE0C8;max-height:60vh;overflow:auto}",
@@ -754,21 +757,6 @@
   }
   function shortLine(text) { var m = (text || "").match(/^\s*short:\s*(.+)$/im); return m ? m[1].trim() : ""; }
 
-  function openPanel(kind) {
-    var same = panel.getAttribute("data-kind") === kind && !panel.hidden;
-    closeMenu();
-    if (same) { closePanel(); return; }
-    panel.innerHTML = ""; panel.setAttribute("data-kind", kind); panel.hidden = false;
-    renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel);
-    var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
-    c.addEventListener("click", function () { closePanel(); morebtn.focus(); });
-    panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : "About KHGN, Inc.");
-    panel.focus(); offsets();
-  }
-  function closePanel() { panel.hidden = true; panel.removeAttribute("data-kind"); offsets(); }
-  function closeMenu() { menu.hidden = true; morebtn.setAttribute("aria-expanded", "false"); }
-
   function tagNeighbors() {
     if (document.getElementById("neighbors")) { return; }
     var hs = document.querySelectorAll("section > h2");
@@ -786,43 +774,177 @@
     document.documentElement.style.setProperty("--kc-offset", (navH + barH + 16) + "px");
   }
 
+  function openPanel(kind, from) {
+    var same = panel.getAttribute("data-kind") === kind && !panel.hidden;
+    closeDrop();
+    if (same) { closePanel(); return; }
+    opener = from || helpBtn;
+    panel.innerHTML = ""; panel.setAttribute("data-kind", kind); panel.hidden = false;
+    renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel);
+    var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
+    c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
+    panel.appendChild(c);
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : "About KHGN, Inc.");
+    if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
+    panel.focus(); offsets();
+  }
+  function closePanel() { panel.hidden = true; panel.removeAttribute("data-kind"); if (helpBtn) { helpBtn.setAttribute("aria-expanded", "false"); } offsets(); }
+
+  /* ---- drop-down menus (Categories, Border Counties, Facebook, More) ---- */
+  function closeDrop() {
+    if (!drop) { return; }
+    drop.menu.hidden = true; drop.btn.setAttribute("aria-expanded", "false"); drop = null;
+  }
+  function placeMenu(btn, m) {
+    var br = bar.getBoundingClientRect(), r = btn.getBoundingClientRect();
+    m.style.top = (r.bottom - br.top + 6) + "px";
+    m.hidden = false;
+    var left = r.left - br.left, w = m.offsetWidth;
+    left = Math.max(0, Math.min(left, bar.clientWidth - w));
+    m.style.left = left + "px";
+  }
+  function menuLink(m, href, label, newTab) {
+    var a = document.createElement("a"); a.href = href; a.textContent = label;
+    if (newTab) { a.target = "_blank"; a.rel = "noopener"; }
+    a.addEventListener("click", function () { closeDrop(); });
+    m.appendChild(a); return a;
+  }
+  function menuButton(m, label, fn) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = label;
+    b.addEventListener("click", fn); m.appendChild(b); return b;
+  }
+  function menuSep(m) { var d = document.createElement("div"); d.className = "kc-sep"; d.setAttribute("role", "presentation"); m.appendChild(d); }
+  function menuNote(m, text) { var d = document.createElement("div"); d.className = "kc-note"; d.setAttribute("role", "status"); d.textContent = text; m.appendChild(d); return d; }
+
+  function addDrop(label, cls, fill, ids) {
+    var li = document.createElement("li"), btn = document.createElement("button"), m = document.createElement("div");
+    btn.type = "button"; btn.className = "kc-b" + (cls ? " " + cls : ""); btn.textContent = label + " \u25BE";
+    btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-haspopup", "true");
+    m.className = "kc-menu"; m.hidden = true; m.id = "kc-menu-" + label.toLowerCase().replace(/[^a-z]+/g, "-");
+    m.setAttribute("aria-label", label); btn.setAttribute("aria-controls", m.id);
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (drop && drop.btn === btn) { closeDrop(); return; }
+      closeDrop();
+      m.innerHTML = ""; fill(m);
+      drop = { btn: btn, menu: m };
+      btn.setAttribute("aria-expanded", "true");
+      placeMenu(btn, m);
+      var first = m.querySelector("a,button"); if (first) { first.focus(); }
+    });
+    li.appendChild(btn); list.appendChild(li); menus.appendChild(m);
+    (ids || []).forEach(function (id) { here[id] = btn; });
+    return btn;
+  }
+  function addLink(href, label, cls, id) {
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = href; a.textContent = label; if (cls) { a.className = cls; }
+    li.appendChild(a); list.appendChild(li);
+    if (id) { here[id] = a; }
+    return a;
+  }
+
+  function neighborLinks() {
+    var box = document.getElementById("neighbors"), out = [];
+    if (!box) { return out; }
+    box.querySelectorAll("a[href]").forEach(function (a) {
+      var h = a.getAttribute("href");
+      if (h && h.charAt(0) !== "#" && a.textContent.trim()) { out.push({ href: a.href, label: a.textContent.trim() }); }
+    });
+    return out;
+  }
+  function findHubsLink() {
+    var all = document.querySelectorAll("a[href]");
+    for (var i = 0; i < all.length; i++) {
+      if (/county hubs/i.test(all[i].textContent) && /socialmedia/i.test(all[i].getAttribute("href"))) { return all[i].href; }
+    }
+    return "/socialmedia.html";
+  }
+
+  /* find each bordering county's Facebook group from its own hub page */
+  function loadNeighborGroups(nb) {
+    if (nbrFb) { return Promise.resolve(nbrFb); }
+    return Promise.all(nb.map(function (n) {
+      return fetch(n.href).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+        if (!html) { return null; }
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var a = doc.querySelector("a.tab-fb[href]");
+        if (!a) { return null; }
+        return { href: new URL(a.getAttribute("href"), n.href).href, label: n.label };
+      }).catch(function () { return null; });
+    })).then(function (list) { nbrFb = list.filter(Boolean); return nbrFb; });
+  }
+
   function render() {
     tagNeighbors();
-    var found = SECTIONS.filter(function (s) { return visible(document.getElementById(s.id)); });
-    var now = found.map(function (s) { return s.id; }).join(",");
+    var has = {};
+    SECTIONS.forEach(function (s) { if (visible(document.getElementById(s.id))) { has[s.id] = s.label; } });
+    var nb = neighborLinks();
+    var now = Object.keys(has).join(",") + "|" + nb.length;
     if (now === sig) { return; }
     sig = now;
-    list.innerHTML = "";
-    found.forEach(function (s) {
-      var li = document.createElement("li"), a = document.createElement("a");
-      a.href = "#" + s.id; a.textContent = s.label;
-      if (s.id === "town-crier") { a.className = "kc-tc"; }
-      if (s.id === "tc-feuds") { a.className = "kc-feud"; }
-      li.appendChild(a); list.appendChild(li);
-    });
-    if (fbLink) {
-      var li2 = document.createElement("li"), fa = document.createElement("a");
-      fa.href = fbLink.href; fa.target = "_blank"; fa.rel = "noopener"; fa.className = "kc-fb"; fa.textContent = "Facebook";
-      fa.setAttribute("aria-label", fbLink.textContent.trim() || "Facebook group");
-      li2.appendChild(fa); list.appendChild(li2);
+    closeDrop(); list.innerHTML = ""; menus.innerHTML = ""; here = {};
+
+    if (has.about) { addLink("#about", "At a Glance", "", "about"); }
+
+    var cats = CATS.filter(function (id) { return has[id]; });
+    if (cats.length) {
+      addDrop("Categories", "", function (m) { cats.forEach(function (id) { menuLink(m, "#" + id, has[id]); }); }, cats);
     }
-    offsets(); watch(found);
+
+    if (has["town-crier"]) { addLink("#town-crier", "The Town Crier", "kc-tc", "town-crier"); }
+
+    addDrop("Border Counties", "", function (m) {
+      nb.forEach(function (n) { menuLink(m, n.href, n.label); });
+      if (nb.length) { menuSep(m); }
+      menuLink(m, hubsLink, "All County Hubs");
+    }, has.neighbors ? ["neighbors"] : []);
+
+    if (fbLink && !nb.length) {
+      var fa = addLink(fbLink.href, "Facebook", "kc-fb");
+      fa.target = "_blank"; fa.rel = "noopener"; fa.setAttribute("aria-label", fbLink.textContent.trim() || "Facebook group");
+    } else if (fbLink || nb.length) {
+      addDrop("Facebook", "kc-fb", function (m) {
+        if (fbLink) { menuLink(m, fbLink.href, fbLink.textContent.trim() || "Our Facebook group", true); }
+        menuSep(m);
+        var note = menuNote(m, "Bordering county groups:");
+        loadNeighborGroups(nb).then(function (groups) {
+          if (!drop || drop.menu !== m) { return; }
+          if (!groups.length) { note.textContent = "No bordering county groups yet."; return; }
+          groups.forEach(function (g) { menuLink(m, g.href, g.label + " on Facebook", true); });
+        });
+      });
+    }
+
+    var hli = document.createElement("li");
+    helpBtn = document.createElement("button"); helpBtn.type = "button"; helpBtn.className = "kc-b"; helpBtn.textContent = "Research Help";
+    helpBtn.setAttribute("aria-expanded", String(panel.getAttribute("data-kind") === "help" && !panel.hidden));
+    helpBtn.addEventListener("click", function () { openPanel("help", helpBtn); });
+    hli.appendChild(helpBtn); list.appendChild(hli);
+
+    var moreBtn = addDrop("More", "", function (m) {
+      menuButton(m, "About KHGN, Inc.", function () { openPanel("about", moreBtn); });
+      tabLinks.forEach(function (a) { menuLink(m, a.href, a.textContent.trim(), !!a.target); });
+    });
+
+    offsets(); watch();
   }
 
   /* highlight the button for the section being read */
-  function watch(found) {
+  function watch() {
     if (!("IntersectionObserver" in window)) { return; }
     if (spy) { spy.disconnect(); }
     spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) { return; }
-        var links = list.querySelectorAll("a");
-        for (var i = 0; i < links.length; i++) {
-          links[i].setAttribute("aria-current", links[i].getAttribute("href") === "#" + e.target.id ? "true" : "false");
-        }
+        var on = here[e.target.id];
+        list.querySelectorAll("a,button").forEach(function (x) {
+          if (x.tagName === "A") { x.setAttribute("aria-current", x === on ? "true" : "false"); }
+          else { x.classList.toggle("kc-here", x === on); }
+        });
       });
     }, { rootMargin: "-35% 0px -60% 0px" });
-    found.forEach(function (s) { spy.observe(document.getElementById(s.id)); });
+    Object.keys(here).forEach(function (id) { var t = document.getElementById(id); if (t) { spy.observe(t); } });
   }
 
   function init() {
@@ -841,31 +963,24 @@
       });
       tabs.hidden = true; tabs.style.display = "none";
     }
+    hubsLink = findHubsLink();
 
     bar = document.createElement("nav"); bar.className = "kc-jump"; bar.setAttribute("aria-label", "County hub");
     var row = document.createElement("div"); row.className = "kc-row";
     list = document.createElement("ul"); list.className = "kc-list";
-    var more = document.createElement("div"); more.className = "kc-more";
-    morebtn = document.createElement("button"); morebtn.type = "button"; morebtn.className = "kc-b"; morebtn.textContent = "More ▾";
-    morebtn.setAttribute("aria-expanded", "false"); morebtn.setAttribute("aria-haspopup", "true");
-    menu = document.createElement("div"); menu.className = "kc-menu"; menu.hidden = true;
-    function mItem(label, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = label; b.addEventListener("click", fn); menu.appendChild(b); }
-    mItem("Research Help", function () { openPanel("help"); });
-    mItem("About KHGN, Inc.", function () { openPanel("about"); });
-    tabLinks.forEach(function (a) { var x = document.createElement("a"); x.href = a.href; x.textContent = a.textContent.trim(); if (a.target) { x.target = a.target; x.rel = "noopener"; } menu.appendChild(x); });
-    morebtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var open = menu.hidden; menu.hidden = !open; morebtn.setAttribute("aria-expanded", String(open));
-      if (open) { var first = menu.querySelector("button,a"); if (first) { first.focus(); } }
-    });
-    document.addEventListener("click", function (e) { if (!more.contains(e.target)) { closeMenu(); } });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { if (!menu.hidden) { closeMenu(); morebtn.focus(); } else if (!panel.hidden) { closePanel(); morebtn.focus(); } }
-    });
-    more.appendChild(morebtn); more.appendChild(menu);
-    row.appendChild(list); row.appendChild(more); bar.appendChild(row);
+    menus = document.createElement("div"); menus.className = "kc-menus";
+    row.appendChild(list); bar.appendChild(row); bar.appendChild(menus);
     panel = document.createElement("div"); panel.className = "kc-panel"; panel.hidden = true; panel.tabIndex = -1; panel.setAttribute("role", "region");
     bar.appendChild(panel);
+
+    document.addEventListener("click", function (e) { if (drop && !drop.menu.contains(e.target) && !drop.btn.contains(e.target)) { closeDrop(); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") { return; }
+      if (drop) { var b = drop.btn; closeDrop(); b.focus(); }
+      else if (!panel.hidden) { closePanel(); if (opener) { opener.focus(); } }
+    });
+    list.addEventListener("scroll", function () { if (drop) { placeMenu(drop.btn, drop.menu); } });
+    window.addEventListener("resize", closeDrop);
 
     /* the independence line, under the county name */
     var indep = document.createElement("p"); indep.className = "kc-indep";
@@ -875,7 +990,7 @@
       indep.innerHTML = "";
       indep.appendChild(document.createTextNode(txt + " "));
       var ab = document.createElement("button"); ab.type = "button"; ab.textContent = "About KHGN, Inc.";
-      ab.addEventListener("click", function () { openPanel("about"); bar.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      ab.addEventListener("click", function () { openPanel("about", ab); bar.scrollIntoView({ behavior: "smooth", block: "start" }); });
       indep.appendChild(ab);
     }
     setIndep(shortLine(DEFAULT_ABOUT));
