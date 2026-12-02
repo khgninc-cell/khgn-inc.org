@@ -145,6 +145,10 @@
       "#town-crier h3.tc-h{font-family:'Rye',Georgia,serif;font-weight:400;color:#221A12;font-size:24px;margin:0 0 12px}",
       "#town-crier .tc-search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 6px}",
       "#town-crier .tc-search label{font-weight:700}",
+      "#town-crier .tc-scope{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 8px}",
+      "#town-crier .tc-scope label{font-weight:700}",
+      "#town-crier .tc-scope select{min-height:50px;padding:8px 12px;font:18px 'Public Sans',sans-serif;border:2px solid #D8C7A3;border-radius:8px;background:#fff;color:#221A12;max-width:100%}",
+      "#town-crier .tc-scope button{min-height:50px;padding:8px 16px;border-radius:8px;border:2px solid #A63D2F;background:#fff;color:#A63D2F;font:700 17px 'Public Sans',sans-serif;cursor:pointer}",
       "#town-crier .tc-search input{flex:1 1 240px;min-height:50px;padding:8px 12px;font:18px 'Public Sans',sans-serif;border:2px solid #D8C7A3;border-radius:8px;background:#fff;color:#221A12}",
       "#town-crier .tc-status{font-size:16px;color:#5E5242;min-height:1.2em;margin:0 0 12px}",
       "#town-crier .tc-toc{margin:0;padding:0;list-style:none;display:grid;gap:8px}",
@@ -158,7 +162,7 @@
       "#town-crier .tc-tags .tc-cat{margin:0}",
       "#town-crier .tc-feud{background:#7A2418;color:#fff}",
       "#town-crier .tc-event{background:#1F4E5F;color:#fff}",
-      "#town-crier .tc-toc .tc-cat{display:inline-block;font-size:12px;padding:2px 10px;margin:4px 0 0}",
+      "#town-crier .tc-toc .tc-cat,#town-crier .tc-toc a span.tc-cat{display:inline-block;font-size:13px;padding:2px 10px;margin:4px 0 0;color:#F3E9D2;background:#3A2C20}",
       "#town-crier .tc-place{font-size:17px;font-weight:700;color:#7A3A1E;margin:0 0 2px}",
       "#town-crier .tc-src{font-size:15.5px;color:#5E5242;font-style:italic;margin:0 0 14px}",
       "#town-crier p.tc-p{font-size:19px;line-height:1.7;margin:0 0 10px;color:#221A12}",
@@ -282,7 +286,7 @@
     });
     issueOrder.sort(function (x, y) { return issues[x].date < issues[y].date ? -1 : issues[x].date > issues[y].date ? 1 : issues[x].paper < issues[y].paper ? -1 : 1; });
 
-    var selIssue = "", selCat = "", issueBox = null, issueSel = null, issueHead = null, chipBox = null, tocHead = null;
+    var selIssue = "", selCat = "", scopeSel = null, scopeAll = null, issueBox = null, issueSel = null, issueHead = null, chipBox = null, tocHead = null;
     if (issueOrder.length || otherCount) {
       issueBox = el("div", "tc-issues"); issueBox.id = "tc-read";
       var ilab = el("label", "", "Choose a newspaper issue"); ilab.setAttribute("for", "tc-issue");
@@ -320,6 +324,24 @@
       var nextBtn = el("button", "tc-next", "Go to next mention"); nextBtn.type = "button"; nextBtn.id = "tc-next"; nextBtn.hidden = true;
       srch.appendChild(lab); srch.appendChild(inp); srch.appendChild(nextBtn); main.appendChild(srch);
       status = el("p", "tc-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite"); main.appendChild(status);
+    }
+
+    /* "Search in" — show or search only one kind of story */
+    var catCount = {};
+    arts.forEach(function (a) { var c = a.category || "Other"; catCount[c] = (catCount[c] || 0) + 1; });
+    if (obits.length) { catCount["Obituaries and Deaths"] = (catCount["Obituaries and Deaths"] || 0) + obits.length; }
+    var catNames = Object.keys(catCount).sort();
+    window.KHGN_CATEGORIES = catNames.map(function (c) { return { name: c, count: catCount[c] }; });
+    if (catNames.length > 1) {
+      var sc = el("div", "tc-scope"); sc.id = "tc-scopebox";
+      var slab = el("label", "", "Search in:"); slab.setAttribute("for", "tc-scope");
+      scopeSel = el("select"); scopeSel.id = "tc-scope";
+      var o0 = el("option", "", "All stories"); o0.value = ""; scopeSel.appendChild(o0);
+      catNames.forEach(function (c) { var o = el("option", "", c + " (" + catCount[c] + ")"); o.value = c; scopeSel.appendChild(o); });
+      scopeAll = el("button", "", "Show all stories"); scopeAll.type = "button"; scopeAll.hidden = true;
+      sc.appendChild(slab); sc.appendChild(scopeSel); sc.appendChild(scopeAll);
+      var sb = main.querySelector(".tc-search");
+      if (sb) { main.insertBefore(sc, sb.nextSibling); } else { main.appendChild(sc); }
     }
 
     var used = {}, feudMarked = false;
@@ -412,7 +434,7 @@
       if (!chipBox) { return; }
       chipBox.innerHTML = "";
       chipBox.hidden = !selIssue;
-      if (!selIssue) { selCat = ""; return; }
+      if (!selIssue) { return; }
       var cats = [];
       items.forEach(function (it) { if ((!selIssue || it.issue === selIssue) && cats.indexOf(it.cat) === -1) { cats.push(it.cat); } });
       if (selCat && cats.indexOf(selCat) === -1) { selCat = ""; }
@@ -420,7 +442,7 @@
       [""].concat(cats).forEach(function (c) {
         var b = el("button", "", c || "All categories"); b.type = "button";
         b.setAttribute("aria-pressed", String(c === selCat));
-        b.addEventListener("click", function () { selCat = c; drawChips(); applyFilters(currentQuery()); });
+        b.addEventListener("click", function () { selCat = c; drawChips(); syncScope(); applyFilters(currentQuery()); });
         chipBox.appendChild(b);
       });
     }
@@ -433,8 +455,8 @@
     function setTocHead(key) {
       if (!tocHead) { return; }
       var tw = document.getElementById("tc-tocwrap");
-      tocHead.textContent = key === OTHER ? "Stories from Other Newspapers" : key ? "In This Edition: " + issues[key].paper + ", " + niceDate(issues[key].date) : "List of all stories (" + arts.length + ")";
-      if (tw) { tw.open = !!key; }
+      tocHead.textContent = key === OTHER ? "Stories from Other Newspapers" : key ? "In This Edition: " + issues[key].paper + ", " + niceDate(issues[key].date) : selCat ? "Stories in " + selCat : "List of all stories (" + arts.length + ")";
+      if (tw) { tw.open = !!key || !!selCat; }
     }
     function selectIssue(key, scroll) {
       if (key && !issues[key] && !(key === OTHER && otherCount)) { key = ""; }
@@ -466,7 +488,7 @@
         }
       }
       setTocHead(key);
-      drawChips(); applyFilters(currentQuery());
+      drawChips(); syncScope(); applyFilters(currentQuery());
       try {
         var base = location.pathname + location.search;
         history.replaceState(null, "", key ? base + "#issue=" + key : base);
@@ -492,9 +514,9 @@
     if (status) {
       document.getElementById("tc-find").addEventListener("input", function () {
         var q = this.value.trim().toLowerCase(), shown = 0, re = null;
-        if (q && (selIssue || selCat)) {
-          selIssue = ""; selCat = ""; if (issueSel) { issueSel.value = ""; } if (issueHead) { issueHead.hidden = true; }
-          setTocHead("");
+        if (q && selIssue) {
+          selIssue = ""; if (issueSel) { issueSel.value = ""; } if (issueHead) { issueHead.hidden = true; }
+          syncScope(); setTocHead("");
           try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
           drawChips();
         }
@@ -504,7 +526,8 @@
           n.innerHTML = re ? esc(raw).replace(re, "<mark>$1</mark>") : esc(raw);
         });
         shown = applyFilters(q);
-        status.textContent = q ? (shown ? shown + (shown === 1 ? " item mentions" : " items mention") + " “" + this.value.trim() + ".” Press Enter or the button to go to each mention." : "No items mention “" + this.value.trim() + ".”") : "";
+        var inCat = selCat ? " in " + selCat : "";
+        status.textContent = q ? (shown ? shown + (shown === 1 ? " item" : " items") + inCat + (shown === 1 ? " mentions" : " mention") + " “" + this.value.trim() + ".” Press Enter or the button to go to each mention." : "No items" + inCat + " mention “" + this.value.trim() + ".”" + (selCat ? " Try Search in: All stories." : "")) : (selCat ? scopeMsg() : "");
         cur = -1;
         document.getElementById("tc-next").hidden = !(q && shown);
       });
@@ -519,13 +542,46 @@
         m.classList.add("tc-current");
         m.scrollIntoView({ behavior: "smooth", block: "center" });
         var q = document.getElementById("tc-find").value.trim();
-        status.textContent = "Mention " + (cur + 1) + " of " + marks.length + " for “" + q + ".” Press Enter or the button for the next one.";
+        status.textContent = "Mention " + (cur + 1) + " of " + marks.length + " for “" + q + ".” " + (cur + 1 === marks.length ? (marks.length > 1 ? "That's the last one. Press Enter to start over at the first." : "That's the only one.") : "Press Enter or the button for the next one.");
       }
       document.getElementById("tc-next").addEventListener("click", goNext);
       document.getElementById("tc-find").addEventListener("keydown", function (e) {
         if (e.key === "Enter") { e.preventDefault(); goNext(); }
       });
     }
+
+    function scopeMsg() {
+      var n = items.filter(function (it) { return it.cat === selCat; }).length;
+      return "Showing " + n + (n === 1 ? " story" : " stories") + " in " + selCat + ". Type a name above to search only these.";
+    }
+    function syncScope() {
+      if (scopeSel) { scopeSel.value = (!selIssue && selCat) ? selCat : ""; }
+      if (scopeAll) { scopeAll.hidden = !(!selIssue && selCat); }
+    }
+    function showCategory(c, scroll) {
+      selIssue = ""; selCat = c || "";
+      if (issueSel) { issueSel.value = ""; } if (issueHead) { issueHead.hidden = true; }
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      drawChips(); syncScope(); setTocHead("");
+      applyFilters(currentQuery());
+      if (status) { var f0 = document.getElementById("tc-find"); status.textContent = selCat && !(f0 && f0.value.trim()) ? scopeMsg() : (selCat ? status.textContent : ""); }
+      if (scroll) {
+        var box = document.getElementById("tc-searchbox") || document.getElementById("tc-scopebox");
+        if (box) { box.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        var f = document.getElementById("tc-find");
+        if (f) { setTimeout(function () { f.focus({ preventScroll: true }); }, 400); }
+      }
+    }
+    if (scopeSel) {
+      scopeSel.addEventListener("change", function () {
+        var q = currentQuery();
+        showCategory(this.value, false);
+        var f = document.getElementById("tc-find");
+        if (q && f) { f.dispatchEvent(new Event("input")); }
+      });
+      scopeAll.addEventListener("click", function () { showCategory("", false); var f = document.getElementById("tc-find"); if (f && f.value) { f.dispatchEvent(new Event("input")); } scopeSel.focus(); });
+    }
+    window.KHGN_SHOW_CATEGORY = function (c) { showCategory(c, true); var f = document.getElementById("tc-find"); if (f && f.value) { f.dispatchEvent(new Event("input")); } };
 
     drawChips(); setTocHead("");
     function fromHash(scroll) {
@@ -892,8 +948,19 @@
     }, has.about ? ["about"] : []);
 
     var cats = CATS.filter(function (id) { return has[id]; });
-    if (cats.length) {
-      addDrop("Categories", "", function (m) { cats.forEach(function (id) { menuLink(m, "#" + id, has[id]); }); }, cats);
+    var tcCats = (has["town-crier"] && window.KHGN_SHOW_CATEGORY && window.KHGN_CATEGORIES) ? window.KHGN_CATEGORIES : [];
+    if (cats.length || tcCats.length) {
+      addDrop("Categories", "", function (m) {
+        if (has.photos) { menuLink(m, "#photos", has.photos); }
+        if (tcCats.length) {
+          tcCats.forEach(function (c) {
+            menuButton(m, c.name + " (" + c.count + ")", function () { closeDrop(); window.KHGN_SHOW_CATEGORY(c.name); });
+          });
+        } else {
+          ["tc-feuds", "tc-obituaries"].forEach(function (id) { if (has[id]) { menuLink(m, "#" + id, has[id]); } });
+        }
+        ["getting-started", "events"].forEach(function (id) { if (has[id]) { menuLink(m, "#" + id, has[id]); } });
+      }, cats);
     }
 
     var crier = addDrop("The Town Crier", "kc-tc", function (m) {
