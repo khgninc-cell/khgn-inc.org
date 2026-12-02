@@ -726,7 +726,7 @@
   ].join("\n");
 
   var CATS = ["photos", "tc-feuds", "tc-obituaries", "getting-started", "events"];
-  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
+  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, papers = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
 
   function addStyle() {
     var css = [
@@ -759,6 +759,10 @@
       ".kc-panel p{margin:0 0 10px;font-size:17px;line-height:1.6}",
       ".kc-panel ul{margin:0 0 10px;padding-left:22px;display:block}",
       ".kc-panel li{margin-bottom:6px;font-size:17px;line-height:1.5;white-space:normal}",
+      ".kc-panel a{color:#E8C886;font-weight:700}",
+      ".kc-panel ul.kc-papers{list-style:none;padding-left:0}",
+      ".kc-panel ul.kc-papers li{margin-bottom:10px}",
+      ".kc-panel .kc-has{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:#D4AF6A;color:#1C140F;font-size:14px;font-weight:700}",
       ".kc-panel .kc-close{min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid #B08D57;background:transparent;color:#EDE0C8;font:700 16px 'Public Sans',Arial,sans-serif;cursor:pointer;margin-top:4px}",
       ".kc-jump a:focus-visible,.kc-jump button:focus-visible{outline:3px solid #D4AF6A;outline-offset:2px}",
       ".kc-indep{font-size:16px;color:#E0D0AC;margin:-4px 0 14px}",
@@ -837,14 +841,58 @@
     if (same) { closePanel(); return; }
     opener = from || helpBtn;
     panel.innerHTML = ""; panel.setAttribute("data-kind", kind); panel.hidden = false;
-    renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel);
+    if (kind === "papers") { renderPapers(panel); }
+    else { renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel); }
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
+  /* ---- the county's newspapers (newspapers.txt), oldest first ---- */
+  function parsePapers(t) {
+    var out = [];
+    t.split(/\r?\n/).forEach(function (line) {
+      line = line.trim();
+      if (!line || line.charAt(0) === "#") { return; }
+      var m = line.match(/^title:\s*(.+)$/i); if (m) { papersTitle = m[1]; return; }
+      m = line.match(/^note:\s*(.+)$/i); if (m) { papersNotes.push(m[1]); return; }
+      var f = line.split("|").map(function (x) { return x.trim(); });
+      if (f.length >= 4 && /^[a-z]{1,3}\d{6,}$/i.test(f[3])) {
+        out.push({ name: f[0], town: f[1], years: f[2], lccn: f[3].toLowerCase(), online: f[4] || "" });
+      }
+    });
+    return out;
+  }
+  function normName(n) { return String(n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z]/g, ""); }
+  function renderPapers(box) {
+    var h = document.createElement("h3"); h.textContent = papersTitle || "Newspapers at the Library of Congress"; box.appendChild(h);
+    var p = document.createElement("p");
+    p.textContent = "Each link opens a calendar of every issue at the Library of Congress, in a new tab. The calendar opens on the first year it has; choose a later year near the top to see more issues.";
+    box.appendChild(p);
+    var withStories = {};
+    (window.KHGN_ISSUES || []).forEach(function (x) { if (x.count) { withStories[normName(x.paper)] = true; } });
+    var towns = [], byTown = {};
+    papers.forEach(function (x) { if (!byTown[x.town]) { byTown[x.town] = []; towns.push(x.town); } byTown[x.town].push(x); });
+    towns.forEach(function (t) {
+      if (towns.length > 1 || t) { var th = document.createElement("h3"); th.textContent = t; box.appendChild(th); }
+      var ul = document.createElement("ul"); ul.className = "kc-papers";
+      byTown[t].forEach(function (x) {
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "https://www.loc.gov/item/" + x.lccn + "/?st=calendar"; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = x.name;
+        a.setAttribute("aria-label", x.name + ", every issue on a calendar (opens in a new tab)");
+        li.appendChild(a);
+        li.appendChild(document.createTextNode(", " + x.years + (x.online ? ". " + x.online : "")));
+        if (withStories[normName(x.name)]) { var b = document.createElement("span"); b.className = "kc-has"; b.textContent = "Stories on our site"; li.appendChild(b); }
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    });
+    papersNotes.forEach(function (n) { var q = document.createElement("p"); q.textContent = n; box.appendChild(q); });
+  }
+
   function closePanel() { panel.hidden = true; panel.removeAttribute("data-kind"); if (helpBtn) { helpBtn.setAttribute("aria-expanded", "false"); } offsets(); }
 
   /* ---- drop-down menus (Categories, Border Counties, Facebook, More) ---- */
@@ -965,12 +1013,18 @@
 
     var crier = addDrop("The Town Crier", "kc-tc", function (m) {
       if (has["town-crier"]) { menuLink(m, "#town-crier", "The Town Crier"); }
-      /* Read a Newspaper opens the Library of Congress calendar of every issue */
+      /* Read a Newspaper: the county's list of papers if it has one,
+         otherwise the Library of Congress calendar of every issue */
+      if (papers && papers.length) {
+        menuButton(m, "Read a Newspaper", function () { openPanel("papers", crier); });
+      }
       var cal = [], seen = {};
+      if (papers && papers.length) { cal = null; }
       (window.KHGN_ISSUES || []).forEach(function (x) {
-        if (x.browse && !seen[x.browse]) { seen[x.browse] = true; cal.push(x); }
+        if (cal && x.browse && !seen[x.browse]) { seen[x.browse] = true; cal.push(x); }
       });
-      if (cal.length === 1) {
+      if (!cal) { /* list shown above */ }
+      else if (cal.length === 1) {
         menuLink(m, cal[0].browse, "Read a Newspaper", true).setAttribute("aria-label", "Read a Newspaper: every " + cal[0].paper + " issue on a calendar at the Library of Congress (opens in a new tab)");
       } else if (cal.length > 1) {
         cal.forEach(function (x) {
@@ -1085,6 +1139,7 @@
     if (after) { after.parentNode.insertBefore(indep, after.nextSibling); }
     anchor.parentNode.insertBefore(bar, anchor.nextSibling);
 
+    getText("newspapers.txt").then(function (t) { if (t.trim()) { var ps = parsePapers(t); if (ps.length) { papers = ps; } } });
     getText("/research-help.txt").then(function (t) { if (t.trim()) { helpText = t; } });
     getText("/about-khgn.txt").then(function (t) { if (t.trim()) { aboutText = t; var sh = shortLine(t); if (sh) { setIndep(sh); } } });
 
