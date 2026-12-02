@@ -1,3 +1,18 @@
+# Research Help panel for every County Hub. Edit here once; all hubs update.
+# "## " starts a heading, "- " starts a bullet, a blank line starts a new paragraph.
+# {county} is filled in for each hub. A line reading just {records} becomes that county's records list.
+## How to use this page
+- Use the buttons in the bar to jump to each part of the page.
+- In The Town Crier, pick a newspaper issue, or search for a name. Then use the red button to read the whole original newspaper, page by page, at the Library of Congress.
+- To find a name or word anywhere on this page, press Ctrl + F (on a Mac, Command + F). On a phone, open your browser's menu and choose Find in page.
+
+## Where to find the records for {county}
+{records}
+
+## Reading old newspapers
+- Old newspapers can contain mistakes in names, dates, ages, and places. Spellings changed often.
+- Use what you find as a clue, then confirm it in the official records.
+
 ## Reading a newspaper at the Library of Congress
 - The red Read button opens page 1 of the original newspaper on the Library of Congress website. To come back here, use your browser's Back button, or close that tab if it opened in a new one.
 - To make the print bigger, click the plus (+) button on the newspaper picture. On a phone or tablet, spread two fingers apart on the picture. The minus (-) button makes it smaller again.
@@ -9,4 +24,3 @@
 
 ## Where the free newspapers come from
 The newspaper pages we link to are free to everyone, provided by the Library of Congress and the University of Kentucky through the National Digital Newspaper Program, funded by the National Endowment for the Humanities. KHGN, Inc. only links to their work; we are grateful for it.
-
