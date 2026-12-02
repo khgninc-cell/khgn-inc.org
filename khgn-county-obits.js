@@ -284,7 +284,7 @@
 
     var selIssue = "", selCat = "", issueBox = null, issueSel = null, issueHead = null, chipBox = null, tocHead = null;
     if (issueOrder.length || otherCount) {
-      issueBox = el("div", "tc-issues");
+      issueBox = el("div", "tc-issues"); issueBox.id = "tc-read";
       var ilab = el("label", "", "Choose a newspaper issue"); ilab.setAttribute("for", "tc-issue");
       issueSel = el("select"); issueSel.id = "tc-issue";
       var allOpt = el("option", "", "All issues (" + (arts.length + obits.length) + " items)"); allOpt.value = ""; issueSel.appendChild(allOpt);
@@ -683,7 +683,8 @@
       ".kc-jump a,.kc-jump button.kc-b{display:inline-flex;align-items:center;min-height:46px;padding:8px 13px;border-radius:999px;border:2px solid #B08D57;color:#EDE0C8;background:transparent;text-decoration:none;font:700 16px 'Public Sans',Arial,sans-serif;cursor:pointer;white-space:nowrap}",
       ".kc-jump a:hover,.kc-jump button.kc-b:hover{background:#3A2C20;color:#D4AF6A}",
       ".kc-jump a[aria-current='true']{background:#D4AF6A;border-color:#D4AF6A;color:#1C140F}",
-      ".kc-jump a.kc-tc{border-color:#A63D2F}",
+      ".kc-jump a.kc-tc,.kc-jump button.kc-b.kc-tc{border-color:#A63D2F}",
+      ".kc-jump button.kc-b.kc-tc.kc-here,.kc-jump button.kc-b.kc-tc[aria-expanded='true']{background:#A63D2F;border-color:#A63D2F;color:#fff}",
       ".kc-jump a.kc-tc[aria-current='true']{background:#A63D2F;border-color:#A63D2F;color:#fff}",
       ".kc-jump a.kc-feud{border-color:#7A2418}",
       ".kc-jump a.kc-feud[aria-current='true']{background:#7A2418;border-color:#7A2418;color:#fff}",
@@ -706,7 +707,7 @@
       ".kc-jump a:focus-visible,.kc-jump button:focus-visible{outline:3px solid #D4AF6A;outline-offset:2px}",
       ".kc-indep{font-size:16px;color:#E0D0AC;margin:-4px 0 14px}",
       ".kc-indep button{background:none;border:0;padding:0 2px;color:#D4AF6A;font:700 16px 'Public Sans',Arial,sans-serif;text-decoration:underline;cursor:pointer}",
-      "body section[id],#town-crier,#town-crier article{scroll-margin-top:var(--kc-offset,150px)}"
+      "body section[id],#town-crier,#town-crier article,#tc-read{scroll-margin-top:var(--kc-offset,150px)}"
     ].join("");
     var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
   }
@@ -885,14 +886,25 @@
     sig = now;
     closeDrop(); list.innerHTML = ""; menus.innerHTML = ""; here = {};
 
-    if (has.about) { addLink("#about", "At a Glance", "", "about"); }
+    var glance = addDrop("At a Glance", "", function (m) {
+      if (has.about) { menuLink(m, "#about", "At a Glance"); }
+      menuButton(m, "About KHGN, Inc.", function () { openPanel("about", glance); });
+    }, has.about ? ["about"] : []);
 
     var cats = CATS.filter(function (id) { return has[id]; });
     if (cats.length) {
       addDrop("Categories", "", function (m) { cats.forEach(function (id) { menuLink(m, "#" + id, has[id]); }); }, cats);
     }
 
-    if (has["town-crier"]) { addLink("#town-crier", "The Town Crier", "kc-tc", "town-crier"); }
+    var crier = addDrop("The Town Crier", "kc-tc", function (m) {
+      if (has["town-crier"]) { menuLink(m, "#town-crier", "The Town Crier"); }
+      if (document.getElementById("tc-read")) {
+        menuLink(m, "#tc-read", "Read a Newspaper").addEventListener("click", function () {
+          setTimeout(function () { var sel = document.getElementById("tc-issue"); if (sel) { sel.focus({ preventScroll: true }); } }, 400);
+        });
+      }
+      menuButton(m, "Research Help", function () { openPanel("help", crier); });
+    }, has["town-crier"] ? ["town-crier"] : []);
 
     addDrop("Border Counties", "", function (m) {
       nb.forEach(function (n) { menuLink(m, n.href, n.label); });
@@ -916,16 +928,11 @@
       });
     }
 
-    var hli = document.createElement("li");
-    helpBtn = document.createElement("button"); helpBtn.type = "button"; helpBtn.className = "kc-b"; helpBtn.textContent = "Research Help";
-    helpBtn.setAttribute("aria-expanded", String(panel.getAttribute("data-kind") === "help" && !panel.hidden));
-    helpBtn.addEventListener("click", function () { openPanel("help", helpBtn); });
-    hli.appendChild(helpBtn); list.appendChild(hli);
-
-    var moreBtn = addDrop("More", "", function (m) {
-      menuButton(m, "About KHGN, Inc.", function () { openPanel("about", moreBtn); });
-      tabLinks.forEach(function (a) { menuLink(m, a.href, a.textContent.trim(), !!a.target); });
-    });
+    if (tabLinks.length) {
+      addDrop("More", "", function (m) {
+        tabLinks.forEach(function (a) { menuLink(m, a.href, a.textContent.trim(), !!a.target); });
+      });
+    }
 
     offsets(); watch();
   }
