@@ -726,7 +726,7 @@
   ].join("\n");
 
   var CATS = ["photos", "tc-feuds", "tc-obituaries", "getting-started", "events"];
-  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, papers = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
+  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, societies = null, papers = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
 
   function addStyle() {
     var css = [
@@ -761,6 +761,8 @@
       ".kc-panel li{margin-bottom:6px;font-size:17px;line-height:1.5;white-space:normal}",
       ".kc-panel a{color:#E8C886;font-weight:700}",
       ".kc-panel ul.kc-papers{list-style:none;padding-left:0}",
+      ".kc-panel summary.kc-allsoc{cursor:pointer;display:inline-block;min-height:44px;line-height:44px;padding:0 16px;margin:4px 0 10px;border:2px solid #B08D57;border-radius:999px;font-weight:700;color:#EDE0C8}",
+      ".kc-panel h4{color:#D4AF6A;font-size:18px;margin:10px 0 4px}",
       ".kc-panel ul.kc-papers li{margin-bottom:10px}",
       ".kc-panel .kc-has{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:#D4AF6A;color:#1C140F;font-size:14px;font-weight:700}",
       ".kc-panel .kc-close{min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid #B08D57;background:transparent;color:#EDE0C8;font:700 16px 'Public Sans',Arial,sans-serif;cursor:pointer;margin-top:4px}",
@@ -810,12 +812,65 @@
       if (/^short:/i.test(line)) { return; }
       if (!line) { flushPara(); flushList(); return; }
       if (line === "{records}") { flushPara(); flushList(); box.appendChild(recordsList(info)); return; }
+      if (line === "{societies}") { flushPara(); flushList(); box.appendChild(societiesList(info)); return; }
       if (line.indexOf("## ") === 0) { flushPara(); flushList(); var h = document.createElement("h3"); h.textContent = fill(line.slice(3)); box.appendChild(h); return; }
       if (line.indexOf("- ") === 0) { flushPara(); if (!ul) { ul = document.createElement("ul"); box.appendChild(ul); } var li = document.createElement("li"); li.textContent = fill(line.slice(2)); ul.appendChild(li); return; }
       flushList(); para.push(line);
     });
     flushPara();
   }
+  /* local societies for this county, from the shared societies.txt */
+  function hubSlug() { var m = location.pathname.match(/\/counties\/([^\/]+)/i); return m ? m[1].toLowerCase() : ""; }
+  function parseSocieties(t) {
+    var out = [];
+    t.split(/\r?\n/).forEach(function (line) {
+      line = line.trim();
+      if (!line || line.charAt(0) === "#") { return; }
+      var f = line.split("|").map(function (x) { return x.trim(); });
+      if (f.length >= 2 && f[0] && f[1]) { out.push({ county: f[0].toLowerCase().replace(/\s+county$/, "").replace(/\s+/g, "-"), name: f[1], url: f[2] || "", note: f[3] || "" }); }
+    });
+    return out;
+  }
+  function societyItems(list) {
+    var ul = document.createElement("ul");
+    list.forEach(function (x) {
+      var li = document.createElement("li");
+      if (/^https?:\/\//i.test(x.url)) {
+        var a = document.createElement("a"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = x.name;
+        a.setAttribute("aria-label", x.name + " (opens their website in a new tab)");
+        li.appendChild(a);
+      } else { var b = document.createElement("b"); b.textContent = x.name; li.appendChild(b); }
+      if (x.note) { li.appendChild(document.createTextNode(". " + x.note)); }
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  function countyLabel(slug) { return slug.split("-").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ") + " County"; }
+  function societiesList(info) {
+    var slug = hubSlug(), all = societies || [], box = document.createElement("div");
+    var mine = all.filter(function (x) { return x.county === slug; });
+    if (mine.length) { box.appendChild(societyItems(mine)); }
+    else {
+      var p = document.createElement("p");
+      p.textContent = "We have not listed a society for " + info.county + " yet. If you know of one, please let us know.";
+      box.appendChild(p);
+    }
+    var others = all.filter(function (x) { return x.county !== slug; });
+    if (others.length) {
+      var d = document.createElement("details"), sm = document.createElement("summary");
+      sm.textContent = "See societies in all counties"; sm.className = "kc-allsoc";
+      d.appendChild(sm);
+      var order = [], by = {};
+      all.forEach(function (x) { if (!by[x.county]) { by[x.county] = []; order.push(x.county); } by[x.county].push(x); });
+      order.sort().forEach(function (c) {
+        var h = document.createElement("h4"); h.textContent = countyLabel(c); d.appendChild(h);
+        d.appendChild(societyItems(by[c]));
+      });
+      box.appendChild(d);
+    }
+    return box;
+  }
+
   function shortLine(text) { var m = (text || "").match(/^\s*short:\s*(.+)$/im); return m ? m[1].trim() : ""; }
 
   function tagNeighbors() {
@@ -1139,6 +1194,7 @@
     if (after) { after.parentNode.insertBefore(indep, after.nextSibling); }
     anchor.parentNode.insertBefore(bar, anchor.nextSibling);
 
+    getText("/societies.txt").then(function (t) { if (t.trim()) { societies = parseSocieties(t); } });
     getText("newspapers.txt").then(function (t) { if (t.trim()) { var ps = parsePapers(t); if (ps.length) { papers = ps; } } });
     getText("/research-help.txt").then(function (t) { if (t.trim()) { helpText = t; } });
     getText("/about-khgn.txt").then(function (t) { if (t.trim()) { aboutText = t; var sh = shortLine(t); if (sh) { setIndep(sh); } } });
