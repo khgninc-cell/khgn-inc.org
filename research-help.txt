@@ -1,6 +1,7 @@
 # Research Help panel for every County Hub. Edit here once; all hubs update.
 # "## " starts a heading, "- " starts a bullet, a blank line starts a new paragraph.
 # {county} is filled in for each hub. A line reading just {records} becomes that county's records list.
+# A line reading just {societies} becomes that county's list from societies.txt (main folder).
 ## How to use this page
 - Use the buttons in the bar to jump to each part of the page.
 - In The Town Crier, pick a newspaper issue, or search for a name. Then use the red button to read the whole original newspaper, page by page, at the Library of Congress.
@@ -8,6 +9,13 @@
 
 ## Where to find the records for {county}
 {records}
+
+## Local historical and genealogical societies for {county}
+{societies}
+
+KHGN, Inc. is not affiliated with these groups. We are a separate, independent organization. We list them because they hold records, photographs, family files, and local knowledge you will not find anywhere else, including here.
+
+Most local societies and museums are run by volunteers and depend on memberships, donations, and visitors to keep going. Some have already closed. In Knox County, for example, the Knox County Genealogical Society closed in 2005 and the Corbin Genealogical Society in 2012; both gave their collections to the Knox Historical Museum so the records would not be lost. If a society helps your research, please consider joining, donating, volunteering, or simply paying them a visit.
 
 ## Reading old newspapers
 - Old newspapers can contain mistakes in names, dates, ages, and places. Spellings changed often.
