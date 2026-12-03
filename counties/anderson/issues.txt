@@ -1,5 +1,8 @@
-# Anderson County, KHGN, Inc. - newspaper issues for The Town Crier
-# One Library of Congress front-page link per line, then | and the paper's name.
-# Readers can see every issue on the Library of Congress calendar from the
-# Town Crier menu (Read a Newspaper). Add more favorite issues below any time.
-https://www.loc.gov/resource/sn86069242/1885-08-06/ed-1/?sp=1 | Anderson News
+# Anderson County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Anderson County Newspapers at the Library of Congress
+The Anderson News | Lawrenceburg | 1885 on | sn86069242 | More than 1,100 issues online, 1885 to 1929.
+It | Lawrenceburg | 1903 | sn86069240 | A short-lived Lawrenceburg paper; four issues from early 1903 are online, about two weeks apart.
