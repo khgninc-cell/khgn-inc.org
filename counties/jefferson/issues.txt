@@ -1,0 +1,22 @@
+# Jefferson County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Years are the years each paper was printed, from the Library's catalog;
+# not every year is online. Lines starting with # are notes.
+Title: Jefferson County Newspapers at the Library of Congress
+The Louisville Daily Journal | Louisville | 1833 to 1868 | sn84027471
+Louisville Weekly Journal | Louisville | 1840 to 1868 | sn82016286
+Louisville Anzeiger | Louisville | 1840s to 1938 | sn83045285 | German-language.
+Louisville Weekly Courier | Louisville | 1846 to 1868 | sn84038556
+The Examiner | Louisville | 1847 to 1849 | sn82015050
+The Louisville Daily Courier | Louisville | 1851 to 1860s | sn82016258
+Omnibus | Louisville | 1867 on | sn87060184
+The Courier-Journal | Louisville | 1869 on | sn83045188
+Weekly Courier-Journal | Louisville | 1874 to 1917 | sn84038560
+The Ohio Falls Express | Louisville | 1878 on | sn84025830
+American Baptist | Louisville | 1879 on | sn93062854
+The Bulletin | Louisville | 1800s | sn83016361
+The Twice-A-Week Courier-Journal | Louisville | 1897 on | sn86063243
+Kentucky Irish American | Louisville | 1898 to 1968 | sn86069180 | More than 1,100 issues online.
+Ohio Valley Worker | Louisville | 1904 on | sn2007058207 | Labor paper of the Federated Trades Council of Louisville.
