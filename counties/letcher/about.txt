@@ -1,0 +1,15 @@
+# Letcher County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/letcher/about.txt in the public repository.
+
+Formed | 1842
+Formed from | Parts of Perry and Harlan counties (local histories say a small part came from Pike)
+Named for | Robert P. Letcher, governor of Kentucky, 1840 to 1844
+History | Letcher County was formed in 1842 as Kentucky's 95th county, after residents asked the legislature for a county of their own instead of being governed from distant county seats. Local histories say most of its land came from Perry County, the Cumberland River section from Harlan County, and part of the area around Jenkins and Beefhide Creek from Pike County. The county seat is Whitesburg.
+History | Coal boom: In the early 1900s coal companies bought land and mineral rights across the county. The Consolidation Coal Company built the town of Jenkins, named for Baltimore banker George C. Jenkins, and the railroad reached Jenkins about 1912. With Consolidation's 14 tipples, Letcher County was the largest coal producer in Kentucky in 1916.
+History | Because Letcher County was formed in 1842, records for families living there before then are found in Perry, Harlan, and Pike counties. The Kentucky Department for Libraries and Archives lists no courthouse disaster for Letcher County.
+Source | Kentucky Historical Society, Historical Marker #809, "County Named, 1842"
+Source | Kentucky Historical Society, Historical Marker #1804, "Jenkins"
+Source | Kentucky Department for Libraries and Archives, Kentucky County Formation Chart
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | John E. Kleber, ed., The Kentucky Encyclopedia (Lexington: University Press of Kentucky, 1992)
