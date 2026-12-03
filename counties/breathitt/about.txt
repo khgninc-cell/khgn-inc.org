@@ -1,0 +1,14 @@
+# Breathitt County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/breathitt/about.txt in the public repository.
+
+Formed | 1839
+Formed from | Parts of Estill, Clay, and Perry counties
+Named for | John Breathitt, governor of Kentucky, who died in office in 1834
+History | Breathitt County was formed in 1839. Its county seat was first named Breathitt; in 1845 the name was changed to Jackson, honoring Andrew Jackson, hero of New Orleans and seventh U.S. President.
+History | Breathitt's violent feuds earned it the name "Bloody Breathitt." The Breathitt County News, founded at Jackson in 1901, became known for its reporting on them. The Library of Congress has 212 issues, 1903 to 1909, free to read: open The Town Crier menu and choose Read a Newspaper.
+History | Records: The Kentucky Department for Libraries and Archives lists courthouse disasters in Breathitt County in 1866 and 1873, and the 1873 fire is reported to have destroyed most of the county's records. For families before 1839, check Estill, Clay, and Perry counties.
+Source | Kentucky Historical Society, Historical Marker #961, "Breathitt County"
+Source | Library of Congress, Chronicling America, Breathitt County News (Jackson, Ky.)
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | John E. Kleber, ed., The Kentucky Encyclopedia (Lexington: University Press of Kentucky, 1992)
