@@ -1,0 +1,16 @@
+# Warren County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/warren/about.txt in the public repository.
+
+Formed | 1796 (approved December 19, 1796; took effect March 1, 1797)
+Formed from | Part of Logan County
+Named for | Maj. Gen. Joseph Warren, who died at the Battle of Bunker Hill in 1775
+History | Warren County was Kentucky's 24th county. Parts of Barren, Allen, Edmonson, and Simpson counties were later taken from its original boundaries.
+History | Bowling Green, the county seat, was laid out in 1798 on land donated by Robert and George Moore. Its early name was written "Bolin Green," and it was proclaimed the county seat by the legislature in 1809.
+History | Civil War: Confederate troops under Gen. Simon B. Buckner seized Bowling Green on September 18, 1861, and Kentucky's provisional Confederate government chose the town as its capital. Union troops occupied Bowling Green on February 14, 1862, after the Confederates withdrew to Tennessee.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Warren County in 1864. For families before 1797, check Logan County; for later families near the edges, check Barren, Allen, Edmonson, and Simpson counties.
+Source | Kentucky Historical Society, Historical Marker #987, "Warren County"
+Source | Kentucky Historical Society, Historical Marker #997, "Bowling Green"
+Source | Kentucky Historical Society, Historical Marker #67, "Confederate State Capital"
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | John E. Kleber, ed., The Kentucky Encyclopedia (Lexington: University Press of Kentucky, 1992)
