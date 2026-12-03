@@ -1,0 +1,16 @@
+# Jefferson County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/jefferson/about.txt in the public repository.
+
+Formed | 1780
+Formed from | Kentucky County, Virginia
+Named for | Thomas Jefferson, then governor of Virginia, later third U.S. President
+History | Jefferson County is one of the three original counties formed in 1780, when Virginia divided Kentucky County into Jefferson, Fayette, and Lincoln counties. It was part of Virginia until Kentucky became a state in 1792. At first it took in all of 19 present-day counties and parts of 11 others, and it was reduced to its present size by 1811.
+History | Louisville, the county seat, was founded at the Falls of the Ohio in 1778 by George Rogers Clark and named for King Louis XVI of France. Governor Thomas Jefferson signed the town's first charter.
+History | In 2003 the city of Louisville and Jefferson County merged into one government, Louisville Metro.
+History | Because Jefferson County once covered so much of early Kentucky, families from many later counties appear in its earliest records. The Kentucky Department for Libraries and Archives lists a courthouse disaster in Jefferson County in 1905, so check what survives before assuming a record is lost.
+Source | Kentucky Historical Society, Historical Marker, "Jefferson County"
+Source | Kentucky Historical Society, Historical Marker, "City and County Named" (Jefferson County Courthouse)
+Source | Kentucky Department for Libraries and Archives, Kentucky County Formation Chart
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | John E. Kleber, ed., The Kentucky Encyclopedia (Lexington: University Press of Kentucky, 1992)
