@@ -1,0 +1,14 @@
+# Leslie County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/leslie/about.txt in the public repository.
+
+Formed | 1878
+Formed from | Parts of Clay, Harlan, and Perry counties
+Named for | Preston H. Leslie, Governor of Kentucky from 1871 to 1875, and later Territorial Governor of Montana. He died in 1907 and is buried in Montana.
+History | Leslie County's county seat, Hyden, is named for State Senator John Hyden (1814-1883) of Clay County, one of the commissioners appointed to establish the county. For years its rugged mountain land kept the county isolated.
+History | Records: The Kentucky Department for Libraries and Archives lists no courthouse disaster for Leslie County. For families before 1878, check Clay, Harlan, and Perry counties.
+History | Newspapers: We have not found a Leslie County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #213, "Leslie County"
+Source | Leslie County Fiscal Court, "About Us"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
