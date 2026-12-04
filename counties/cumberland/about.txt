@@ -1,0 +1,15 @@
+# Cumberland County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/cumberland/about.txt in the public repository.
+
+Formed | 1799
+Formed from | Part of Green County
+Named for | The Cumberland River, which flows through the county from end to end
+History | Cumberland County was organized from Green County in the late 1790s. Its county seat, Burkesville, grew up along the river, and steamboats later made the Cumberland the county's highway. In 1829 an early oil well, often called the first commercial oil well in the United States, was struck about three miles north of Burkesville.
+History | Records: The Kentucky Department for Libraries and Archives lists courthouse disasters in Cumberland County in 1826, 1865, and 1933, which may have caused some loss of records. For the earliest families, check Green County.
+History | Newspapers: No Cumberland County paper is free to read at the Library of Congress yet. Cumberland County news often appeared in the Adair County News of Columbia, in Adair County next door, which is free to read there.
+Source | Kentucky Historical Society, Historical Marker #959, "Cumberland County"
+Source | "The History of Cumberland County" marker, Burkesville
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America, The Adair County News (Columbia, Ky.)
