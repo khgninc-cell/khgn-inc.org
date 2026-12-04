@@ -1,0 +1,13 @@
+# Simpson County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/simpson/about.txt in the public repository.
+
+Formed | 1819
+Formed from | Parts of Allen, Logan, and Warren counties
+Named for | Capt. John Simpson, who fought under "Mad Anthony" Wayne at Fallen Timbers in 1794, settled in Shelby County, and was Speaker of the Kentucky House in 1811. He was killed at the Battle of the River Raisin on January 22, 1813. Simpsonville in Shelby County is also named for him.
+History | Simpson County's county seat is Franklin.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Simpson County in 1882, which may have caused some loss of records. For families before 1819, check Allen, Logan, and Warren counties.
+History | Newspapers: We have not found a Simpson County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #912, "County Named, 1819"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
