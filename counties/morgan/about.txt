@@ -1,0 +1,17 @@
+# Morgan County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/morgan/about.txt in the public repository.
+
+Formed | 1822 (act of December 7, 1822; the first county court met March 10, 1823)
+Formed from | Parts of Bath and Floyd counties
+Named for | Gen. Daniel Morgan, a Revolutionary War hero
+County seat | West Liberty, on the Licking River
+History | The name puzzle: the county seat began as a settlement called Wells Mill. When it became the county seat, Pike County was expected to name its own new county seat "Liberty," so Morgan County named its town West Liberty, to the west of it. Pike County chose the name Pikeville instead, leaving West Liberty with no Liberty to its east. The real Liberty, in Casey County, is far to the west.
+History | During the Civil War much of West Liberty was burned, including the courthouse. In 1869 part of Morgan County went to form Menifee County.
+History | Newspaper: The Licking Valley Courier of West Liberty is free to read at the Library of Congress, more than 340 issues from 1911 to 1921. Open The Town Crier menu and choose Read a Newspaper.
+History | Records: The Kentucky Department for Libraries and Archives lists courthouse disasters in Morgan County in 1862 and 1925. Check Bath and Floyd counties for families before 1823, and Menifee County for families on the western side after 1869.
+Source | Kentucky Historical Society, Historical Marker #1991, "Founding of Morgan County"
+Source | Morgan County Fiscal Court, About Morgan County (morgancounty.ky.gov)
+Source | Kentucky Atlas and Gazetteer, West Liberty (kyatlas.com)
+Source | Library of Congress, Chronicling America, Licking Valley Courier (West Liberty, Ky.)
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
