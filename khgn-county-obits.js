@@ -726,7 +726,7 @@
   ].join("\n");
 
   var CATS = ["photos", "tc-feuds", "tc-obituaries", "getting-started", "events"];
-  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, societies = null, papers = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
+  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, societies = null, papers = null, districts = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
 
   function addStyle() {
     var css = [
@@ -845,6 +845,21 @@
     });
     return ul;
   }
+  /* district Facebook groups for this county, from the shared districts.txt:
+       Group name | Facebook link | County, County, County            */
+  function parseDistricts(t) {
+    var out = [];
+    t.split(/\r?\n/).forEach(function (line) {
+      line = line.trim();
+      if (!line || line.charAt(0) === "#") { return; }
+      var f = line.split("|").map(function (x) { return x.trim(); });
+      if (f.length < 3 || !f[0] || !/^https?:\/\//i.test(f[1])) { return; }
+      var cs = f[2].split(",").map(function (c) { return c.trim().toLowerCase().replace(/\s+county$/, "").replace(/\s+/g, "-"); }).filter(Boolean);
+      out.push({ name: f[0], url: f[1], counties: cs });
+    });
+    return out;
+  }
+  function myDistricts() { var slug = hubSlug(); return (districts || []).filter(function (d) { return d.counties.indexOf(slug) !== -1; }); }
   function countyLabel(slug) { return slug.split("-").map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ") + " County"; }
   function societiesList(info) {
     var slug = hubSlug(), all = societies || [], box = document.createElement("div");
@@ -1040,7 +1055,7 @@
     var has = {};
     SECTIONS.forEach(function (s) { if (visible(document.getElementById(s.id))) { has[s.id] = s.label; } });
     var nb = neighborLinks();
-    var now = Object.keys(has).join(",") + "|" + nb.length + "|" + (papers ? papers.length : 0) + "|" + (window.KHGN_ISSUES || []).length;
+    var now = Object.keys(has).join(",") + "|" + nb.length + "|" + (papers ? papers.length : 0) + "|" + myDistricts().length + "|" + (window.KHGN_ISSUES || []).length;
     if (now === sig) { return; }
     sig = now;
     closeDrop(); list.innerHTML = ""; menus.innerHTML = ""; here = {};
@@ -1102,12 +1117,19 @@
       menuLink(m, hubsLink, "All County Hubs");
     }, has.neighbors ? ["neighbors"] : []);
 
-    if (fbLink && !nb.length) {
+    var dg = myDistricts();
+    if (fbLink && !nb.length && !dg.length) {
       var fa = addLink(fbLink.href, "Facebook", "kc-fb");
       fa.target = "_blank"; fa.rel = "noopener"; fa.setAttribute("aria-label", fbLink.textContent.trim() || "Facebook group");
-    } else if (fbLink || nb.length) {
+    } else if (fbLink || nb.length || dg.length) {
       addDrop("Facebook", "kc-fb", function (m) {
         if (fbLink) { menuLink(m, fbLink.href, fbLink.textContent.trim() || "Our Facebook group", true); }
+        if (dg.length) {
+          menuSep(m);
+          menuNote(m, dg.length === 1 ? "District group:" : "District groups:");
+          dg.forEach(function (d) { menuLink(m, d.url, d.name, true).setAttribute("aria-label", d.name + ", district Facebook group (opens in a new tab)"); });
+        }
+        if (!nb.length) { return; }
         menuSep(m);
         var note = menuNote(m, "Bordering county groups:");
         loadNeighborGroups(nb).then(function (groups) {
@@ -1195,6 +1217,7 @@
     anchor.parentNode.insertBefore(bar, anchor.nextSibling);
 
     getText("/societies.txt").then(function (t) { if (t.trim()) { societies = parseSocieties(t); } });
+    getText("/districts.txt").then(function (t) { if (t.trim()) { districts = parseDistricts(t); render(); } });
     getText("newspapers.txt").then(function (t) { if (t.trim()) { var ps = parsePapers(t); if (ps.length) { papers = ps; render(); } } });
     getText("/research-help.txt").then(function (t) { if (t.trim()) { helpText = t; } });
     getText("/about-khgn.txt").then(function (t) { if (t.trim()) { aboutText = t; var sh = shortLine(t); if (sh) { setIndep(sh); } } });
