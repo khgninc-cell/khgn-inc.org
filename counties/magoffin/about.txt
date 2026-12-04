@@ -1,0 +1,15 @@
+# Magoffin County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/magoffin/about.txt in the public repository.
+
+Formed | 1860
+Formed from | Parts of Floyd, Johnson, and Morgan counties
+Named for | Beriah Magoffin (1815-1885) of Harrodsburg, Governor of Kentucky from 1859 to 1862
+History | Magoffin County was formed on February 22, 1860, mainly along the upper Licking River. Its county seat, Salyersville, was first called Adamsville, for William "Uncle Billie" Adams, who gave the land for the courthouse square. It was renamed for State Representative Samuel Salyer, who sponsored the bill creating the county.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Magoffin County in 1957, which may have caused some loss of records. For families before 1860, check Floyd, Johnson, and Morgan counties.
+History | Newspapers: Magoffin County news often appeared in neighboring papers that are free to read at the Library of Congress: the Licking Valley Courier of West Liberty in Morgan County, and the Big Sandy News of Louisa, which covered the Big Sandy Valley along with Floyd and Magoffin counties.
+Source | Kentucky Historical Society, Historical Marker #786, "County Named, 1860"
+Source | Kentucky Historical Society, Historical Marker, "Wm. (Uncle Billie) Adams"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America, Licking Valley Courier (West Liberty, Ky.) and The Big Sandy News (Louisa, Ky.)
