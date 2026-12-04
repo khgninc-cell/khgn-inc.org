@@ -1,0 +1,13 @@
+# Allen County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/allen/about.txt in the public repository.
+
+Formed | 1815
+Formed from | Parts of Barren and Warren counties
+Named for | Lieut. Col. John Allen (1771-1813), born in Virginia, came to Kentucky in 1779, Shelby County lawyer, and state representative and senator. He was killed at the Battle of the River Raisin on January 22, 1813, one of nine officers from that battle for whom Kentucky counties are named.
+History | Allen County's county seat and only city is Scottsville.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Allen County in 1902, which may have caused some loss of records. For families before 1815, check Barren and Warren counties.
+History | Newspapers: We have not found a Allen County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #760, "County Named, 1815"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
