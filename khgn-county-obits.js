@@ -1040,7 +1040,7 @@
     var has = {};
     SECTIONS.forEach(function (s) { if (visible(document.getElementById(s.id))) { has[s.id] = s.label; } });
     var nb = neighborLinks();
-    var now = Object.keys(has).join(",") + "|" + nb.length;
+    var now = Object.keys(has).join(",") + "|" + nb.length + "|" + (papers ? papers.length : 0) + "|" + (window.KHGN_ISSUES || []).length;
     if (now === sig) { return; }
     sig = now;
     closeDrop(); list.innerHTML = ""; menus.innerHTML = ""; here = {};
@@ -1195,7 +1195,7 @@
     anchor.parentNode.insertBefore(bar, anchor.nextSibling);
 
     getText("/societies.txt").then(function (t) { if (t.trim()) { societies = parseSocieties(t); } });
-    getText("newspapers.txt").then(function (t) { if (t.trim()) { var ps = parsePapers(t); if (ps.length) { papers = ps; } } });
+    getText("newspapers.txt").then(function (t) { if (t.trim()) { var ps = parsePapers(t); if (ps.length) { papers = ps; render(); } } });
     getText("/research-help.txt").then(function (t) { if (t.trim()) { helpText = t; } });
     getText("/about-khgn.txt").then(function (t) { if (t.trim()) { aboutText = t; var sh = shortLine(t); if (sh) { setIndep(sh); } } });
 
