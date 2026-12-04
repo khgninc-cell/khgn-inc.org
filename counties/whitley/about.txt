@@ -1,0 +1,14 @@
+# Whitley County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/whitley/about.txt in the public repository.
+
+Formed | 1818
+Formed from | Knox County
+Named for | Col. William Whitley (1749-1813), Virginia-born pioneer who came to Kentucky in 1775, guarded settlers on the Wilderness Road, and was killed at the Battle of the Thames in the War of 1812. His home, Sportsman's Hill, is preserved as a Kentucky State Historic Site.
+History | Whitley County was created on January 17, 1818, from the southwest part of Knox County, and its southern edge borders Tennessee. Its county seat, Williamsburg, is also named for Colonel Whitley. The town was first known as Whitley Courthouse, and the first court was held in 1818 in the home of Samuel Cox, who gave land for the courthouse.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Whitley County in 1930, which may have caused some loss of records. For families before 1818, check Knox County. Whitley County later gave land to Laurel (1826), Bell (1871), and McCreary (1912) counties, so check those counties' records too.
+History | Newspapers: No Whitley County paper is free to read at the Library of Congress yet. Whitley County news often appeared in The Mountain Advocate of Barbourville, next door in Knox County, which is free to read there.
+Source | Kentucky Historical Society, Historical Marker #1067, "County Named, 1818"
+Source | Kentucky Historical Society, ExploreKYHistory, "Explore Whitley County, Kentucky"
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America, The Mountain Advocate (Barbourville, Ky.)
