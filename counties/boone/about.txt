@@ -1,0 +1,14 @@
+# Boone County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/boone/about.txt in the public repository.
+
+Formed | 1798 (the state's county formation table lists 1799)
+Formed from | Part of Campbell County
+Named for | Daniel Boone, the Kentucky pioneer and explorer
+History | Boone County lies in the northernmost part of Kentucky, along the Ohio River. Its county seat is Burlington, where the first county court was set in June 1799. Big Bone Lick, the "graveyard of the mammoth," is in the county.
+History | Records: For families before 1798, check Campbell County. The Kentucky Department for Libraries and Archives' list of courthouse disasters does not include Boone County.
+History | Newspapers: We have not found a Boone County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #1253, "Boone County, 1798"
+Source | Kentucky Historical Society, ExploreKYHistory, "Explore Boone County, Kentucky"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
