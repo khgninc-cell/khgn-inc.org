@@ -1,0 +1,15 @@
+# Lee County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/lee/about.txt in the public repository.
+
+Formed | 1870
+Formed from | Parts of Breathitt, Estill, Owsley, and Wolfe counties
+Named for | The state historical marker says General Robert E. Lee. Some historians think the name may instead come from Lee County, Virginia, home of many early settlers, which was named for his father, "Light Horse" Henry Lee.
+History | Lee County was established on March 1, 1870, as Kentucky's 115th county. Its county seat is Beattyville, where the North and South Forks meet to form the Kentucky River.
+History | Records: The Kentucky Department for Libraries and Archives lists no courthouse disaster for Lee County. For families before 1870, check Breathitt, Estill, Owsley, and Wolfe counties.
+History | Newspapers: We have not found a Lee County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #792, "County Named, 1870"
+Source | Kentucky Historical Society, Historical Marker, "Kentucky River Forms Here"
+Source | Lee County Fiscal Court, "About Lee County"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
