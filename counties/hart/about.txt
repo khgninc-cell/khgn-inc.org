@@ -1,0 +1,14 @@
+# Hart County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/hart/about.txt in the public repository.
+
+Formed | 1819
+Formed from | Parts of Hardin and Barren counties
+Named for | Captain Nathaniel Gray Smith Hart (1784-1813), whom the state marker names as "Nathaniel G. T. Hart" [sic], a Lexington lawyer and merchant, wounded and captured at the Battle of the River Raisin in the War of 1812. His remains were later moved to Frankfort.
+History | Hart County was created on January 19, 1819. Its county seat is Munfordville.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Hart County in 1928, which may have caused some loss of records. For families before 1819, check Hardin and Barren counties.
+History | Newspapers: We have not found a Hart County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #43, "Hart County"
+Source | Kentucky Historical Society, ExploreKYHistory, "Hart County, Kentucky"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
