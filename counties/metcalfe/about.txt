@@ -1,0 +1,14 @@
+# Metcalfe County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/metcalfe/about.txt in the public repository.
+
+Formed | 1860
+Formed from | Parts of Adair, Barren, Cumberland, Green, and Monroe counties
+Named for | Thomas Metcalfe (1780-1855), born in Virginia, captain of Kentucky volunteers in the War of 1812, congressman, Governor of Kentucky from 1828 to 1832, and U.S. senator. A stonemason by trade, he was called "Old Stone Hammer."
+History | Metcalfe County was formed in May 1860. Its county seat and only city is Edmonton.
+History | Records: The Kentucky Department for Libraries and Archives lists courthouse disasters in Metcalfe County in 1865 and 1867, which may have caused some loss of records. For families before 1860, check Adair, Barren, Cumberland, Green, and Monroe counties.
+History | Newspapers: No Metcalfe County paper is free to read at the Library of Congress yet. Metcalfe County news often appeared in the Adair County News of Columbia, in Adair County next door, which is free to read there.
+Source | Kentucky Historical Society, Historical Marker #799, "County Named, 1860"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America, The Adair County News (Columbia, Ky.)
