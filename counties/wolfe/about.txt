@@ -1,0 +1,13 @@
+# Wolfe County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/wolfe/about.txt in the public repository.
+
+Formed | 1860
+Formed from | Parts of Breathitt, Morgan, Owsley, and Powell counties
+Named for | Nathaniel Wolfe (1810-1865), a native of Virginia, Commonwealth's Attorney for Jefferson County, and state legislator
+History | Wolfe County was the 110th of Kentucky's 120 counties. Its county seat, Campton, was first settled in the late 1810s and became the county seat in 1860.
+History | Records: The Kentucky Department for Libraries and Archives lists courthouse disasters in Wolfe County in 1886 and 1913, when the courthouse burned, which may have caused loss of records. For families before 1860, check Breathitt, Morgan, Owsley, and Powell counties. Wolfe later gave land to Lee County in 1870.
+History | Newspapers: We have not found a Wolfe County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #1256, "Wolfe County, 1860"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
