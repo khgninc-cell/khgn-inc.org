@@ -1,0 +1,13 @@
+# McCreary County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/mccreary/about.txt in the public repository.
+
+Formed | 1912
+Formed from | Parts of Pulaski, Wayne, and Whitley counties
+Named for | James B. McCreary (1838-1918), colonel of the 11th Kentucky Cavalry, C.S.A., twice Governor of Kentucky (1875-79 and 1911-15), and U.S. congressman. The county was created during his second term as governor.
+History | McCreary County was the last formed of Kentucky's 120 counties. Its county seat is Whitley City.
+History | Records: The Kentucky Department for Libraries and Archives lists courthouse disasters in McCreary County in 1927 and 1951, which may have caused some loss of records. For families before 1912, check Pulaski, Wayne, and Whitley counties.
+History | Newspapers: We have not found a McCreary County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #1243, "McCreary County, 1912"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
