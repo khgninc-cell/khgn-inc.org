@@ -1,0 +1,14 @@
+# Taylor County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/taylor/about.txt in the public repository.
+
+Formed | 1848
+Formed from | Part of Green County
+Named for | General Zachary Taylor, Kentucky soldier and twelfth President of the United States
+History | Taylor County was Kentucky's 100th county, established by the legislature in 1848. Its county seat, Campbellsville, was first settled about 1800.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Taylor County in 1864, which may have caused some loss of records. For families before 1848, check Green County.
+History | Newspapers: No Taylor County paper is free to read at the Library of Congress yet. Taylor County news often appeared in the Adair County News of Columbia, in Adair County next door, which is free to read there.
+Source | Kentucky Historical Society, Historical Marker, "Campbellsville / Taylor County"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America, The Adair County News (Columbia, Ky.)
