@@ -1,0 +1,16 @@
+# Monroe County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/monroe/about.txt in the public repository.
+
+Formed | 1820
+Formed from | Parts of Barren and Cumberland counties
+Named for | James Monroe, fifth President of the United States and author of the Monroe Doctrine
+County seat | Tompkinsville, named for Daniel D. Tompkins, Monroe's Vice President
+History | Monroe County is the only one of the 2,957 counties in the United States named for a President whose county seat is named for that President's Vice President. James Monroe and Daniel Tompkins served together for two terms, 1817 to 1825.
+History | Tompkinsville was formerly known as Watson's Store. Older records and letters may use the earlier name.
+History | During the Civil War, Tompkinsville was the site of Confederate Gen. John Hunt Morgan's first raid into Kentucky, in 1862.
+History | Records: The Kentucky Department for Libraries and Archives lists courthouse disasters in Monroe County in 1863 and 1887, and the 1887 fire is reported to have destroyed almost all of the county's records. Check Barren and Cumberland counties for families before 1820, and look for church, cemetery, and family records to fill the gaps.
+Source | Kentucky Historical Society, Historical Marker #1093, "Monroe County-Tompkinsville"
+Source | Kentucky Secretary of State, Land Office, Kentucky Cities: Tompkinsville
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | John E. Kleber, ed., The Kentucky Encyclopedia (Lexington: University Press of Kentucky, 1992)
