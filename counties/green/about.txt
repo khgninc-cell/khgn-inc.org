@@ -1,0 +1,14 @@
+# Green County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/green/about.txt in the public repository.
+
+Formed | 1793
+Formed from | Parts of Lincoln and Nelson counties
+Named for | General Nathanael Greene of the Revolutionary War, who fought at Trenton, Brandywine, and Monmouth, and whose Carolina campaign forced the British to leave Charleston in 1782
+History | Green County was created by the legislature on December 20, 1792, as Kentucky's 16th county. Its county seat is Greensburg. The Green River flows east to west through the county.
+History | Records: The Kentucky Department for Libraries and Archives lists no courthouse disaster for Green County. Green County is a "mother county": Cumberland, Adair, and Taylor were formed entirely from it, and parts of Pulaski, Barren, Hart, and Metcalfe came from it too. Early records for families in all those counties may be here.
+History | Newspapers: No Green County paper is free to read at the Library of Congress yet. Green County news often appeared in the Adair County News of Columbia, in Adair County next door, which is free to read there.
+Source | Kentucky Historical Society, Historical Marker #1239, "Green County"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America, The Adair County News (Columbia, Ky.)
