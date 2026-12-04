@@ -1,0 +1,16 @@
+# Johnson County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/johnson/about.txt in the public repository.
+
+Formed | 1843
+Formed from | Parts of Floyd, Lawrence, and Morgan counties
+Named for | Richard Mentor Johnson, War of 1812 colonel, U.S. representative and senator from Kentucky, and Vice President of the United States, 1837 to 1841
+History | Johnson County was formed on February 24, 1843, along the Big Sandy River in eastern Kentucky. Its county seat is Paintsville, on Paint Creek, which became the county seat the same year.
+History | Records: For families living in the area before 1843, check Floyd, Lawrence, and Morgan counties. Johnson County later gave land to form Magoffin County (1860) and Martin County (1870), so families who never moved may show up in those counties' records too.
+History | Civil War: State historical markers in Johnson County mark the arrival of Union troops at Paintsville in January 1862, the month of the Battle of Middle Creek in neighboring Floyd County, and John Hunt Morgan's 1864 retreat through Paintsville on his last Kentucky raid.
+History | Newspapers: No Johnson County paper is free to read at the Library of Congress yet. The Big Sandy News of Louisa, in Lawrence County next door, kept a news bureau in Paintsville and is free to read there for the years 1885 to 1929.
+Source | Kentucky Historical Society, Historical Marker #1125, "County Named, 1843"
+Source | Kentucky Historical Society, ExploreKYHistory, "Explore Johnson County, Kentucky" (Markers #608 and #700)
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky (no disaster listed for Johnson County)
+Source | Library of Congress, Chronicling America, The Big Sandy News (Louisa, Ky.)
