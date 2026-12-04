@@ -1,0 +1,14 @@
+# Owen County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/owen/about.txt in the public repository.
+
+Formed | 1819
+Formed from | Parts of Franklin, Gallatin, Scott, and Pendleton counties
+Named for | Col. Abraham Owen (1769-1811), Kentucky legislator and frontier soldier, killed at the Battle of Tippecanoe on November 7, 1811. The city of Owensboro is also named for him.
+History | Owen County was approved on February 6, 1819, as Kentucky's 63rd county. Its first county seat was Heslerville, now Hesler, on land owned by Jacob Hesler, where the county court first met in his home. The seat later moved to Owenton, where it remains.
+History | Records: The Kentucky Department for Libraries and Archives lists no courthouse disaster for Owen County. For families before 1819, check Franklin, Gallatin, Scott, and Pendleton counties.
+History | Newspapers: No Owen County paper is free to read at the Library of Congress yet. Owen County news sometimes appeared in the Louisville papers, which are free to read there.
+Source | Kentucky Historical Society, Historical Marker #831, "County Named, 1819"
+Source | Kentucky Historical Society, Historical Marker, "First County Seat"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
