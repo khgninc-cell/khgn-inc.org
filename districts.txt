@@ -1,0 +1,8 @@
+# KHGN, Inc. - District Facebook groups
+# One group per line:  Group name | Facebook link | County, County, County
+# Lines starting with # are notes and do not appear on the page.
+Clay County, Jackson County and Rockcastle County Ky History and Genealogy | https://www.facebook.com/groups/claycountyjacksoncountyrockcastlecountykentucky | Clay, Jackson, Rockcastle
+Bell County, Harlan County and Leslie County Ky History and Genealogy | https://www.facebook.com/groups/bellcountyharlancountylesliecountykentucky | Bell, Harlan, Leslie
+Adair County, Cumberland County, Metcalfe County Ky History and Genealogy | https://www.facebook.com/groups/adaircumberlandmetcalfecountykyhistoryandgenealogy | Adair, Cumberland, Metcalfe
+Allen County, Simpson County and Warren County Ky History and Genealogy | https://www.facebook.com/groups/allencountysimpsoncountywarrencounty | Allen, Simpson, Warren
+Knox, Laurel, McCreary and Whitley County Ky History and Genealogy | https://www.facebook.com/groups/BellKnoxLaurelMcCrearyWhitleyCountyKyHistoryandGen | Knox, Laurel, McCreary, Whitley
