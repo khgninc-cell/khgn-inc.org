@@ -1,0 +1,13 @@
+# Barren County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/barren/about.txt in the public repository.
+
+Formed | 1799 (the state historical marker gives 1798, the year the act passed)
+Formed from | Parts of Green and Warren counties
+Named for | The "barrens," the open grasslands or prairies of the region that early explorers and settlers crossed
+History | Barren County's county seat, Glasgow, was founded in 1799.
+History | Records: The Kentucky Department for Libraries and Archives lists no courthouse disaster for Barren County. For families before 1799, check Green and Warren counties.
+History | Newspapers: We have not found a Barren County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker, "Barren County, 1798"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
