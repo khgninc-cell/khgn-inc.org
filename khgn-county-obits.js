@@ -12,11 +12,13 @@
        Place: King, Knox County, Kentucky   (optional)
        Source: Mountain Advocate (Barbourville, Ky.), January 20, 1922, page 4
        Link: https://www.loc.gov/resource/...
+       Credit: "Busy Bee," Knox County team  (optional; shown below the story as
+               "KHGN volunteer transcription by ..., prepared with AI assistance")
        Each following line is one paragraph of the transcription.
        ---
 
    obituaries.txt  (one entry per line)
-       Name | Date of death | Newspaper and date | Text
+       Name | Date of death | Newspaper and date | Text | Credit (optional)
 
    Lines starting with # are notes and are ignored. Use items at least
    100 years old (public domain), proofread against the original.
@@ -80,13 +82,20 @@
       if (/^town crier style:\s*whole paper\s*$/i.test(line) && (!cur || (!cur.title && !cur.paras.length))) { wholePaper = true; return; }
       if (/^-{3,}$/.test(line)) { if (cur) { arts.push(cur); } cur = null; return; }
       if (!line) { return; }
-      if (!cur) { cur = { title: "", place: "", source: "", link: "", category: "", date: "", feud: "", event: "", paras: [] }; }
-      var m = line.match(/^(Title|Place|Source|Link|Category|Date|Feud|Event):\s*(.*)$/i);
+      if (!cur) { cur = { title: "", place: "", source: "", link: "", category: "", date: "", feud: "", event: "", credit: "", paras: [] }; }
+      var m = line.match(/^(Title|Place|Source|Link|Category|Date|Feud|Event|Credit):\s*(.*)$/i);
       if (m && !cur.paras.length) { cur[m[1].toLowerCase()] = m[2]; return; }
       cur.paras.push(line);
     });
     if (cur) { arts.push(cur); }
     return arts.filter(function (a) { return a.title && a.paras.length; });
+  }
+  /* KHGN volunteer credit: a modern note, kept apart from the old text and out of name searches */
+  function creditLine(c) {
+    c = String(c).trim().replace(/[,.;\s]*prepared with AI assistance\.?$/i, "");
+    var p = document.createElement("p"); p.className = "tc-credit";
+    p.textContent = "KHGN volunteer transcription by " + c + ", prepared with AI assistance";
+    return p;
   }
   function parseObits(text) {
     var out = [];
@@ -94,7 +103,7 @@
       line = line.trim();
       if (!line || line.charAt(0) === "#") { return; }
       var p = line.split("|").map(function (s) { return s.trim(); });
-      if (p[0]) { out.push({ name: p[0], date: p[1] || "", source: p[2] || "", text: p[3] || "" }); }
+      if (p[0]) { out.push({ name: p[0], date: p[1] || "", source: p[2] || "", text: p[3] || "", credit: p[4] || "" }); }
     });
     return out;
   }
@@ -178,6 +187,7 @@
       "#town-crier .tc-obits b{display:block;font-size:19px}",
       "#town-crier .tc-obits .tc-date{display:block;font-size:15px;color:#5E5242}",
       "#town-crier .tc-obits .tc-osrc{display:block;font-size:15px;color:#6B5A42;font-style:italic}",
+      "#town-crier .tc-credit{font:14px/1.4 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#6B5A42;border-top:1px solid #CDBFA5;margin:12px 0 8px;padding-top:6px}",
       "#town-crier .tc-issues{background:#1C140F;border:2px solid #B08D57;border-radius:12px;padding:16px 18px;margin:0 0 18px;color:#EDE0C8}",
       "#town-crier .tc-howto{margin:0 0 10px;font-size:18px;color:#EDE0C8;line-height:1.55}",
       "#town-crier .tc-howto-h{margin:0 0 8px;font-family:'Rye',Georgia,serif;font-size:23px;color:#F6D57A}",
@@ -379,6 +389,7 @@
       if (a.place) { body.appendChild(hl(el("p", "tc-place"), a.place)); }
       if (a.source) { body.appendChild(el("p", "tc-src", "From the " + a.source)); }
       a.paras.forEach(function (p) { body.appendChild(hl(el("p", "tc-p"), p)); });
+      if (a.credit) { body.appendChild(creditLine(a.credit)); }
       var links = el("div", "tc-links");
       if (/^https?:\/\//i.test(a.link)) {
         var o = el("a", "", "See the original newspaper page"); o.href = a.link; o.target = "_blank"; o.rel = "noopener"; links.appendChild(o);
@@ -400,6 +411,7 @@
         if (o.date) { li.appendChild(el("span", "tc-date", o.date)); }
         if (o.text) { li.appendChild(hl(el("p", "tc-p"), o.text)); }
         if (o.source) { li.appendChild(el("span", "tc-osrc", "Source: " + o.source)); }
+        if (o.credit) { li.appendChild(creditLine(o.credit)); }
         ol.appendChild(li);
         items.push({ issue: o.issue, cat: "Obituaries and Deaths", box: li, toc: null, text: (o.name + " " + o.text).toLowerCase() });
       });
