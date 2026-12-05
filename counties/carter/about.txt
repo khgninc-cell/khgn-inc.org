@@ -1,0 +1,15 @@
+# Carter County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/carter/about.txt in the public repository.
+
+Formed | 1838
+Formed from | Parts of Greenup and Lawrence counties
+Named for | Col. William Grayson Carter (died 1849), state senator from 1834 to 1838 and a grandson of Col. William Grayson of Virginia
+History | Carter was Kentucky's 88th county. Its county seat is Grayson. In its early years the county was noted for five iron furnaces, and its clay products industry grew in the late 1800s. Saltpeter Cave at Carter Caves was a source of saltpeter, used for gunpowder, during the War of 1812.
+History | Records: The Kentucky Department for Libraries and Archives lists no courthouse disaster for Carter County. For families before 1838, check Greenup and Lawrence counties.
+History | Newspapers: No Carter County paper is free to read at the Library of Congress yet. Carter County news may appear in the Big Sandy News of Louisa, in Lawrence County next door, which is free to read there.
+Source | Kentucky Historical Society, Historical Marker #1247, "County Named, 1838"
+Source | Carter County Fiscal Court, "History"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America, The Big Sandy News (Louisa, Ky.)
