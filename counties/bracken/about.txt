@@ -1,0 +1,12 @@
+# Bracken County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/bracken/about.txt in the public repository.
+
+Formed | 1797 (the act passed in 1796)
+Formed from | Parts of Campbell and Mason counties
+Named for | William Bracken, an early trapper and frontiersman of the area
+History | Bracken County lies along the Ohio River. Its county seat is Brooksville.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Bracken County in 1848, which may have caused some loss of records. For families before 1797, check Campbell and Mason counties.
+History | Newspapers: We have not found a Bracken County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
