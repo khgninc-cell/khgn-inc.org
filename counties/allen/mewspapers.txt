@@ -1,0 +1,7 @@
+# Allen County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Allen County Newspapers at the Library of Congress
+The Allen County Times | Scottsville | 1912 on | sn92056607 | Only one issue from 1912 is online (February 2); more issues begin in 1913. Choose a later year at the top of the calendar.
