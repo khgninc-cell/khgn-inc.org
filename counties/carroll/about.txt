@@ -1,0 +1,13 @@
+# Carroll County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/carroll/about.txt in the public repository.
+
+Formed | 1838
+Formed from | Parts of Gallatin, Henry, and Trimble counties
+Named for | Charles Carroll of Carrollton, Maryland, a bold signer of the Declaration of Independence and its last living signer
+History | Carroll County lies where the Kentucky River meets the Ohio. Its county seat, Carrollton, was first settled in 1792 and incorporated in 1794 as Port William, which was then the county seat of Gallatin County. The legislature renamed the town Carrollton when Carroll County was formed in 1838.
+History | Records: The Kentucky Department for Libraries and Archives lists no courthouse disaster for Carroll County. For families before 1838, check Gallatin, Henry, and Trimble counties. Because Port William was Gallatin's county seat, early Carrollton-area records are likely in Gallatin County.
+History | Newspapers: We have not found a Carroll County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #216, "Carrollton"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
