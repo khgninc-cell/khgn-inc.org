@@ -1,0 +1,13 @@
+# Boyle County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/boyle/about.txt in the public repository.
+
+Formed | 1842
+Formed from | Parts of Lincoln and Mercer counties
+Named for | Judge John Boyle (1774-1834), state representative, U.S. congressman, Chief Justice of the Kentucky Court of Appeals from 1810 to 1826, and U.S. District Judge for Kentucky. His son, Jeremiah T. Boyle, was Union military commander of Kentucky for much of the Civil War.
+History | Boyle was Kentucky's 94th county, with Danville as its county seat. Danville is far older than the county; it was an early meeting place in the movement for Kentucky statehood.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Boyle County in 1860, which may have caused some loss of records. For families before 1842, check Lincoln and Mercer counties.
+History | Newspapers: We have not found a Boyle County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #1218, "County Named, 1842"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
