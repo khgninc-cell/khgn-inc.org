@@ -1032,6 +1032,20 @@
         pk.links.forEach(function (l) {
           var p = document.createElement("p"), a = document.createElement("a"); a.href = l.url; a.textContent = "\u25B8 " + l.label;
           if (!/khgn-inc\.org/i.test(l.url)) { newTab(a); }
+          else {
+            /* a link to a story on this same hub: close the guide and go straight to the story */
+            a.addEventListener("click", function (e) {
+              var u; try { u = new URL(l.url, location.href); } catch (er) { return; }
+              if (u.pathname.replace(/\/$/, "") !== location.pathname.replace(/\/$/, "") || !u.hash) { return; }
+              var t = document.getElementById(decodeURIComponent(u.hash.slice(1))); if (!t) { return; }
+              e.preventDefault(); closePanel();
+              /* open the story's category in The Town Crier, then bring the story into view */
+              var cat = t.querySelector(".tc-tags .tc-cat:not(.tc-feud):not(.tc-event)");
+              if (cat && window.KHGN_SHOW_CATEGORY) { window.KHGN_SHOW_CATEGORY(cat.textContent.trim()); }
+              try { history.replaceState(null, "", u.hash); } catch (er2) {}
+              setTimeout(function () { t.scrollIntoView({ behavior: "smooth", block: "start" }); }, cat ? 700 : 50);
+            });
+          }
           p.appendChild(a); d.appendChild(p);
         });
       });
