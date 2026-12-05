@@ -1,0 +1,15 @@
+# Caldwell County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/caldwell/about.txt in the public repository.
+
+Formed | 1809
+Formed from | Part of Livingston County
+Named for | Gen. John Caldwell, born in Virginia, who came to Kentucky in 1781, served as a major general of militia in the Indian campaigns with George Rogers Clark in 1786, and was Kentucky's second lieutenant governor
+History | Caldwell County's county seat, Princeton, is named for pioneer settler William Prince (1752-1810). After his death, his widow gave the land where the first courthouse was built. During the Civil War, Confederate General Hylan B. Lyon burned the courthouse at Princeton because it was housing a Union garrison.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Caldwell County in 1864, the year the courthouse was burned, which may have caused some loss of records. For families before 1809, check Livingston County. Caldwell later gave land to Trigg County (1820) and Lyon County, so early records for families there may be here.
+History | Newspapers: No Caldwell County paper is free to read at the Library of Congress yet. Caldwell County news may appear in the neighboring Crittenden Press of Marion and the Hopkinsville Kentuckian, which are free to read there.
+Source | Kentucky Historical Society, Historical Marker #834, "County Named, 1809"
+Source | Kentucky Historical Society, Historical Marker #2330, "William Prince, 1752-1810"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America
