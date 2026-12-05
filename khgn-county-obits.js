@@ -738,7 +738,7 @@
   ].join("\n");
 
   var CATS = ["photos", "tc-feuds", "tc-obituaries", "getting-started", "events"];
-  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, societies = null, papers = null, districts = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
+  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, societies = null, papers = null, districts = null, guides = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
 
   function addStyle() {
     var css = [
@@ -777,6 +777,16 @@
       ".kc-panel h4{color:#D4AF6A;font-size:18px;margin:10px 0 4px}",
       ".kc-panel ul.kc-papers li{margin-bottom:10px}",
       ".kc-panel .kc-has{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:#D4AF6A;color:#1C140F;font-size:14px;font-weight:700}",
+      ".kc-panel .kc-gsum{font-weight:700;color:#E0D0AC}",
+      ".kc-panel .kc-gnote{font-size:15px;color:#C9B994}",
+      ".kc-panel ul.kc-years{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}",
+      ".kc-panel ul.kc-years li{margin:0}",
+      ".kc-panel ul.kc-years a{display:block;text-align:center;padding:12px 6px;border:2px solid #D4AF6A;border-radius:10px;text-decoration:none;font-size:19px}",
+      ".kc-panel ul.kc-years a:hover{background:#3A2C20}",
+      ".kc-panel .kc-pick{border-left:4px solid #D4AF6A;background:#1C140F;padding:8px 14px;margin:0 0 12px}",
+      ".kc-panel .kc-pick p{margin:4px 0}",
+      ".kc-panel ol{margin:0 0 10px;padding-left:24px}",
+      ".kc-panel ol li{margin-bottom:6px;font-size:17px;line-height:1.5}",
       ".kc-panel .kc-close{min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid #B08D57;background:transparent;color:#EDE0C8;font:700 16px 'Public Sans',Arial,sans-serif;cursor:pointer;margin-top:4px}",
       ".kc-jump a:focus-visible,.kc-jump button:focus-visible{outline:3px solid #D4AF6A;outline-offset:2px}",
       ".kc-indep{font-size:16px;color:#E0D0AC;margin:-4px 0 14px}",
@@ -923,12 +933,14 @@
     if (same) { closePanel(); return; }
     opener = from || helpBtn;
     panel.innerHTML = ""; panel.setAttribute("data-kind", kind); panel.hidden = false;
-    if (kind === "papers") { renderPapers(panel); }
+    var gm = /^guide:(\d+)$/.exec(kind);
+    if (gm) { renderGuide(panel, guides[Number(gm[1])]); }
+    else if (kind === "papers") { renderPapers(panel); }
     else { renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel); }
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : gm ? (guides[Number(gm[1])].paper + " reading guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -946,6 +958,97 @@
       }
     });
     return out;
+  }
+  /* ---- KHGN reading guides (guide.txt): one paper per block, blocks separated by --- ----
+       Paper: Breathitt County News
+       Place: Jackson, Kentucky
+       Summary: Weekly. Issues online 1903 to 1909.
+       LCCN: sn86069667
+       ## About this newspaper
+       Plain lines are paragraphs. "- " lines are bullets.
+       Year: 1903 | https://www.loc.gov/resource/sn86069667/1903-05-29/ed-1/?sp=1
+       Pick: September 18, 1903: "Fifty Shots Exchanged" | One-line description
+       PickLink: Read our transcription | https://khgn-inc.org/counties/breathitt/#town-crier
+  */
+  function parseGuides(t) {
+    var out = [], g = null, sec = null;
+    function start() { g = { paper: "", place: "", summary: "", lccn: "", sections: [], years: [], picks: [] }; sec = null; }
+    t.split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim();
+      if (line.charAt(0) === "#" && line.indexOf("## ") !== 0) { return; }
+      if (/^-{3,}$/.test(line)) { if (g && g.paper) { out.push(g); } g = null; return; }
+      if (!line) { if (sec) { sec.items.push({ br: true }); } return; }
+      if (!g) { start(); }
+      var m = line.match(/^(Paper|Place|Summary|LCCN):\s*(.+)$/i);
+      if (m) { g[m[1].toLowerCase()] = m[2].trim(); return; }
+      m = line.match(/^Year:\s*(\d{4})\s*\|\s*(https?:\/\/\S+)$/i);
+      if (m) { g.years.push({ year: m[1], url: m[2] }); return; }
+      m = line.match(/^Pick:\s*(.+)$/i);
+      if (m) { var pp = m[1].split("|"); g.picks.push({ title: pp[0].trim(), text: (pp[1] || "").trim(), links: [] }); return; }
+      m = line.match(/^PickLink:\s*(.+?)\s*\|\s*(https?:\/\/\S+)$/i);
+      if (m) { if (g.picks.length) { g.picks[g.picks.length - 1].links.push({ label: m[1], url: m[2] }); } return; }
+      if (line.indexOf("## ") === 0) { sec = { head: line.slice(3), items: [] }; g.sections.push(sec); return; }
+      if (!sec) { sec = { head: "", items: [] }; g.sections.push(sec); }
+      sec.items.push(line.indexOf("- ") === 0 ? { li: line.slice(2) } : { p: line });
+    });
+    if (g && g.paper) { out.push(g); }
+    out.forEach(function (x) { x.lccn = x.lccn.toLowerCase(); });
+    return out;
+  }
+  function guideFor(lccnOrName) {
+    var k = String(lccnOrName || "").toLowerCase();
+    return (guides || []).reduce(function (hit, g, i) { return hit !== -1 ? hit : (g.lccn && g.lccn === k) || normName(g.paper) === normName(k) ? i : -1; }, -1);
+  }
+  function renderGuide(box, g) {
+    function add(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } box.appendChild(e); return e; }
+    function newTab(a) { a.target = "_blank"; a.rel = "noopener"; return a; }
+    add("h3", "", g.paper);
+    if (g.place || g.summary) { add("p", "kc-gsum", [g.place, g.summary].filter(Boolean).join(" \u00B7 ")); }
+    add("p", "kc-gnote", "Free to read at the Library of Congress. KHGN, Inc. is not affiliated with the Library of Congress.");
+    g.sections.forEach(function (s) {
+      if (s.head) { add("h3", "", s.head); }
+      var ul = null;
+      s.items.forEach(function (it) {
+        if (it.li) { if (!ul) { ul = add("ul"); } var li = document.createElement("li"); li.textContent = it.li; ul.appendChild(li); }
+        else if (it.p) { ul = null; add("p", "", it.p); }
+        else { ul = null; }
+      });
+    });
+    if (g.years.length) {
+      add("h3", "", "Read an issue: choose a year");
+      var yl = add("ul", "kc-years");
+      g.years.forEach(function (y) {
+        var li = document.createElement("li"), a = newTab(document.createElement("a"));
+        a.href = y.url; a.textContent = y.year; a.setAttribute("aria-label", y.year + ": first issue of the year, at the Library of Congress (opens in a new tab)");
+        li.appendChild(a); yl.appendChild(li);
+      });
+      add("p", "kc-gnote", "Each year opens the first issue of that year. From there, use the arrows at the top of the Library's page to go to the next issue.");
+    }
+    if (g.picks.length) {
+      add("h3", "", "Worth reading");
+      g.picks.forEach(function (pk) {
+        var d = add("div", "kc-pick"), b = document.createElement("b"); b.textContent = pk.title; d.appendChild(b);
+        if (pk.text) { var t = document.createElement("p"); t.textContent = pk.text; d.appendChild(t); }
+        pk.links.forEach(function (l) {
+          var p = document.createElement("p"), a = document.createElement("a"); a.href = l.url; a.textContent = "\u25B8 " + l.label;
+          if (!/khgn-inc\.org/i.test(l.url)) { newTab(a); }
+          p.appendChild(a); d.appendChild(p);
+        });
+      });
+    }
+    add("h3", "", "How to read a page");
+    var ol = add("ol");
+    ["Choose a year above. The front page opens at the Library of Congress in a new tab.",
+     "Use + to zoom in. Drag the page to move around it.",
+     "On a phone, turn it sideways for a bigger page.",
+     "Use the arrows at the top to turn pages or go to the next issue."].forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ol.appendChild(li); });
+    if (g.lccn) {
+      add("h3", "", "Prefer the calendar?");
+      var cp = add("p"), ca = newTab(document.createElement("a"));
+      ca.href = "https://www.loc.gov/item/" + g.lccn + "/?st=calendar"; ca.textContent = "Open the Library's calendar of every issue";
+      cp.appendChild(ca);
+      add("p", "kc-gnote", "The calendar opens on the first year it has. Choose another year at the top.");
+    }
   }
   function normName(n) { return String(n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z]/g, ""); }
   function renderPapers(box) {
@@ -968,6 +1071,8 @@
         li.appendChild(a);
         li.appendChild(document.createTextNode(", " + x.years + (x.online ? ". " + x.online : "")));
         if (withStories[normName(x.name)]) { var b = document.createElement("span"); b.className = "kc-has"; b.textContent = "Stories on our site"; li.appendChild(b); }
+        var gp = guideFor(x.lccn);
+        if (gp !== -1) { var gb = document.createElement("button"); gb.type = "button"; gb.className = "kc-close"; gb.style.margin = "6px 0 0 8px"; gb.textContent = "Our reading guide"; gb.addEventListener("click", function () { openPanel("guide:" + gp, opener); }); li.appendChild(gb); }
         ul.appendChild(li);
       });
       box.appendChild(ul);
@@ -1067,7 +1172,7 @@
     var has = {};
     SECTIONS.forEach(function (s) { if (visible(document.getElementById(s.id))) { has[s.id] = s.label; } });
     var nb = neighborLinks();
-    var now = Object.keys(has).join(",") + "|" + nb.length + "|" + (papers ? papers.length : 0) + "|" + myDistricts().length + "|" + (window.KHGN_ISSUES || []).length;
+    var now = Object.keys(has).join(",") + "|" + nb.length + "|" + (papers ? papers.length : 0) + "|" + myDistricts().length + "|" + (guides ? guides.length : 0) + "|" + (window.KHGN_ISSUES || []).length;
     if (now === sig) { return; }
     sig = now;
     closeDrop(); list.innerHTML = ""; menus.innerHTML = ""; here = {};
@@ -1105,14 +1210,25 @@
       (window.KHGN_ISSUES || []).forEach(function (x) {
         if (cal && x.browse && !seen[x.browse]) { seen[x.browse] = true; cal.push(x); }
       });
+      function lccnOf(u) { var mm = /\/item\/([^\/]+)\//i.exec(u || ""); return mm ? mm[1] : ""; }
+      function guideBtn(label, gi) { menuButton(m, label, function () { openPanel("guide:" + gi, crier); }).setAttribute("aria-label", label + ": KHGN reading guide for the " + guides[gi].paper); }
+      var guided = {};
       if (!cal) { /* list shown above */ }
       else if (cal.length === 1) {
-        menuLink(m, cal[0].browse, "Read a Newspaper", true).setAttribute("aria-label", "Read a Newspaper: every " + cal[0].paper + " issue on a calendar at the Library of Congress (opens in a new tab)");
+        var g1 = guideFor(lccnOf(cal[0].browse)); if (g1 === -1) { g1 = guideFor(cal[0].paper); }
+        if (g1 !== -1) { guided[g1] = 1; guideBtn("Read a Newspaper", g1); }
+        else { menuLink(m, cal[0].browse, "Read a Newspaper", true).setAttribute("aria-label", "Read a Newspaper: every " + cal[0].paper + " issue on a calendar at the Library of Congress (opens in a new tab)"); }
       } else if (cal.length > 1) {
         cal.forEach(function (x) {
-          menuLink(m, x.browse, "Read the " + x.paper.replace(/^the /i, ""), true).setAttribute("aria-label", "Read the " + x.paper.replace(/^the /i, "") + ": every issue on a calendar at the Library of Congress (opens in a new tab)");
+          var nm = "Read the " + x.paper.replace(/^the /i, ""), gx = guideFor(lccnOf(x.browse)); if (gx === -1) { gx = guideFor(x.paper); }
+          if (gx !== -1) { guided[gx] = 1; guideBtn(nm, gx); }
+          else { menuLink(m, x.browse, nm, true).setAttribute("aria-label", nm + ": every issue on a calendar at the Library of Congress (opens in a new tab)"); }
         });
-      } else if (document.getElementById("tc-read")) {
+      }
+      if (!cal) { cal = []; }
+      (guides || []).forEach(function (g, gi) { if (!guided[gi] && !(papers && papers.length)) { guided[gi] = 1; guideBtn(guides.length === 1 && !cal.length ? "Read a Newspaper" : "Guide: " + g.paper, gi); } });
+      if (cal.length || Object.keys(guided).length || (papers && papers.length)) { /* done */ }
+      else if (document.getElementById("tc-read")) {
         menuLink(m, "#tc-read", "Read a Newspaper");
       }
       if (document.getElementById("tc-find")) {
@@ -1230,6 +1346,7 @@
 
     getText("/societies.txt").then(function (t) { if (t.trim()) { societies = parseSocieties(t); } });
     getText("/districts.txt").then(function (t) { if (t.trim()) { districts = parseDistricts(t); render(); } });
+    getText("guide.txt").then(function (t) { if (t.trim()) { var gs = parseGuides(t); if (gs.length) { guides = gs; render(); } } });
     getText("newspapers.txt").then(function (t) { if (t.trim()) { var ps = parsePapers(t); if (ps.length) { papers = ps; render(); } } });
     getText("/research-help.txt").then(function (t) { if (t.trim()) { helpText = t; } });
     getText("/about-khgn.txt").then(function (t) { if (t.trim()) { aboutText = t; var sh = shortLine(t); if (sh) { setIndep(sh); } } });
