@@ -1,0 +1,10 @@
+# Bourbon County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Bourbon County Newspapers at the Library of Congress
+Note: These are one newspaper under three names. It began at Millersburg and moved to Paris.
+The Bourbon News | Millersburg | 1881 to 1883 | sn86069871 | Online issues begin in March 1882.
+Semi-Weekly Bourbon News | Paris | 1883 to 1895 | sn86069872 | Printed twice a week. Online issues begin in September 1883.
+The Bourbon News | Paris | 1895 on | sn86069873 | Printed twice a week. Online issues begin in January 1897.
