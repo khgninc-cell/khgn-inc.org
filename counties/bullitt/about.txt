@@ -1,0 +1,14 @@
+# Bullitt County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/bullitt/about.txt in the public repository.
+
+Formed | 1797 (the act passed in 1796)
+Formed from | Parts of Jefferson and Nelson counties
+Named for | Alexander Scott Bullitt, a leader in Kentucky's statehood conventions of 1788 and 1792 and the state's first lieutenant governor
+History | Bullitt County's county seat is Shepherdsville. Bullitt's Lick, found by Captain Thomas Bullitt in 1773, was an early site of commercial salt making that supplied the Kentucky settlements.
+History | Records: The Kentucky Department for Libraries and Archives lists no courthouse disaster for Bullitt County. For families before 1797, check Jefferson and Nelson counties.
+History | Newspapers: We have not found a Bullitt County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #890, "County Named, 1796"
+Source | Kentucky Historical Society, Historical Marker #130, "Bullitt's Lick"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
