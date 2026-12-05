@@ -1,0 +1,13 @@
+# Calloway County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/calloway/about.txt in the public repository.
+
+Formed | 1822 (the act passed in December 1821)
+Formed from | Part of Hickman County
+Named for | Col. Richard Callaway, who came to Kentucky with Daniel Boone and was one of the founders of Boonesborough. The county's name is spelled differently from his.
+History | Calloway County lies in the Jackson Purchase of far western Kentucky, on the Tennessee line. Its county seat is Murray.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Calloway County in 1906, which may have caused some loss of records. For families before 1822, check Hickman County.
+History | Newspapers: We have not found a Calloway County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #825, "County Named, 1822"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
