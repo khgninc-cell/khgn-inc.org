@@ -1,0 +1,7 @@
+# Bourbon County, KHGN, Inc. - newspaper issues for The Town Crier
+# One Library of Congress front-page link per line, then | and the paper's name.
+# Readers can see every issue on the Library of Congress calendar from the
+# Town Crier menu (Read a Newspaper). Add more favorite issues below any time.
+https://www.loc.gov/resource/sn86069871/1882-03-07/ed-1/?sp=1 | Bourbon News (Millersburg)
+https://www.loc.gov/resource/sn86069872/1883-09-04/ed-1/?sp=1 | Semi-Weekly Bourbon News
+https://www.loc.gov/resource/sn86069873/1897-01-05/ed-1/?sp=1 | Bourbon News (Paris)
