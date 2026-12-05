@@ -1,0 +1,5 @@
+# Bath County, KHGN, Inc. - newspaper issues for The Town Crier
+# One Library of Congress front-page link per line, then | and the paper's name.
+# Readers can see every issue on the Library of Congress calendar from the
+# Town Crier menu (Read a Newspaper). Add more favorite issues below any time.
+https://www.loc.gov/resource/sn86069620/1884-09-11/ed-1/?sp=1 | Owingsville Outlook
