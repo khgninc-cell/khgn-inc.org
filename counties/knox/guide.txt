@@ -1,0 +1,47 @@
+# Knox County, KHGN, Inc. - reading guide for the county's newspaper
+# Opens from Read a Newspaper in The Town Crier menu.
+# Lines starting with # are notes. "## " starts a heading, "- " starts a bullet.
+# Year: year | link to that year's first issue.  Pick: title | description.  PickLink: label | link.
+Paper: Mountain Advocate
+Place: Barbourville, Kentucky
+Summary: Weekly. Issues online 1904 to 1922, except 1907, 1909, 1911, 1916, 1918, and 1919.
+LCCN: sn87060032
+
+## About this newspaper
+The Mountain Advocate began in Barbourville in 1904 and became the town's longest-running weekly. Its earliest slogan, "For Barbourville and Knox County First," tells you what filled its pages: local people, local business, and local politics. The paper is still published in Barbourville today, more than a century later.
+
+## What you may find for your family
+- Deaths, marriages, and births, often in the community columns
+- Community letters from places such as King, Bimble, Mills, and Artemus
+- Court news, elections, and candidates for county office
+- Advertisements naming local merchants, doctors, and livery stables
+
+Year: 1904 | https://www.loc.gov/resource/sn87060032/1904-02-19/ed-1/?sp=1
+Year: 1905 | https://www.loc.gov/resource/sn87060032/1905-01-01/ed-1/?sp=1
+Year: 1906 | https://www.loc.gov/resource/sn87060032/1906-01-05/ed-1/?sp=1
+Year: 1908 | https://www.loc.gov/resource/sn87060032/1908-01-03/ed-1/?sp=1
+Year: 1910 | https://www.loc.gov/resource/sn87060032/1910-01-07/ed-1/?sp=1
+Year: 1912 | https://www.loc.gov/resource/sn87060032/1912-01-05/ed-1/?sp=1
+Year: 1913 | https://www.loc.gov/resource/sn87060032/1913-01-03/ed-1/?sp=1
+Year: 1914 | https://www.loc.gov/resource/sn87060032/1914-01-02/ed-1/?sp=1
+Year: 1915 | https://www.loc.gov/resource/sn87060032/1915-01-01/ed-1/?sp=1
+Year: 1917 | https://www.loc.gov/resource/sn87060032/1917-01-05/ed-1/?sp=1
+Year: 1920 | https://www.loc.gov/resource/sn87060032/1920-01-02/ed-1/?sp=1
+Year: 1921 | https://www.loc.gov/resource/sn87060032/1921-01-07/ed-1/?sp=1
+Year: 1922 | https://www.loc.gov/resource/sn87060032/1922-01-06/ed-1/?sp=1
+
+Pick: June 10, 1921: "Death of Larkin Hubbard" | A death at Hammons, in Knox County, reported on the front page.
+PickLink: Read our transcription on the Knox County hub | https://khgn-inc.org/counties/knox/#tc-death-of-larkin-hubbard-june-1921
+PickLink: See the article itself at the Library of Congress (opens zoomed in) | https://www.loc.gov/resource/sn87060032/1921-06-10/ed-1/?sp=1&r=0.124,0.694,0.366,0.19,0
+PickLink: Read the whole issue | https://www.loc.gov/resource/sn87060032/1921-06-10/ed-1/?sp=1
+
+Pick: January 20, 1922: "King News" | A community letter from King, one of four in this issue, with news of the Partin family and their neighbors.
+PickLink: Read our transcription on the Knox County hub | https://khgn-inc.org/counties/knox/#tc-king-news-january-1922
+PickLink: See the article itself at the Library of Congress (opens zoomed in) | https://www.loc.gov/resource/sn87060032/1922-01-20/ed-1/?sp=4&r=0.72,0.693,0.441,0.229,0
+PickLink: Read the whole issue | https://www.loc.gov/resource/sn87060032/1922-01-20/ed-1/?sp=1
+
+Pick: June 24, 1904: "Candidates for Office" | Who was running for Knox County offices in the paper's first year.
+PickLink: Read our transcription on the Knox County hub | https://khgn-inc.org/counties/knox/#tc-candidates-for-office-june-1904
+PickLink: See the article itself at the Library of Congress (opens zoomed in) | https://www.loc.gov/resource/sn87060032/1904-06-24/ed-1/?sp=2&st=image&r=0.059,0.369,0.308,0.16,0
+PickLink: Read the whole issue | https://www.loc.gov/resource/sn87060032/1904-06-24/ed-1/?sp=1
+---
