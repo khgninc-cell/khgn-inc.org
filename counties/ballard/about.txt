@@ -1,0 +1,15 @@
+# Ballard County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/ballard/about.txt in the public repository.
+
+Formed | 1842
+Formed from | Parts of Hickman and McCracken counties
+Named for | Capt. Bland Ballard (about 1760-1853), born in Virginia, who came to Kentucky in 1779 and spent his life guarding the frontier. He died near Shelbyville and is buried in the Frankfort Cemetery.
+History | Ballard County lies where the Ohio River meets the Mississippi. Its county seat is Wickliffe. The first courthouse stood at Blandville, also named for Captain Ballard, and until 1886 Ballard County included what is now Carlisle County.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Ballard County in 1880, which may have caused some loss of records. For families before 1842, check Hickman and McCracken counties. For families in the Carlisle County area before 1886, check Ballard County.
+History | Newspapers: The Liberty of La Center, Ballard County's own paper, is free to read at the Library of Congress, beginning in 1910.
+Source | Kentucky Historical Society, Historical Marker #826, "County Named, 1842"
+Source | Kentucky Historical Society, Historical Marker, "Blandville Courthouse"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America
