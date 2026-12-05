@@ -1,0 +1,32 @@
+# Breathitt County, KHGN, Inc. - reading guide for the county's newspaper
+# Opens from Read a Newspaper in The Town Crier menu.
+# Lines starting with # are notes. "## " starts a heading, "- " starts a bullet.
+# Year: year | link to that year's first issue.  Pick: title | description.  PickLink: label | link.
+Paper: Breathitt County News
+Place: Jackson, Kentucky
+Summary: Weekly. Issues online 1903 to 1909.
+LCCN: sn86069667
+
+## About this newspaper
+The Breathitt County News was founded in Jackson in 1901, during the boom years after the railroad reached the county in 1888 and the population grew quickly. It became known for its reporting on the feuds that gave the county the name "Bloody Breathitt." Its publisher, J. Wise Hagins (1861-1933), pushed back against outside newspapers that painted the county as a lawless place; he argued the troubles were political, not a feud culture.
+Besides feud and court news, readers got state and national news, Jackson town news, local notices, advertising, and serialized stories. The paper had stopped printing by 1911.
+
+## What you may find for your family
+- Deaths, marriages, and births in the local columns
+- Court news: trials, land sales, and county business
+- Letters from the outlying communities
+- Advertisements naming local merchants and doctors
+
+Year: 1903 | https://www.loc.gov/resource/sn86069667/1903-05-29/ed-1/?sp=1
+Year: 1904 | https://www.loc.gov/resource/sn86069667/1904-01-01/ed-1/?sp=1
+Year: 1905 | https://www.loc.gov/resource/sn86069667/1905-01-06/ed-1/?sp=1
+Year: 1906 | https://www.loc.gov/resource/sn86069667/1906-01-05/ed-1/?sp=1
+Year: 1907 | https://www.loc.gov/resource/sn86069667/1907-01-18/ed-1/?sp=1
+Year: 1908 | https://www.loc.gov/resource/sn86069667/1908-01-10/ed-1/?sp=1
+Year: 1909 | https://www.loc.gov/resource/sn86069667/1909-01-01/ed-1/?sp=1
+
+Pick: September 18, 1903: "Fifty Shots Exchanged" | A gun battle on Elkhorn Creek at Sergeant (now Sergent), in neighboring Letcher County.
+PickLink: Read our transcription on the Breathitt County hub | https://khgn-inc.org/counties/breathitt/#town-crier
+PickLink: See the article itself at the Library of Congress (opens zoomed in) | https://www.loc.gov/resource/sn86069667/1903-09-18/ed-1/?sp=1&st=image&r=0.654,1.063,0.19,0.099,0
+PickLink: Read the whole issue | https://www.loc.gov/resource/sn86069667/1903-09-18/ed-1/?sp=1
+---
