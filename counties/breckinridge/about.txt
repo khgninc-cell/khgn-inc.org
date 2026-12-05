@@ -1,0 +1,15 @@
+# Breckinridge County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/breckinridge/about.txt in the public repository.
+
+Formed | 1800 (the act passed on December 9, 1799)
+Formed from | Part of Hardin County
+Named for | John Breckinridge (1760-1806), Attorney General of Kentucky, state legislator, and co-author with Thomas Jefferson of the Kentucky Resolutions of 1798
+History | Breckinridge County lies along the Ohio River. Its county seat, Hardinsburg, was founded by William "Indian Bill" Hardin, a Virginia Revolutionary soldier who built Hardin's Fort there in 1780.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Breckinridge County in 1958, which may have caused some loss of records. For families before 1800, check Hardin County.
+History | Newspapers: The Breckenridge News [sic], printed at Cloverport, is free to read at the Library of Congress.
+Source | Kentucky Historical Society, Historical Marker, "County Named, 1799"
+Source | Kentucky Historical Society, Historical Marker, "William (Indian Bill) Hardin"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America
