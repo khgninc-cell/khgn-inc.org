@@ -1,0 +1,15 @@
+# Bath County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/bath/about.txt in the public repository.
+
+Formed | 1811
+Formed from | Part of Montgomery County
+Named for | Its many mineral and medicinal springs
+History | Bath County lies where the Bluegrass meets the mountains. Its county seat, Owingsville, is named for Col. Thomas Deye Owings, who ran the Bourbon Iron Works and organized the 28th U.S. Infantry in the War of 1812. The Olympian Springs resort drew visitors for more than a century. The county is the birthplace of Confederate General John Bell Hood.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Bath County in 1864, which may have caused some loss of records. For families before 1811, check Montgomery County.
+History | Newspapers: The Owingsville Outlook, Bath County's own paper, is free to read at the Library of Congress.
+Source | Kentucky Historical Society, Historical Marker #940, "Bath County"
+Source | Kentucky Historical Society, Historical Marker #1342, "Olympian Springs"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America
