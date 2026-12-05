@@ -1,0 +1,14 @@
+# Carlisle County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/carlisle/about.txt in the public repository.
+
+Formed | 1886
+Formed from | Part of Ballard County
+Named for | John Griffin Carlisle, born 1835, Covington lawyer, Kentucky legislator, lieutenant governor, Speaker of the U.S. House of Representatives from 1883 to 1889, U.S. senator, and Secretary of the Treasury from 1893 to 1897
+History | Carlisle County was one of Kentucky's last counties to be formed. Its county seat is Bardwell.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Carlisle County in 1980, which may have caused some loss of records. For families before 1886, check Ballard County, which included all of Carlisle until then, and before 1842, Hickman and McCracken counties.
+History | Newspapers: No Carlisle County paper is free to read at the Library of Congress yet. Carlisle County news may appear in neighboring papers that are free to read there: the Liberty of La Center in Ballard County, the Paducah papers of McCracken County, and the Hickman Courier.
+Source | Kentucky Historical Society, Historical Marker, "County Named, 1886"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America
