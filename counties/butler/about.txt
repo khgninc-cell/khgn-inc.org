@@ -1,0 +1,14 @@
+# Butler County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/butler/about.txt in the public repository.
+
+Formed | 1810
+Formed from | Parts of Logan and Ohio counties
+Named for | Gen. Richard Butler, born in Ireland in 1743, a Revolutionary War officer and federal Indian agent who was killed in 1791
+History | Butler County's county seat, Morgantown, was first called Funkhouser Hill. It was renamed in December 1810 for Revolutionary War officer Daniel Morgan.
+History | Records: The Kentucky Department for Libraries and Archives lists a courthouse disaster in Butler County in 1872, which may have caused some loss of records. For families before 1810, check Logan and Ohio counties.
+History | Newspapers: We have not found a Butler County paper that is free to read at the Library of Congress yet.
+Source | Kentucky Historical Society, Historical Marker #822, "County Named, 1810"
+Source | Kentucky Historical Society, Historical Marker #2427, "Morgantown / Daniel Morgan"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
