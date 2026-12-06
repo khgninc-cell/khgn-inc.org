@@ -1,0 +1,46 @@
+# KHGN, Inc. - shared legend for the Sanborn map guides (Town Maps) on every county hub
+# Upload to: sanborn-legend.txt in the main folder (next to research-help.txt).
+# "## " starts a heading. "- 1. " lines are numbered steps. "- " lines are bullets.
+# Plain lines are paragraphs. A line starting with "Note:" shows in small print.
+# Lines starting with # are notes and do not appear on the page.
+
+## Why these maps were made
+The Sanborn Map Company was started around 1866 by Daniel Alfred Sanborn. Fire was one of the greatest dangers to a town in those days, and a fire that started in one building could spread down a whole block. Insurance companies needed to know how risky each building was before they agreed to insure it, but their agents could not visit every town. Sanborn's surveyors walked the streets and drew each building, so an insurance office far away could judge the risk from the map alone.
+
+That is why the maps show the things they do:
+- What a building was made of. Wood burns quickly and brick or stone much more slowly, so the colors mattered most of all.
+- How many stories it had, and where the walls, windows, and roofs were. These showed how a fire might climb or jump to the next building.
+- What the building was used for. A house, a store, a livery stable, a mill, and a saloon each carried a different risk.
+- Special fire hazards, such as boilers, ovens, stoves, and stored oil or hay.
+- Water pipes, hydrants, cisterns, and the fire company. These showed how quickly a fire could be put out.
+
+Insurance companies kept their maps current by pasting corrected pieces over buildings that had changed, so a single sheet can show layers from different years. Most towns were mapped again every few years, which is why one town can have several editions. Sanborn maps cover towns, not farms and the countryside, because crowded streets were where fires spread. Insurance companies stopped using the maps in the 1960s.
+
+For family history, these maps show where a house, store, church, or shop stood, what it looked like from above, and how the neighborhood changed over the years.
+
+## How to read a Sanborn map
+- 1. Choose a year above. Sheet 1 opens at the Library of Congress in a new tab. Sheet 1 is the key map: a small map of the whole town, cut into numbered areas.
+- 2. Find your street or building on the key map. The large number printed on that area is the sheet to open.
+- 3. Use the arrows at the top of the Library's page to move to that sheet. The picture numbers at the Library can be a step or two off from the sheet numbers, because of title and index pages, so check the sheet number printed in the corner.
+- 4. Use + to zoom in. Drag the map to move around it. On a phone, turn it sideways.
+
+## Map legend
+Colors show what each building was made of:
+- Pink or red: brick or tile
+- Yellow: wood frame
+- Blue: stone or concrete
+- Gray: iron or other metal
+- Olive green: fire-resistant construction
+- Green, often with an X or a dot: a special fire hazard, such as a boiler or oven
+
+Letters and numbers on the buildings:
+- D or Dwg: a dwelling (a house)
+- S: a store
+- F: a flat or apartment
+- Sal: a saloon
+- B: a basement
+- A small number on a building: how many stories it had. "2" is two stories; "2B" is two stories with a basement.
+- Small numbers along the street side: house numbers. Street names and numbers have often changed since.
+- Large numbers in boxes: sheet numbers, as on the key map.
+
+Note: Each edition has its own key, usually on Sheet 1 or the title page. If our legend and the map's key disagree, the map's key is right. Sanborn maps show towns, not the countryside.
