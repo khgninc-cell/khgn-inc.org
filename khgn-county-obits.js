@@ -1084,6 +1084,7 @@
     function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
     add("h3", "", g.paper + ": Town Maps");
     if (g.summary) { add("p", "kc-gsum", g.summary); }
+    add("p", "kc-gnote", "Maps drawn by the Sanborn Map Company. Credit: Library of Congress, Geography and Map Division, Sanborn Maps Collection. Our thanks to the Library of Congress for scanning these maps and making them free for everyone.");
     add("p", "kc-gnote", "Sanborn fire insurance maps, free to view at the Library of Congress. KHGN, Inc. links only to maps from 1926 or earlier, and is not affiliated with the Library of Congress.");
     g.sections.forEach(function (s) {
       if (s.head) { add("h3", "", s.head); }
@@ -1095,14 +1096,14 @@
       });
     });
     if (g.years.length) {
-      add("h3", "", "Open a map: choose a year");
+      add("h3", "", "Open a map at the Library of Congress: choose a year");
       var yl = add("ul", "kc-years");
       g.years.forEach(function (y) {
         var li = document.createElement("li"), a = newTab(document.createElement("a"));
         a.href = y.url; a.textContent = y.year; a.setAttribute("aria-label", y.year + " map of " + g.paper + ": opens Sheet 1, the key map, at the Library of Congress (opens in a new tab)");
         li.appendChild(a); yl.appendChild(li);
       });
-      add("p", "kc-gnote", "Each year opens Sheet 1, the key map, which shows which numbered sheet covers each part of town.");
+      add("p", "kc-gnote", "Each year opens the map at the Library of Congress website (loc.gov) in a new tab, starting on Sheet 1, the key map, which shows which numbered sheet covers each part of town.");
     }
     if (g.picks.length) {
       add("h3", "", "Sheets worth a look");
