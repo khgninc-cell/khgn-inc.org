@@ -1,0 +1,23 @@
+# Breathitt County, KHGN, Inc. - Town Maps guide (Sanborn fire insurance maps at the Library of Congress)
+# Opens from Town Maps in The Town Crier menu. Only maps from 1926 or earlier.
+# Town: name.  Summary: one line.  "## " starts a heading, "- " starts a bullet.
+# Edition: year | link to that edition at the Library of Congress (opens on Sheet 1, the key map)
+# Sheet: Sheet number and label | description.  SheetLink: label | link.
+# Towns are separated by a line of three dashes.
+Town: Jackson
+Summary: Sanborn fire insurance maps of Jackson, 1897, 1903, 1908, 1914, and 1920.
+
+## About these maps
+The Sanborn Map Company drew these maps so insurance companies could judge the fire risk of each building. They show every building in the business part of town: its shape, what it was built of, how many stories it had, and what it was used for. The five editions follow Jackson through the same years as the Breathitt County News. The September 1903 map was drawn the same month the paper printed "Fifty Shots Exchanged."
+- 1897: the earliest map, two sheets
+- 1903: two sheets
+- 1908: four sheets
+- 1914: six sheets
+- 1920: six sheets
+
+Edition: 1897 | https://www.loc.gov/item/sanborn03188_001/
+Edition: 1903 | https://www.loc.gov/item/sanborn03188_002/
+Edition: 1908 | https://www.loc.gov/item/sanborn03188_003/
+Edition: 1914 | https://www.loc.gov/item/sanborn03188_004/
+Edition: 1920 | https://www.loc.gov/item/sanborn03188_005/
+---
