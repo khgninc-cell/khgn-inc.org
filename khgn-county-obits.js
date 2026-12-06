@@ -738,7 +738,7 @@
   ].join("\n");
 
   var CATS = ["photos", "tc-feuds", "tc-obituaries", "getting-started", "events"];
-  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, societies = null, papers = null, districts = null, guides = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
+  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, societies = null, papers = null, districts = null, guides = null, maps = null, mapLegend = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
 
   function addStyle() {
     var css = [
@@ -934,13 +934,15 @@
     opener = from || helpBtn;
     panel.innerHTML = ""; panel.setAttribute("data-kind", kind); panel.hidden = false;
     var gm = /^guide:(\d+)$/.exec(kind);
+    var mm = /^map:(\d+)$/.exec(kind);
     if (gm) { renderGuide(panel, guides[Number(gm[1])]); }
+    else if (mm) { renderMapGuide(panel, maps[Number(mm[1])]); }
     else if (kind === "papers") { renderPapers(panel); }
     else { renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel); }
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : gm ? (guides[Number(gm[1])].paper + " reading guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1064,6 +1066,81 @@
       add("p", "kc-gnote", "The calendar opens on the first year it has. Choose another year at the top.");
     }
   }
+  /* ---- KHGN town map guides (maps.txt): Sanborn fire insurance maps at the Library of Congress ----
+       Town: Columbia
+       Summary: Sanborn maps, 1913 and 1922.
+       ## About these maps   (plain lines and "- " bullets, as in guide.txt)
+       Edition: 1913 | link to Sheet 1 (the key map) of that edition
+       Sheet: Sheet 3: The courthouse square | One-line description
+       SheetLink: Open Sheet 3 | link
+       Towns are separated by a line of three dashes. */
+  function parseMaps(t) {
+    return parseGuides(String(t).replace(/^(\s*)Town:/gim, "$1Paper:").replace(/^(\s*)Edition:/gim, "$1Year:")
+      .replace(/^(\s*)SheetLink:/gim, "$1PickLink:").replace(/^(\s*)Sheet:/gim, "$1Pick:"));
+  }
+  function renderMapGuide(box, g) {
+    function add(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } box.appendChild(e); return e; }
+    function newTab(a) { a.target = "_blank"; a.rel = "noopener"; return a; }
+    function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    add("h3", "", g.paper + ": Town Maps");
+    if (g.summary) { add("p", "kc-gsum", g.summary); }
+    add("p", "kc-gnote", "Sanborn fire insurance maps, free to view at the Library of Congress. KHGN, Inc. links only to maps from 1926 or earlier, and is not affiliated with the Library of Congress.");
+    g.sections.forEach(function (s) {
+      if (s.head) { add("h3", "", s.head); }
+      var ul = null;
+      s.items.forEach(function (it) {
+        if (it.li) { if (!ul) { ul = add("ul"); } var li = document.createElement("li"); li.textContent = it.li; ul.appendChild(li); }
+        else if (it.p) { ul = null; add("p", "", it.p); }
+        else { ul = null; }
+      });
+    });
+    if (g.years.length) {
+      add("h3", "", "Open a map: choose a year");
+      var yl = add("ul", "kc-years");
+      g.years.forEach(function (y) {
+        var li = document.createElement("li"), a = newTab(document.createElement("a"));
+        a.href = y.url; a.textContent = y.year; a.setAttribute("aria-label", y.year + " map of " + g.paper + ": opens Sheet 1, the key map, at the Library of Congress (opens in a new tab)");
+        li.appendChild(a); yl.appendChild(li);
+      });
+      add("p", "kc-gnote", "Each year opens Sheet 1, the key map, which shows which numbered sheet covers each part of town.");
+    }
+    if (g.picks.length) {
+      add("h3", "", "Sheets worth a look");
+      g.picks.forEach(function (pk) {
+        var d = add("div", "kc-pick"), b = document.createElement("b"); b.textContent = pk.title; d.appendChild(b);
+        if (pk.text) { var t = document.createElement("p"); t.textContent = pk.text; d.appendChild(t); }
+        pk.links.forEach(function (l) { var p = document.createElement("p"), a = newTab(document.createElement("a")); a.href = l.url; a.textContent = "▸ " + l.label; p.appendChild(a); d.appendChild(p); });
+      });
+    }
+    /* the shared legend (sanborn-legend.txt in the main folder) is used when it loads; the lines below are the backup */
+    if (mapLegend) {
+      parseGuides("Paper: x\n" + mapLegend)[0].sections.forEach(function (s) {
+        if (s.head) { add("h3", "", s.head); }
+        var ul = null;
+        s.items.forEach(function (it) {
+          if (it.li) { if (!ul) { ul = add(/^\d+\.\s/.test(it.li) ? "ol" : "ul"); } var li = document.createElement("li"); li.textContent = it.li.replace(/^\d+\.\s+/, ""); ul.appendChild(li); }
+          else if (it.p) { ul = null; add("p", /^note:/i.test(it.p) ? "kc-gnote" : "", it.p.replace(/^note:\s*/i, "")); }
+          else { ul = null; }
+        });
+      });
+      return;
+    }
+    add("h3", "", "How to read a Sanborn map");
+    list("ol", ["Choose a year above. Sheet 1 opens at the Library of Congress in a new tab. Sheet 1 is the key map: a small map of the whole town, cut into numbered areas.",
+      "Find your street or building on the key map. The large number printed on that area is the sheet to open.",
+      "Use the arrows at the top of the Library's page to move to that sheet. The picture numbers at the Library can be a step or two off from the sheet numbers, because of title and index pages, so check the sheet number printed in the corner.",
+      "Use + to zoom in. Drag the map to move around it. On a phone, turn it sideways."]);
+    add("h3", "", "Map legend");
+    add("p", "", "Colors show what each building was made of:");
+    list("ul", ["Pink or red: brick or tile", "Yellow: wood frame", "Blue: stone or concrete", "Gray: iron or other metal",
+      "Olive green: fire-resistant construction", "Green, often with an X or a dot: a special fire hazard, such as a boiler or oven"]);
+    add("p", "", "Letters and numbers on the buildings:");
+    list("ul", ["D or Dwg: a dwelling (a house)", "S: a store", "F: a flat or apartment", "Sal: a saloon", "B: a basement",
+      "A small number on a building: how many stories it had. \"2\" is two stories; \"2B\" is two stories with a basement.",
+      "Small numbers along the street side: house numbers. Street names and numbers have often changed since.",
+      "Large numbers in boxes: sheet numbers, as on the key map."]);
+    add("p", "kc-gnote", "Each edition has its own key, usually on Sheet 1 or the title page. If our legend and the map's key disagree, the map's key is right. Sanborn maps show towns, not the countryside.");
+  }
   function normName(n) { return String(n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z]/g, ""); }
   function renderPapers(box) {
     var h = document.createElement("h3"); h.textContent = papersTitle || "Newspapers at the Library of Congress"; box.appendChild(h);
@@ -1186,7 +1263,7 @@
     var has = {};
     SECTIONS.forEach(function (s) { if (visible(document.getElementById(s.id))) { has[s.id] = s.label; } });
     var nb = neighborLinks();
-    var now = Object.keys(has).join(",") + "|" + nb.length + "|" + (papers ? papers.length : 0) + "|" + myDistricts().length + "|" + (guides ? guides.length : 0) + "|" + (window.KHGN_ISSUES || []).length;
+    var now = Object.keys(has).join(",") + "|" + nb.length + "|" + (papers ? papers.length : 0) + "|" + myDistricts().length + "|" + (guides ? guides.length : 0) + "|" + (maps ? maps.length : 0) + "|" + (window.KHGN_ISSUES || []).length;
     if (now === sig) { return; }
     sig = now;
     closeDrop(); list.innerHTML = ""; menus.innerHTML = ""; here = {};
@@ -1250,6 +1327,10 @@
           setTimeout(function () { var f = document.getElementById("tc-find"); if (f) { f.focus({ preventScroll: true }); } }, 400);
         });
       }
+      (maps || []).forEach(function (g, mi) {
+        var lbl = maps.length === 1 ? "Town Maps" : "Town Maps: " + g.paper;
+        menuButton(m, lbl, function () { openPanel("map:" + mi, crier); }).setAttribute("aria-label", lbl + ": KHGN guide to the Sanborn maps of " + g.paper);
+      });
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
     }, has["town-crier"] ? ["town-crier"] : []);
 
@@ -1361,6 +1442,8 @@
     getText("/societies.txt").then(function (t) { if (t.trim()) { societies = parseSocieties(t); } });
     getText("/districts.txt").then(function (t) { if (t.trim()) { districts = parseDistricts(t); render(); } });
     getText("guide.txt").then(function (t) { if (t.trim()) { var gs = parseGuides(t); if (gs.length) { guides = gs; render(); } } });
+    getText("/sanborn-legend.txt").then(function (t) { if (t.trim()) { mapLegend = t; } });
+    getText("maps.txt").then(function (t) { if (t.trim()) { var ms = parseMaps(t); if (ms.length) { maps = ms; render(); } } });
     getText("newspapers.txt").then(function (t) { if (t.trim()) { var ps = parsePapers(t); if (ps.length) { papers = ps; render(); } } });
     getText("/research-help.txt").then(function (t) { if (t.trim()) { helpText = t; } });
     getText("/about-khgn.txt").then(function (t) { if (t.trim()) { aboutText = t; var sh = shortLine(t); if (sh) { setIndep(sh); } } });
