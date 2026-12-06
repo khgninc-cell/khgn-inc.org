@@ -1,0 +1,12 @@
+# Crittenden County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Crittenden County Newspapers at the Library of Congress
+Note: All four are from Marion. The Press and the Record were printed side by side from 1904 to 1907, then merged. The Library's catalog also files them under "Marion County"; they are from the town of Marion in Crittenden County.
+Note: Some dates have two editions. These are usually two copies of the same paper. If a page is hard to read, try the other edition from the dropdown at the top of the Library's page.
+Crittenden Press (1886-1907) | Marion | 1879 to 1907 | sn86069457 | Online issues 1886 to 1907, except 1887 and 1889.
+Crittenden Record (1904-1907) | Marion | 1904 to 1907 | sn86069456 | Online issues begin in July 1904.
+Crittenden Record-Press (1909-1918) | Marion | 1909 to about 1918 | sn86069460 | Online issues begin in September 1909. Only three issues for 1914, all in November.
+Crittenden Press (1919-1922) | Marion | 1919 on | sn86069461 | Online issues begin in September 1919.
