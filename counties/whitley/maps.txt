@@ -1,0 +1,19 @@
+# Whitley County, KHGN, Inc. - Town Maps guide (Sanborn fire insurance maps at the Library of Congress)
+# Opens from Town Maps in The Town Crier menu. Only maps from 1926 or earlier.
+# Town: name.  Summary: one line.  "## " starts a heading, "- " starts a bullet.
+# Edition: year | link to that edition at the Library of Congress (opens on Sheet 1, the key map)
+# Sheet: Sheet number and label | description.  SheetLink: label | link.
+# Towns are separated by a line of three dashes.
+Town: Corbin
+Summary: Sanborn fire insurance maps of Corbin, 1908, 1913, and 1923.
+
+## About these maps
+The Sanborn Map Company drew these maps so insurance companies could judge the fire risk of each building. They show every building in the business part of town: its shape, what it was built of, how many stories it had, and what it was used for. Corbin grew up as a railroad town on the line between Knox and Whitley counties, and North Corbin reaches into Laurel County. The Library of Congress files these maps under "Knox and Whitley Counties."
+- 1908: five sheets
+- 1913: six sheets
+- 1923: fourteen sheets, as the railroad town grew
+
+Edition: 1908 | https://www.loc.gov/item/sanborn03150_001/
+Edition: 1913 | https://www.loc.gov/item/sanborn03150_002/
+Edition: 1923 | https://www.loc.gov/item/sanborn03150_003/
+---
