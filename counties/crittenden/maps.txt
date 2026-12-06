@@ -1,0 +1,21 @@
+# Crittenden County, KHGN, Inc. - Town Maps guide (Sanborn fire insurance maps at the Library of Congress)
+# Opens from Town Maps in The Town Crier menu. Only maps from 1926 or earlier.
+# Town: name.  Summary: one line.  "## " starts a heading, "- " starts a bullet.
+# Edition: year | link to that edition at the Library of Congress (opens on Sheet 1, the key map)
+# Sheet: Sheet number and label | description.  SheetLink: label | link.
+# Towns are separated by a line of three dashes.
+Town: Marion
+Summary: Sanborn fire insurance maps of Marion, 1895, 1901, 1905, and 1910.
+
+## About these maps
+The Sanborn Map Company drew these maps so insurance companies could judge the fire risk of each building. They show every building in the business part of town: its shape, what it was built of, how many stories it had, and what it was used for. Comparing the four editions shows how Marion grew in the years when the Crittenden Press was reporting on the fluorspar mines.
+- 1895: the earliest map, two pictures at the Library
+- 1901: five sheets
+- 1905: six sheets
+- 1910: eleven sheets, as the town grew
+
+Edition: 1895 | https://www.loc.gov/item/sanborn03206_001/
+Edition: 1901 | https://www.loc.gov/item/sanborn03206_002/
+Edition: 1905 | https://www.loc.gov/item/sanborn03206_003/
+Edition: 1910 | https://www.loc.gov/item/sanborn03206_004/
+---
