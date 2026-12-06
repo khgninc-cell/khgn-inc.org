@@ -44,4 +44,9 @@ Year: 1919 | https://www.loc.gov/resource/sn86069496/1919-01-01/ed-1/?sp=1
 Year: 1920 | https://www.loc.gov/resource/sn86069496/1920-01-07/ed-1/?sp=1
 Year: 1921 | https://www.loc.gov/resource/sn86069496/1921-01-05/ed-1/?sp=1
 Year: 1922 | https://www.loc.gov/resource/sn86069496/1922-01-03/ed-1/?sp=1
+
+Pick: January 3, 1922: "Died Near Town" | The death of Mrs. Helen Bradshaw, who lived about a mile south of Columbia, a sister of G. A. Kimble of Russell Springs.
+PickLink: Read our transcription on the Adair County hub | https://khgn-inc.org/counties/adair/#tc-obituaries
+PickLink: See the article itself at the Library of Congress (opens zoomed in) | https://www.loc.gov/resource/sn86069496/1922-01-03/ed-1/?sp=1&r=0.441,0.21,0.317,0.165,0
+PickLink: Read the whole issue | https://www.loc.gov/resource/sn86069496/1922-01-03/ed-1/?sp=1
 ---
