@@ -1,0 +1,15 @@
+# Crittenden County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/crittenden/about.txt in the public repository.
+
+Formed | 1842
+Formed from | Part of Livingston County
+Named for | John Jordan Crittenden (1787-1863), born in Woodford County, War of 1812 veteran, 15th Governor of Kentucky, U.S. Attorney General under three presidents, and five times a U.S. senator. He worked to prevent the Civil War; one of his sons became a Union general and another a Confederate general.
+History | Crittenden was the 91st county formed in Kentucky, from the eastern part of Livingston County. Its county seat is Marion. The county was long known for its agriculture and its fluorspar mines.
+History | Records: The Kentucky Department for Libraries and Archives lists courthouse disasters in Crittenden County in 1865, when the courthouse was burned during the Civil War, and in 1870. Some records were lost. For families before 1842, check Livingston County.
+History | Newspapers: Crittenden County's own paper, printed at Marion under the names Crittenden Press and Crittenden Record-Press, is free to read at the Library of Congress for many years between 1879 and 1922. Note: the Library's catalog also files it under "Marion County"; the paper is from the town of Marion in Crittenden County.
+Source | Kentucky Historical Society, Historical Marker #1160, "County Named, 1842"
+Source | Kentucky Historical Society, ExploreKYHistory, "John J. Crittenden"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Kentucky Department for Libraries and Archives, County Courthouse Disasters in Kentucky
+Source | Library of Congress, Chronicling America, Crittenden Record-Press and Crittenden Press (Marion, Ky.)
