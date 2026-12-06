@@ -938,11 +938,12 @@
     if (gm) { renderGuide(panel, guides[Number(gm[1])]); }
     else if (mm) { renderMapGuide(panel, maps[Number(mm[1])]); }
     else if (kind === "papers") { renderPapers(panel); }
+    else if (kind === "locphotos") { renderLocPhotos(panel); }
     else { renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel); }
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1142,6 +1143,33 @@
       "Large numbers in boxes: sheet numbers, as on the key map."]);
     add("p", "kc-gnote", "Each edition has its own key, usually on Sheet 1 or the title page. If our legend and the map's key disagree, the map's key is right. Sanborn maps show towns, not the countryside.");
   }
+  /* ---- Photos at the Library of Congress: one search link built from the county's name ---- */
+  function renderLocPhotos(box) {
+    function add(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } box.appendChild(e); return e; }
+    function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    var county = (document.body.getAttribute("data-county-ticker") || "").trim();
+    var words = county.toLowerCase().replace(/[^a-z\s]/g, "").trim().split(/\s+/).filter(Boolean);
+    if (words[words.length - 1] !== "county") { words.push("county"); }
+    var url = "https://www.loc.gov/photos/?q=" + words.join("+") + "+kentucky";
+    add("h3", "", county + ": Photos at the Library of Congress");
+    add("p", "", "The Library of Congress holds photographs of many Kentucky places. This button searches its collection for photos described as taken in " + county + ".");
+    var yl = add("ul", "kc-years"), p = document.createElement("li"), a = document.createElement("a"); yl.appendChild(p);
+    a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "See " + county + " photos at the Library of Congress";
+    a.setAttribute("aria-label", "See " + county + " photos at the Library of Congress (opens loc.gov in a new tab)");
+    p.appendChild(a);
+    add("p", "kc-gnote", "Opens the Library of Congress website (loc.gov) in a new tab. The search matches words in each photo's description, so a few results may be from somewhere else. KHGN, Inc. only links to these photos and is not affiliated with the Library of Congress.");
+    add("h3", "", "Can I use a photo? Check its rights first");
+    add("p", "", "Some photos at the Library are free for anyone to use, and some are not. Each photo's own page tells you which.");
+    list("ol", ["Click a photo in the results to open its page.",
+      "Scroll down to the section called \"Rights & Access.\" Near the top of the page you may also see a short \"Rights Advisory\" line.",
+      "Read what it says before you copy, print, or share the photo."]);
+    add("p", "", "What the notes usually mean:");
+    list("ul", ["\"No known restrictions on publication\": generally free to use and share.",
+      "\"Publication may be restricted\" or \"Rights status not evaluated\": someone may still own the rights. Ask before you publish it.",
+      "Only a small picture shows, with a note about restricted access: the full photo can be seen only at the Library itself.",
+      "When you share a photo, include the credit line from its page, for example \"Library of Congress, Prints & Photographs Division.\""]);
+    add("p", "kc-gnote", "KHGN, Inc. cannot give legal advice about rights. The Library's note on each photo is the best guide, and the Library's staff can answer questions through its Ask a Librarian service.");
+  }
   function normName(n) { return String(n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z]/g, ""); }
   function renderPapers(box) {
     var h = document.createElement("h3"); h.textContent = papersTitle || "Newspapers at the Library of Congress"; box.appendChild(h);
@@ -1332,6 +1360,7 @@
         var lbl = maps.length === 1 ? "Town Maps" : "Town Maps: " + g.paper;
         menuButton(m, lbl, function () { openPanel("map:" + mi, crier); }).setAttribute("aria-label", lbl + ": KHGN guide to the Sanborn maps of " + g.paper);
       });
+      menuButton(m, "Photos at the Library of Congress", function () { openPanel("locphotos", crier); });
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
     }, has["town-crier"] ? ["town-crier"] : []);
 
