@@ -1,0 +1,121 @@
+# Crittenden County, KHGN, Inc. - reading guides for the county's newspapers
+# Opens from Read a Newspaper in The Town Crier menu, and from "Our reading guide" in the newspaper list.
+# Lines starting with # are notes. "## " starts a heading, "- " starts a bullet.
+# Year: year | link to that year's first issue.  Pick: title | description.  PickLink: label | link.
+# One guide per paper, separated by a line of three dashes.
+Paper: Crittenden Press (1886-1907)
+Place: Marion, Kentucky
+Summary: Weekly. Issues online 1886 to 1907, except 1887 and 1889.
+LCCN: sn86069457
+
+## About this newspaper
+The Crittenden Press began in Marion in 1879 and is one of the town's oldest businesses. The earliest issues at the Library of Congress are from 1886. From 1904 to 1907 a second Marion paper, the Crittenden Record, was printed alongside it, and the two later merged. The paper is still published in Marion today.
+
+## What you may find for your family
+- Deaths, marriages, and births
+- Community letters from towns and neighborhoods around the county
+- Court news, elections, and county business
+- News of the fluorspar mines and the people who worked them
+- Advertisements naming Marion merchants and businesses
+
+## Tips for this paper
+- Some dates have two editions. These are usually two copies of the same paper. If a page is hard to read, try the other edition from the dropdown at the top of the Library's page.
+- Page through the whole issue. Local news and community letters are often on the inside pages.
+
+Year: 1886 | https://www.loc.gov/resource/sn86069457/1886-03-18/ed-1/?sp=1
+Year: 1888 | https://www.loc.gov/resource/sn86069457/1888-06-07/ed-1/?sp=1
+Year: 1890 | https://www.loc.gov/resource/sn86069457/1890-09-04/ed-1/?sp=1
+Year: 1891 | https://www.loc.gov/resource/sn86069457/1891-01-01/ed-1/?sp=1
+Year: 1892 | https://www.loc.gov/resource/sn86069457/1892-01-07/ed-1/?sp=1
+Year: 1893 | https://www.loc.gov/resource/sn86069457/1893-01-05/ed-1/?sp=1
+Year: 1894 | https://www.loc.gov/resource/sn86069457/1894-01-04/ed-1/?sp=1
+Year: 1895 | https://www.loc.gov/resource/sn86069457/1895-01-03/ed-1/?sp=1
+Year: 1896 | https://www.loc.gov/resource/sn86069457/1896-06-04/ed-1/?sp=1
+Year: 1897 | https://www.loc.gov/resource/sn86069457/1897-01-07/ed-1/?sp=1
+Year: 1898 | https://www.loc.gov/resource/sn86069457/1898-01-06/ed-1/?sp=1
+Year: 1899 | https://www.loc.gov/resource/sn86069457/1899-01-05/ed-1/?sp=1
+Year: 1900 | https://www.loc.gov/resource/sn86069457/1900-01-04/ed-1/?sp=1
+Year: 1901 | https://www.loc.gov/resource/sn86069457/1901-01-03/ed-1/?sp=1
+Year: 1902 | https://www.loc.gov/resource/sn86069457/1902-01-02/ed-1/?sp=1
+Year: 1903 | https://www.loc.gov/resource/sn86069457/1903-01-08/ed-1/?sp=1
+Year: 1904 | https://www.loc.gov/resource/sn86069457/1904-01-01/ed-1/?sp=1
+Year: 1905 | https://www.loc.gov/resource/sn86069457/1905-01-05/ed-1/?sp=1
+Year: 1906 | https://www.loc.gov/resource/sn86069457/1906-01-04/ed-1/?sp=1
+Year: 1907 | https://www.loc.gov/resource/sn86069457/1907-01-03/ed-1/?sp=1
+
+Pick: January 3, 1907: "Possibilities of Our Mining District" | A front-page story asking whether Crittenden County's fluorspar fields could pay for deep mining.
+PickLink: Read the whole issue | https://www.loc.gov/resource/sn86069457/1907-01-03/ed-1/?sp=1
+---
+Paper: Crittenden Record (1904-1907)
+Place: Marion, Kentucky
+Summary: Weekly. Issues online July 1904 to 1907.
+LCCN: sn86069456
+
+## About this newspaper
+The Crittenden Record was a second Marion weekly, printed at the same time as the Crittenden Press. The two papers merged in 1907. For these years, readers can check both papers for the same family or event.
+
+## What you may find for your family
+- Deaths, marriages, and births
+- Community letters and local news
+- Court news, elections, and county business
+
+## Tips for this paper
+- Some dates have two editions. These are usually two copies of the same paper. If a page is hard to read, try the other edition from the dropdown at the top of the Library's page.
+- Page through the whole issue. Local news and community letters are often on the inside pages.
+
+Year: 1904 | https://www.loc.gov/resource/sn86069456/1904-07-15/ed-1/?sp=1
+Year: 1905 | https://www.loc.gov/resource/sn86069456/1905-01-06/ed-1/?sp=1
+Year: 1906 | https://www.loc.gov/resource/sn86069456/1906-01-05/ed-1/?sp=1
+Year: 1907 | https://www.loc.gov/resource/sn86069456/1907-01-04/ed-1/?sp=1
+---
+Paper: Crittenden Record-Press (1909-1918)
+Place: Marion, Kentucky
+Summary: Issues online 1909 to 1918. Only three issues for 1914, all in November.
+LCCN: sn86069460
+
+## About this newspaper
+After the Press and the Record merged, the paper was printed as the Crittenden Record-Press. For a time it came out twice a week. The issues from 1907 to 1909 are not online at the Library of Congress.
+
+## What you may find for your family
+- Deaths, marriages, and births
+- Community letters and local news
+- Soldiers and families during the First World War
+- News of the fluorspar mines
+
+## Tips for this paper
+- Some dates have two editions. These are usually two copies of the same paper. If a page is hard to read, try the other edition from the dropdown at the top of the Library's page.
+- Page through the whole issue. Local news and community letters are often on the inside pages.
+
+Year: 1909 | https://www.loc.gov/resource/sn86069460/1909-09-23/ed-1/?sp=1
+Year: 1910 | https://www.loc.gov/resource/sn86069460/1910-01-06/ed-1/?sp=1
+Year: 1911 | https://www.loc.gov/resource/sn86069460/1911-01-05/ed-1/?sp=1
+Year: 1912 | https://www.loc.gov/resource/sn86069460/1912-01-04/ed-1/?sp=1
+Year: 1913 | https://www.loc.gov/resource/sn86069460/1913-01-02/ed-1/?sp=1
+Year: 1914 | https://www.loc.gov/resource/sn86069460/1914-11-12/ed-1/?sp=1
+Year: 1915 | https://www.loc.gov/resource/sn86069460/1915-01-07/ed-1/?sp=1
+Year: 1916 | https://www.loc.gov/resource/sn86069460/1916-01-06/ed-1/?sp=1
+Year: 1917 | https://www.loc.gov/resource/sn86069460/1917-01-18/ed-1/?sp=1
+Year: 1918 | https://www.loc.gov/resource/sn86069460/1918-01-03/ed-1/?sp=1
+---
+Paper: Crittenden Press (1919-1922)
+Place: Marion, Kentucky
+Summary: Weekly. Issues online September 1919 to 1922.
+LCCN: sn86069461
+
+## About this newspaper
+In 1919 the paper took back its old name, the Crittenden Press. This is the same Marion paper that began in 1879.
+
+## What you may find for your family
+- Deaths, marriages, and births
+- Community letters and local news
+- Soldiers coming home after the First World War
+
+## Tips for this paper
+- Some dates have two editions. These are usually two copies of the same paper. If a page is hard to read, try the other edition from the dropdown at the top of the Library's page.
+- Page through the whole issue. Local news and community letters are often on the inside pages.
+
+Year: 1919 | https://www.loc.gov/resource/sn86069461/1919-09-05/ed-1/?sp=1
+Year: 1920 | https://www.loc.gov/resource/sn86069461/1920-01-02/ed-1/?sp=1
+Year: 1921 | https://www.loc.gov/resource/sn86069461/1921-01-07/ed-1/?sp=1
+Year: 1922 | https://www.loc.gov/resource/sn86069461/1922-01-06/ed-1/?sp=1
+---
