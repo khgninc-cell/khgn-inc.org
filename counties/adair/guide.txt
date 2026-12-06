@@ -1,0 +1,47 @@
+# Adair County, KHGN, Inc. - reading guide for the county's newspaper
+# Opens from Read a Newspaper in The Town Crier menu.
+# Lines starting with # are notes. "## " starts a heading, "- " starts a bullet.
+# Year: year | link to that year's first issue.  Pick: title | description.  PickLink: label | link.
+Paper: Adair County News
+Place: Columbia, Kentucky
+Summary: Weekly, printed on Wednesdays. Issues online every year from 1900 to 1922.
+LCCN: sn86069496
+
+## About this newspaper
+The Adair County News was printed in Columbia, the county seat. Its first issue was November 3, 1897, and it ran for ninety years, until 1987. The issues at the Library of Congress begin in January 1900, with no missing years through 1922.
+
+## What you may find for your family
+- Deaths, marriages, and births
+- Community letters from towns and neighborhoods around the county
+- Court news, elections, and county business
+- Church news, schools, and visitors in town
+- Advertisements naming Columbia merchants and businesses
+
+## Tips for this paper
+- Page through the whole issue. Local news and community letters are often on the inside pages.
+- Some dates may have two editions. These are usually two copies of the same paper. If a page is hard to read, try the other edition from the dropdown at the top of the Library's page.
+
+Year: 1900 | https://www.loc.gov/resource/sn86069496/1900-01-03/ed-1/?sp=1
+Year: 1901 | https://www.loc.gov/resource/sn86069496/1901-01-02/ed-1/?sp=1
+Year: 1902 | https://www.loc.gov/resource/sn86069496/1902-01-01/ed-1/?sp=1
+Year: 1903 | https://www.loc.gov/resource/sn86069496/1903-01-07/ed-1/?sp=1
+Year: 1904 | https://www.loc.gov/resource/sn86069496/1904-01-06/ed-1/?sp=1
+Year: 1905 | https://www.loc.gov/resource/sn86069496/1905-01-11/ed-1/?sp=1
+Year: 1906 | https://www.loc.gov/resource/sn86069496/1906-01-03/ed-1/?sp=1
+Year: 1907 | https://www.loc.gov/resource/sn86069496/1907-01-02/ed-1/?sp=1
+Year: 1908 | https://www.loc.gov/resource/sn86069496/1908-01-01/ed-1/?sp=1
+Year: 1909 | https://www.loc.gov/resource/sn86069496/1909-01-06/ed-1/?sp=1
+Year: 1910 | https://www.loc.gov/resource/sn86069496/1910-01-05/ed-1/?sp=1
+Year: 1911 | https://www.loc.gov/resource/sn86069496/1911-01-04/ed-1/?sp=1
+Year: 1912 | https://www.loc.gov/resource/sn86069496/1912-01-03/ed-1/?sp=1
+Year: 1913 | https://www.loc.gov/resource/sn86069496/1913-01-01/ed-1/?sp=1
+Year: 1914 | https://www.loc.gov/resource/sn86069496/1914-01-07/ed-1/?sp=1
+Year: 1915 | https://www.loc.gov/resource/sn86069496/1915-01-06/ed-1/?sp=1
+Year: 1916 | https://www.loc.gov/resource/sn86069496/1916-01-05/ed-1/?sp=1
+Year: 1917 | https://www.loc.gov/resource/sn86069496/1917-01-03/ed-1/?sp=1
+Year: 1918 | https://www.loc.gov/resource/sn86069496/1918-01-02/ed-1/?sp=1
+Year: 1919 | https://www.loc.gov/resource/sn86069496/1919-01-01/ed-1/?sp=1
+Year: 1920 | https://www.loc.gov/resource/sn86069496/1920-01-07/ed-1/?sp=1
+Year: 1921 | https://www.loc.gov/resource/sn86069496/1921-01-05/ed-1/?sp=1
+Year: 1922 | https://www.loc.gov/resource/sn86069496/1922-01-03/ed-1/?sp=1
+---
