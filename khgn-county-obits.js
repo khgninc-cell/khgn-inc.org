@@ -1157,6 +1157,7 @@
     a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "See " + county + " photos at the Library of Congress";
     a.setAttribute("aria-label", "See " + county + " photos at the Library of Congress (opens loc.gov in a new tab)");
     p.appendChild(a);
+    add("p", "", "If the search shows no results, the Library of Congress has no photos described for this county yet. As the Library adds new photos, they will appear here automatically.");
     add("p", "kc-gnote", "Opens the Library of Congress website (loc.gov) in a new tab. The search matches words in each photo's description, so a few results may be from somewhere else. KHGN, Inc. only links to these photos and is not affiliated with the Library of Congress.");
     add("h3", "", "Can I use a photo? Check its rights first");
     add("p", "", "Some photos at the Library are free for anyone to use, and some are not. Each photo's own page tells you which.");
