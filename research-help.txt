@@ -31,5 +31,12 @@ Most local societies and museums are run by volunteers and depend on memberships
 - To print or save a page, look for the Download button and choose PDF.
 - Old print can be faint or torn. If a word will not come clear, zoom in further. The typed text version of a page is made by a computer and has many mistakes, so always check it against the picture.
 
+## Saving a clipping of your family's story
+- Zoom in until the article you want fills the screen.
+- Save the link to that exact spot. After you zoom, the address in the bar at the top of your browser changes to remember what you are looking at. Copy that address and keep it (in an email to yourself, or a note on your phone). It will open the page zoomed in on that same article.
+- Save a picture of the article. On Windows, press the Windows key + Shift + S, then drag a box around the article. On a Mac, press Command + Shift + 4, then drag. On a phone, take a screenshot the usual way, then crop it to the article.
+- Write down where it came from: the newspaper's name, the date, and the page number. Without them, you or your family may never find it again.
+- Newspapers more than 100 years old are generally free to share. When you share a clipping, include the newspaper's name and date with it.
+
 ## Where the free newspapers come from
 The newspaper pages we link to are free to everyone, provided by the Library of Congress and the University of Kentucky through the National Digital Newspaper Program, funded by the National Endowment for the Humanities. KHGN, Inc. only links to their work; we are grateful for it.
