@@ -1,0 +1,3 @@
+# Breathitt County obituaries. One entry per line: Name | Date of death | Newspaper and date | Text | Credit (optional)
+# Items at least 100 years old (public domain), proofread against the original. Text is kept as printed.
+Bettie Marshall | Died "last Monday night a week ago," reported August 31, 1906 | Breathitt County News (Jackson, Ky.), August 31, 1906, page 2, "Correspondence. Bays." | "Mrs. Bettie Marshall, wife of Shadrick Marshall, died last Monday night a week ago of consumption. Her thirteen-months-old child had died just a week before." | 'Tombstone,' statewide team
