@@ -1,0 +1,6 @@
+# Breathitt County ticker. One item per line: Label | Text | Link
+# The link is optional. Lines starting with # are notes and are ignored.
+# While the Town Crier has stories, the ticker lists those newspaper issues
+# automatically; this file supplies the Title and a fallback.
+Title: Read the Old Newspapers
+Breathitt County News | Read Jackson's weekly paper, 1903 to 1909, free at the Library of Congress. | /counties/breathitt/#town-crier
