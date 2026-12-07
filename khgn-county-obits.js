@@ -1159,6 +1159,26 @@
     p.appendChild(a);
     add("p", "", "If the search shows no results, the Library of Congress has no photos described for this county yet. As the Library adds new photos, they will appear here automatically.");
     add("p", "kc-gnote", "Opens the Library of Congress website (loc.gov) in a new tab. The search matches words in each photo's description, so a few results may be from somewhere else. KHGN, Inc. only links to these photos and is not affiliated with the Library of Congress.");
+    /* towns from photos.txt lines like  "Town: Corbin | Railroad town on the Knox-Whitley line" */
+    var towns = [];
+    String(window.KHGN_PHOTOS_TEXT || "").split(/\r?\n/).forEach(function (raw) {
+      var m = raw.trim().match(/^Town:\s*([^|]+?)\s*(?:\|\s*(.*))?$/i);
+      if (m && m[1]) { towns.push({ name: m[1], text: (m[2] || "").trim() }); }
+    });
+    if (towns.length) {
+      add("h3", "", "Search by town");
+      add("p", "", "Old photos are often labeled with the town's name instead of the county's, so a town search can find more.");
+      towns.forEach(function (tw) {
+        var d = add("div", "kc-pick"), b = document.createElement("b"); b.textContent = tw.name; d.appendChild(b);
+        if (tw.text) { var t = document.createElement("p"); t.textContent = tw.text; d.appendChild(t); }
+        var q = tw.name.toLowerCase().replace(/[^a-z\s]/g, "").trim().split(/\s+/).filter(Boolean).join("+");
+        var tp = document.createElement("p"), ta = document.createElement("a");
+        ta.href = "https://www.loc.gov/photos/?q=" + q + "+kentucky"; ta.target = "_blank"; ta.rel = "noopener";
+        ta.textContent = "\u25B8 See " + tw.name + " photos at the Library of Congress";
+        ta.setAttribute("aria-label", "See " + tw.name + ", Kentucky photos at the Library of Congress (opens loc.gov in a new tab)");
+        tp.appendChild(ta); d.appendChild(tp);
+      });
+    }
     add("h3", "", "Can I use a photo? Check its rights first");
     add("p", "", "Some photos at the Library are free for anyone to use, and some are not. Each photo's own page tells you which.");
     list("ol", ["Click a photo in the results to open its page.",
@@ -1587,7 +1607,7 @@
     if (!document.body.hasAttribute("data-county-ticker") || window.KHGN_PHOTOS) { return; }
     window.KHGN_PHOTOS = true;
     fetch("photos.txt", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; })
-      .then(function (t) { var p = parse(t); if (p.length) { build(p); } });
+      .then(function (t) { window.KHGN_PHOTOS_TEXT = t || ""; var p = parse(t); if (p.length) { build(p); } });
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();
