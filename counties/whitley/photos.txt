@@ -1,0 +1,6 @@
+# Whitley County, KHGN, Inc. - photographs and town photo searches
+# Lines starting with # are notes and do not appear on the page.
+# Town: name | short description (optional). Each Town line adds a button under
+# "Search by town" in Photos at the Library of Congress (The Town Crier menu).
+# Photo entries (Title, Description, Place, Date, Credit, Link) can be added below, separated by ---
+Town: Corbin | Railroad town on the Knox-Whitley line
