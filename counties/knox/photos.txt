@@ -1,5 +1,6 @@
 Town: Barbourville | The county seat
 Town: Corbin | Railroad town on the Knox-Whitley line
+Town: Stinking Creek | A creek valley and its communities in Knox County
 
 # Knox County photographs. Photos are separated by a line of three dashes ---
 # Photos are described and linked to the Library of Congress; no image is stored on our site.
