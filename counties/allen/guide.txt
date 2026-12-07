@@ -1,0 +1,27 @@
+# Allen County, KHGN, Inc. - reading guide for the county's newspaper
+# Opens from Read a Newspaper in The Town Crier menu.
+# Lines starting with # are notes. "## " starts a heading, "- " starts a bullet.
+# Year: year | link to that year's first issue.  Pick: title | description.  PickLink: label | link.
+Paper: The Allen County Times
+Place: Scottsville, Kentucky
+Summary: Weekly. Issues online for 1912 (one issue), 1917, and 1918.
+LCCN: sn92056607
+
+## About this newspaper
+The Allen County Times was printed in Scottsville, the county seat. Only a small part of its run is online at the Library of Congress: a single issue from February 1912, then the years 1917 and 1918. Those last two years fall during the First World War.
+
+## What you may find for your family
+- Deaths, marriages, and births
+- Community letters from neighborhoods around the county
+- Court news, elections, and county business
+- Soldiers and families during the First World War
+- Advertisements naming Scottsville merchants and businesses
+
+## Tips for this paper
+- Page through the whole issue. Local news and community letters are often on the inside pages.
+- The 1912 issue is the only one from that year, so its button opens that issue.
+
+Year: 1912 | https://www.loc.gov/resource/sn92056607/1912-02-02/ed-1/?sp=1
+Year: 1917 | https://www.loc.gov/resource/sn92056607/1917-01-05/ed-1/?sp=1
+Year: 1918 | https://www.loc.gov/resource/sn92056607/1918-01-25/ed-1/?sp=1
+---
