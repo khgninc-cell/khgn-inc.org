@@ -1,0 +1,7 @@
+# Breathitt County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Breathitt County Newspapers at the Library of Congress
+Breathitt County News | Jackson | Early 1900s | sn86069667 | Weekly. Online issues 1903 to 1909. See "Our reading guide" for a year-by-year start.
