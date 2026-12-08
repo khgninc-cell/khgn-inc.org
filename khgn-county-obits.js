@@ -786,6 +786,16 @@
       ".kc-panel .kc-pick{border-left:4px solid #D4AF6A;background:#1C140F;padding:8px 14px;margin:0 0 12px}",
       ".kc-panel .kc-pick p{margin:4px 0}",
       ".kc-panel ol{margin:0 0 10px;padding-left:24px}",
+      ".kc-panel .kc-ns label,.kc-panel .kc-ns legend{display:block;font-weight:700;font-size:17px;margin:10px 0 4px;color:#EDE0C8}",
+      ".kc-panel .kc-ns input[type=text],.kc-panel .kc-ns input[type=number],.kc-panel .kc-ns select{width:100%;max-width:420px;min-height:44px;font:17px 'Public Sans',Arial,sans-serif;padding:6px 10px;border-radius:8px;border:2px solid #B08D57;background:#1C140F;color:#EDE0C8;box-sizing:border-box}",
+      ".kc-panel .kc-ns input[type=number]{width:120px}",
+      ".kc-panel .kc-ns fieldset{border:0;padding:0;margin:0}",
+      ".kc-panel .kc-ns .kc-radio{display:flex;align-items:center;gap:8px;font-weight:400;margin:4px 0;min-height:36px}",
+      ".kc-panel .kc-ns .kc-radio input{width:22px;height:22px;accent-color:#D4AF6A}",
+      ".kc-panel .kc-ns .kc-yrs{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}",
+      ".kc-panel .kc-ns .kc-yrs label{margin-top:0}",
+      ".kc-panel .kc-ns button[type=submit]{min-height:48px;padding:8px 22px;border-radius:8px;border:2px solid #D4AF6A;background:#D4AF6A;color:#1C140F;font:700 18px 'Public Sans',Arial,sans-serif;cursor:pointer;margin:14px 0 6px}",
+      ".kc-panel .kc-ns .kc-hint{font-size:15px;color:#C9B994;margin:2px 0 0}",
       ".kc-panel ol li{margin-bottom:6px;font-size:17px;line-height:1.5}",
       ".kc-panel .kc-close{min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid #B08D57;background:transparent;color:#EDE0C8;font:700 16px 'Public Sans',Arial,sans-serif;cursor:pointer;margin-top:4px}",
       ".kc-jump a:focus-visible,.kc-jump button:focus-visible{outline:3px solid #D4AF6A;outline-offset:2px}",
@@ -939,11 +949,12 @@
     else if (mm) { renderMapGuide(panel, maps[Number(mm[1])]); }
     else if (kind === "papers") { renderPapers(panel); }
     else if (kind === "locphotos") { renderLocPhotos(panel); }
+    else if (kind === "newssearch") { renderNewsSearch(panel); }
     else { renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel); }
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1065,6 +1076,10 @@
       ca.href = "https://www.loc.gov/item/" + g.lccn + "/?st=calendar"; ca.textContent = "Open the Library's calendar of every issue";
       cp.appendChild(ca);
       add("p", "kc-gnote", "The calendar opens on the first year it has. Choose another year at the top.");
+    }
+    if (g.lccn) {
+      var gsb = add("button", "kc-close"); gsb.type = "button"; gsb.style.margin = "4px 8px 8px 0"; gsb.textContent = "Search this newspaper";
+      gsb.addEventListener("click", function () { if (window.KHGN_NS_PRESET) { window.KHGN_NS_PRESET("lccn:" + g.lccn.toLowerCase()); } openPanel("newssearch", opener); });
     }
   }
   /* ---- KHGN town map guides (maps.txt): Sanborn fire insurance maps at the Library of Congress ----
@@ -1191,6 +1206,101 @@
       "When you share a photo, include the credit line from its page, for example \"Library of Congress, Prints & Photographs Division.\""]);
     add("p", "kc-gnote", "KHGN, Inc. cannot give legal advice about rights. The Library's note on each photo is the best guide, and the Library's staff can answer questions through its Ask a Librarian service.");
   }
+  /* ---- Search the Newspapers: KHGN's short form that opens the Library of Congress search, already filled in ----
+       Results open at loc.gov in a new tab. The words and choices stay in the form for the next search. */
+  var nsState = null;
+  /* the papers list and reading guides open the search set to their own paper */
+  window.KHGN_NS_PRESET = function (scope) {
+    if (!nsState) { renderNewsSearch(document.createElement("div")); }
+    var county = nsState.scope;
+    nsState.scope = scope;
+    if (/^lccn:/.test(scope) && !/^lccn:/.test(county)) { nsState.placeSaved = nsState.place; nsState.place = ""; }
+    else if (!/^lccn:/.test(scope) && /^lccn:/.test(county) && nsState.placeSaved !== undefined) { nsState.place = nsState.placeSaved; }
+  };
+  function renderNewsSearch(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    var county = (document.body.getAttribute("data-county-ticker") || "").trim();
+    var cw = county.replace(/[^A-Za-z\s]/g, " ").trim().split(/\s+/).filter(Boolean);
+    if (cw.length && cw[cw.length - 1].toLowerCase() !== "county") { cw.push("County"); }
+    var defPlace = cw.join(" ");
+    if (!nsState) { nsState = { words: "", place: defPlace, scope: "ky", match: "all", from: "", to: "1926" }; }
+    var myPapers = (papers || []).filter(function (x) { return x.lccn; }), seenL = {};
+    myPapers.forEach(function (x) { seenL[x.lccn] = 1; });
+    (guides || []).forEach(function (g) { if (g.lccn && !seenL[g.lccn.toLowerCase()]) { seenL[g.lccn.toLowerCase()] = 1; myPapers.push({ name: g.paper, years: "", lccn: g.lccn.toLowerCase() }); } });
+    add("h3", "", "Search the Newspapers");
+    add("p", "", "Search the words printed in old newspapers at the Library of Congress. Type a name or words, choose where to look, and press Search. Your results open at the Library of Congress in a new tab. Close that tab to come back here and search again.");
+    var f = add("form", "kc-ns"); f.setAttribute("role", "search"); f.setAttribute("aria-label", "Search the newspapers at the Library of Congress");
+    function field(id, label, hint, type) {
+      var l = add("label", "", label, f); l.setAttribute("for", id);
+      var i = add("input", "", "", f); i.type = type || "text"; i.id = id; i.autocomplete = "off";
+      if (hint) { var h = add("p", "kc-hint", hint, f); h.id = id + "-hint"; i.setAttribute("aria-describedby", h.id); }
+      return i;
+    }
+    var wIn = field("kc-ns-words", "Name or words", "For example: Smith, or John Smith, or steamboat.");
+    wIn.value = nsState.words;
+    var pIn = field("kc-ns-place", "Place words (you can change or clear these)", "Pages must also have these words. Try a town, such as Hickman or Corbin. Add Ky to leave out places with the same name in other states. Clear the box to search the name alone.");
+    pIn.value = nsState.place;
+    var sl = add("label", "", "Search in", f); sl.setAttribute("for", "kc-ns-scope");
+    var sel = add("select", "", "", f); sel.id = "kc-ns-scope";
+    function opt(v, t) { var o = add("option", "", t, sel); o.value = v; return o; }
+    myPapers.forEach(function (x) { opt("lccn:" + x.lccn, "Only the " + x.name.replace(/^the\s+/i, "") + (x.years && x.name.indexOf("(") === -1 ? " (" + x.years + ")" : "")); });
+    opt("ky", "All Kentucky newspapers");
+    opt("all", "All newspapers, every state");
+    sel.value = nsState.scope; if (!sel.value) { sel.value = "ky"; }
+    var fs = add("fieldset", "", "", f); add("legend", "", "Match", fs);
+    function radio(v, t) {
+      var l = add("label", "kc-radio", "", fs), r = document.createElement("input");
+      r.type = "radio"; r.name = "kc-ns-match"; r.value = v; r.checked = nsState.match === v; l.appendChild(r); l.appendChild(document.createTextNode(t));
+      return r;
+    }
+    var rAll = radio("all", "All the words, anywhere on the page");
+    var rPh = radio("phrase", "The name or words exactly as typed, side by side");
+    var yr = add("div", "kc-yrs", "", f);
+    function yfield(id, label, val) {
+      var w = add("div", "", "", yr), l = add("label", "", label, w); l.setAttribute("for", id);
+      var i = add("input", "", "", w); i.type = "number"; i.id = id; i.min = "1690"; i.max = "2030"; i.inputMode = "numeric"; i.value = val; return i;
+    }
+    var fy = yfield("kc-ns-from", "From year", nsState.from), ty = yfield("kc-ns-to", "To year", nsState.to);
+    add("p", "kc-hint", "Leave From year empty to start with the oldest papers. To year starts at 1926, the newest year KHGN, Inc. transcribes; change it if you like.", f);
+    /* searching one of the county's own papers: the county name is not needed */
+    sel.addEventListener("change", function () {
+      if (/^lccn:/.test(sel.value) && pIn.value.trim() === defPlace) { pIn.value = ""; pIn.setAttribute("data-auto", "1"); }
+      else if (!/^lccn:/.test(sel.value) && !pIn.value.trim() && pIn.getAttribute("data-auto")) { pIn.value = defPlace; pIn.removeAttribute("data-auto"); }
+    });
+    var sb = add("button", "", "Search at the Library of Congress", f); sb.type = "submit";
+    var st = add("p", "kc-hint", "", f); st.setAttribute("role", "status"); st.setAttribute("aria-live", "polite");
+    function words(t) { return String(t || "").replace(/["“”]/g, " ").replace(/[^\w\s'.-]/g, " ").trim().split(/\s+/).filter(Boolean); }
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var w = words(wIn.value), pl = words(pIn.value);
+      nsState = { words: wIn.value, place: pIn.value, scope: sel.value, match: rPh.checked ? "phrase" : "all", from: fy.value.trim(), to: ty.value.trim() };
+      if (!w.length && !pl.length) { st.textContent = "Please type a name or words first."; wIn.focus(); return; }
+      var q = w.length ? (nsState.match === "phrase" && w.length > 1 ? '"' + w.join(" ") + '"' : w.join(" ")) : "";
+      if (pl.length) { q = (q ? q + " " : "") + pl.join(" "); }
+      var url = "https://www.loc.gov/collections/chronicling-america/?q=" + encodeURIComponent(q).replace(/%20/g, "+");
+      if (/^lccn:/.test(sel.value)) { url += "&fa=number_lccn:" + sel.value.slice(5); }
+      else if (sel.value === "ky") { url += "&fa=location_state:kentucky"; }
+      var y1 = parseInt(nsState.from, 10), y2 = parseInt(nsState.to, 10);
+      if (y1 || y2) { if (!y1) { y1 = 1690; } if (!y2) { y2 = new Date().getFullYear(); } if (y1 > y2) { var tmp = y1; y1 = y2; y2 = tmp; } url += "&dates=" + y1 + "/" + y2; }
+      url += "&dl=page";
+      var win = window.open(url, "_blank", "noopener");
+      st.textContent = "";
+      var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = win ? "Your results opened in a new tab. If you don't see them, open them here." : "Open your results at the Library of Congress";
+      st.appendChild(a);
+    });
+    add("h3", "", "Tips for better results");
+    list("ul", ["The Library's computer read these old pages, and it makes mistakes with faded or smudged print. If a name doesn't turn up, try another spelling, initials, or just the surname.",
+      "Old papers often wrote \"Ky.\" instead of \"Kentucky,\" and \"Co.\" instead of \"County.\"",
+      "Notices about Kentucky families were often printed in papers far from home. Choose \"All newspapers\" to find them.",
+      "On the results page, click a page to open it. The words you searched for are highlighted. Use + to zoom in."]);
+    add("h3", "", "Want more choices?");
+    var mp = add("p"), ma = document.createElement("a");
+    ma.href = "https://www.loc.gov/collections/chronicling-america/"; ma.target = "_blank"; ma.rel = "noopener";
+    ma.textContent = "Open the Library's own Advanced Search"; mp.appendChild(ma);
+    add("p", "kc-gnote", "There you can also search by city or county, language, front pages only, and more. Click the \"Collection Items\" tab to see it. KHGN, Inc. is not affiliated with the Library of Congress.");
+  }
   function normName(n) { return String(n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z]/g, ""); }
   function renderPapers(box) {
     var h = document.createElement("h3"); h.textContent = papersTitle || "Newspapers at the Library of Congress"; box.appendChild(h);
@@ -1219,6 +1329,9 @@
       box.appendChild(ul);
     });
     papersNotes.forEach(function (n) { var q = document.createElement("p"); q.textContent = n; box.appendChild(q); });
+    var sbn = document.createElement("button"); sbn.type = "button"; sbn.className = "kc-close"; sbn.style.margin = "4px 8px 8px 0"; sbn.textContent = "Search these newspapers";
+    sbn.addEventListener("click", function () { if (window.KHGN_NS_PRESET) { window.KHGN_NS_PRESET(papers.length === 1 ? "lccn:" + papers[0].lccn : "ky"); } openPanel("newssearch", opener); });
+    box.appendChild(sbn);
   }
 
   function closePanel() { panel.hidden = true; panel.removeAttribute("data-kind"); if (helpBtn) { helpBtn.setAttribute("aria-expanded", "false"); } offsets(); }
@@ -1377,6 +1490,7 @@
           setTimeout(function () { var f = document.getElementById("tc-find"); if (f) { f.focus({ preventScroll: true }); } }, 400);
         });
       }
+      menuButton(m, "Search the Newspapers", function () { openPanel("newssearch", crier); }).setAttribute("aria-label", "Search the Newspapers: search old newspapers at the Library of Congress");
       (maps || []).forEach(function (g, mi) {
         var lbl = maps.length === 1 ? "Town Maps" : "Town Maps: " + g.paper;
         menuButton(m, lbl, function () { openPanel("map:" + mi, crier); }).setAttribute("aria-label", lbl + ": KHGN guide to the Sanborn maps of " + g.paper);
