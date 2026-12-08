@@ -1,0 +1,7 @@
+# Fulton County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Fulton County Newspapers at the Library of Congress
+Hickman Courier | Hickman | 1859 on | sn85052141 | Online issues 1868 to 1922, except 1870, 1875, 1896, 1913, and 1920.
