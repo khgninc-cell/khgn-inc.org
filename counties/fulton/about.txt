@@ -1,0 +1,15 @@
+# Fulton County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/fulton/about.txt in the public repository.
+
+Formed | 1845
+Formed from | Part of Hickman County
+Named for | Robert Fulton (1765-1815), builder of the Clermont, the best known of the early steamboats, which went up the Hudson River in 1807. His steamboat New Orleans made the first steamboat trip from Pittsburgh to New Orleans in 1811.
+History | Fulton County was the 99th county formed in Kentucky. It is part of the Jackson Purchase, the land bought from the Chickasaw in 1818. It is Kentucky's westernmost county, on the Mississippi River. Its county seat is Hickman, founded in 1834 as Mills' Point. Its other main town is Fulton, on the Tennessee line.
+History | Madrid Bend: The far western part of the county, called Madrid Bend or Kentucky Bend, is cut off from the rest of Kentucky by a loop of the Mississippi River. It can be reached by road only through Tennessee. The lowest point in Kentucky is on the river there.
+History | Records: For families in the area before 1845, check Hickman County.
+History | Newspaper: The Hickman Courier, printed at Hickman since 1859, is free to read at the Library of Congress for many years between 1868 and 1922. It also reported news from neighboring Hickman, Ballard, and Carlisle counties. Open The Town Crier menu and choose Read a Newspaper.
+Source | Kentucky Historical Society, Historical Marker #1163, "Fulton County"
+Source | Kentucky Historical Society, ExploreKYHistory, "Fulton County"
+Source | Fulton County, Kentucky, county government website
+Source | Library of Congress, Chronicling America, The Hickman Courier (Hickman, Ky.)
