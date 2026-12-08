@@ -1,0 +1,54 @@
+# Fulton County, KHGN, Inc. - reading guide for the county's newspaper
+# Opens from Read a Newspaper in The Town Crier menu, and from "Our reading guide" in the newspaper list.
+# Lines starting with # are notes. "## " starts a heading, "- " starts a bullet.
+# Year: year | link to that year's first issue.  Pick: title | description.  PickLink: label | link.
+Paper: Hickman Courier
+Place: Hickman, Kentucky
+Summary: Weekly. Issues online 1868 to 1922, except 1870, 1875, 1896, 1913, and 1920.
+LCCN: sn85052141
+
+## About this newspaper
+The Hickman Courier began in 1859 and is one of the oldest newspapers in western Kentucky. The earliest issue at the Library of Congress is April 18, 1868, just three years after the Civil War. Hickman sits on the Mississippi River, and the Courier reported on its neighbors as well as Fulton County, including Hickman, Ballard, and Carlisle counties.
+
+In the early years the paper came out on Saturdays. By 1876 it was printed on Fridays.
+
+The year list below runs through 1894 for now. More years are being added. Until then, the Library's calendar at the bottom of this guide opens every issue through 1922.
+
+## What you may find for your family
+- Deaths, marriages, and births
+- News from Hickman and towns around the county
+- River news: steamboats, landings, and the Mississippi
+- Court news, elections, and county business
+- Talk of Fulton County joining Tennessee, a long-running local question
+- Advertisements naming Hickman merchants and businesses
+
+## Tips for this paper
+- The first issue of 1876 is in poor condition. If it is hard to read, use the arrows at the top of the Library's page to go to the next issue.
+- Page through the whole issue. Local news is often on the inside pages.
+- If a family lived near the county line, check the Courier even if they lived in Hickman, Ballard, or Carlisle County.
+
+Year: 1868 | https://www.loc.gov/resource/sn85052141/1868-04-18/ed-1/?sp=1
+Year: 1869 | https://www.loc.gov/resource/sn85052141/1869-02-20/ed-1/?sp=1
+Year: 1871 | https://www.loc.gov/resource/sn85052141/1871-01-14/ed-1/?sp=1
+Year: 1872 | https://www.loc.gov/resource/sn85052141/1872-01-06/ed-1/?sp=1
+Year: 1873 | https://www.loc.gov/resource/sn85052141/1873-01-04/ed-1/?sp=1
+Year: 1874 | https://www.loc.gov/resource/sn85052141/1874-01-17/ed-1/?sp=1
+Year: 1876 | https://www.loc.gov/resource/sn85052141/1876-05-19/ed-1/?sp=1
+Year: 1877 | https://www.loc.gov/resource/sn85052141/1877-01-12/ed-1/?sp=1
+Year: 1878 | https://www.loc.gov/resource/sn85052141/1878-01-11/ed-1/?sp=1
+Year: 1879 | https://www.loc.gov/resource/sn85052141/1879-01-10/ed-1/?sp=1
+Year: 1880 | https://www.loc.gov/resource/sn85052141/1880-01-09/ed-1/?sp=1
+Year: 1881 | https://www.loc.gov/resource/sn85052141/1881-01-07/ed-1/?sp=1
+Year: 1882 | https://www.loc.gov/resource/sn85052141/1882-01-06/ed-1/?sp=1
+Year: 1883 | https://www.loc.gov/resource/sn85052141/1883-01-05/ed-1/?sp=1
+Year: 1884 | https://www.loc.gov/resource/sn85052141/1884-01-04/ed-1/?sp=1
+Year: 1885 | https://www.loc.gov/resource/sn85052141/1885-01-09/ed-1/?sp=1
+Year: 1886 | https://www.loc.gov/resource/sn85052141/1886-01-01/ed-1/?sp=1
+Year: 1887 | https://www.loc.gov/resource/sn85052141/1887-01-07/ed-1/?sp=1
+Year: 1888 | https://www.loc.gov/resource/sn85052141/1888-01-06/ed-1/?sp=1
+Year: 1889 | https://www.loc.gov/resource/sn85052141/1889-01-04/ed-1/?sp=1
+Year: 1890 | https://www.loc.gov/resource/sn85052141/1890-01-10/ed-1/?sp=1
+Year: 1891 | https://www.loc.gov/resource/sn85052141/1891-01-09/ed-1/?sp=1
+Year: 1892 | https://www.loc.gov/resource/sn85052141/1892-01-08/ed-1/?sp=1
+Year: 1893 | https://www.loc.gov/resource/sn85052141/1893-01-06/ed-1/?sp=1
+Year: 1894 | https://www.loc.gov/resource/sn85052141/1894-01-05/ed-1/?sp=1
