@@ -10,9 +10,7 @@ LCCN: sn85052141
 ## About this newspaper
 The Hickman Courier began in 1859 and is one of the oldest newspapers in western Kentucky. The earliest issue at the Library of Congress is April 18, 1868, just three years after the Civil War. Hickman sits on the Mississippi River, and the Courier reported on its neighbors as well as Fulton County, including Hickman, Ballard, and Carlisle counties.
 
-In the early years the paper came out on Saturdays. By 1876 it was printed on Fridays.
-
-The year list below runs through 1894 for now. More years are being added. Until then, the Library's calendar at the bottom of this guide opens every issue through 1922.
+In the early years the paper came out on Saturdays. By 1876 it was printed on Fridays, and by 1909 on Thursdays.
 
 ## What you may find for your family
 - Deaths, marriages, and births
@@ -23,7 +21,8 @@ The year list below runs through 1894 for now. More years are being added. Until
 - Advertisements naming Hickman merchants and businesses
 
 ## Tips for this paper
-- The first issue of 1876 is in poor condition. If it is hard to read, use the arrows at the top of the Library's page to go to the next issue.
+- The first issues of 1876 and 1897 are in poor condition. If it is hard to read, use the arrows at the top of the Library's page to go to the next issue.
+- Only a few issues survive for some years: 1903 has 14 issues online, 1905 has 8, and 1906 has 20, starting in June. The 1905 issues are all dated on Mondays. 1914 has 19 issues, starting in July, and 1918 and 1921 have 30 each.
 - Page through the whole issue. Local news is often on the inside pages.
 - If a family lived near the county line, check the Courier even if they lived in Hickman, Ballard, or Carlisle County.
 
@@ -52,3 +51,28 @@ Year: 1891 | https://www.loc.gov/resource/sn85052141/1891-01-09/ed-1/?sp=1
 Year: 1892 | https://www.loc.gov/resource/sn85052141/1892-01-08/ed-1/?sp=1
 Year: 1893 | https://www.loc.gov/resource/sn85052141/1893-01-06/ed-1/?sp=1
 Year: 1894 | https://www.loc.gov/resource/sn85052141/1894-01-05/ed-1/?sp=1
+Year: 1895 | https://www.loc.gov/resource/sn85052141/1895-01-04/ed-1/?sp=1
+Year: 1897 | https://www.loc.gov/resource/sn85052141/1897-01-08/ed-1/?sp=1
+Year: 1898 | https://www.loc.gov/resource/sn85052141/1898-01-28/ed-1/?sp=1
+Year: 1899 | https://www.loc.gov/resource/sn85052141/1899-01-06/ed-1/?sp=1
+Year: 1900 | https://www.loc.gov/resource/sn85052141/1900-01-05/ed-1/?sp=1
+Year: 1901 | https://www.loc.gov/resource/sn85052141/1901-01-04/ed-1/?sp=1
+Year: 1902 | https://www.loc.gov/resource/sn85052141/1902-01-03/ed-1/?sp=1
+Year: 1903 | https://www.loc.gov/resource/sn85052141/1903-01-02/ed-1/?sp=1
+Year: 1904 | https://www.loc.gov/resource/sn85052141/1904-01-15/ed-1/?sp=1
+Year: 1905 | https://www.loc.gov/resource/sn85052141/1905-01-02/ed-1/?sp=1
+Year: 1906 | https://www.loc.gov/resource/sn85052141/1906-06-01/ed-1/?sp=1
+Year: 1907 | https://www.loc.gov/resource/sn85052141/1907-01-04/ed-1/?sp=1
+Year: 1908 | https://www.loc.gov/resource/sn85052141/1908-01-03/ed-1/?sp=1
+Year: 1909 | https://www.loc.gov/resource/sn85052141/1909-01-07/ed-1/?sp=1
+Year: 1910 | https://www.loc.gov/resource/sn85052141/1910-01-06/ed-1/?sp=1
+Year: 1911 | https://www.loc.gov/resource/sn85052141/1911-01-05/ed-1/?sp=1
+Year: 1912 | https://www.loc.gov/resource/sn85052141/1912-01-04/ed-1/?sp=1
+Year: 1914 | https://www.loc.gov/resource/sn85052141/1914-07-02/ed-1/?sp=1
+Year: 1915 | https://www.loc.gov/resource/sn85052141/1915-01-07/ed-1/?sp=1
+Year: 1916 | https://www.loc.gov/resource/sn85052141/1916-01-06/ed-1/?sp=1
+Year: 1917 | https://www.loc.gov/resource/sn85052141/1917-01-04/ed-1/?sp=1
+Year: 1918 | https://www.loc.gov/resource/sn85052141/1918-01-03/ed-1/?sp=1
+Year: 1919 | https://www.loc.gov/resource/sn85052141/1919-01-02/ed-1/?sp=1
+Year: 1921 | https://www.loc.gov/resource/sn85052141/1921-01-06/ed-1/?sp=1
+Year: 1922 | https://www.loc.gov/resource/sn85052141/1922-01-05/ed-1/?sp=1
