@@ -1294,7 +1294,8 @@
     list("ul", ["The Library's computer read these old pages, and it makes mistakes with faded or smudged print. If a name doesn't turn up, try another spelling, initials, or just the surname.",
       "Old papers often wrote \"Ky.\" instead of \"Kentucky,\" and \"Co.\" instead of \"County.\"",
       "Notices about Kentucky families were often printed in papers far from home. Choose \"All newspapers\" to find them.",
-      "On the results page, click a page to open it. The words you searched for are highlighted. Use + to zoom in."]);
+      "On the results page, click a page to open it. The words you searched for are highlighted. Use + to zoom in.",
+      "If the Library's page shows an error or a \"busy\" message, wait a minute and press Search again. Their website is sometimes busy."]);
     add("h3", "", "Want more choices?");
     var mp = add("p"), ma = document.createElement("a");
     ma.href = "https://www.loc.gov/collections/chronicling-america/"; ma.target = "_blank"; ma.rel = "noopener";
