@@ -10,6 +10,8 @@ LCCN: sn87060032
 ## About this newspaper
 The Mountain Advocate began in Barbourville in 1904 and became the town's longest-running weekly. Its earliest slogan, "For Barbourville and Knox County First," tells you what filled its pages: local people, local business, and local politics. The paper is still published in Barbourville today, more than a century later.
 
+The Advocate grew out of an earlier paper, the Knox County Republican. D. W. Clark took charge of the Republican and renamed it The Mountain Advocate. Its first issue under the new name, Vol. 1, No. 1, is dated February 19, 1904. (Mountain Advocate, February 19, 1904, page 3, quoting the Georgetown Times.)
+
 ## What you may find for your family
 - Deaths, marriages, and births, often in the community columns
 - Community letters from places such as King, Bimble, Mills, and Artemus
@@ -29,6 +31,11 @@ Year: 1917 | https://www.loc.gov/resource/sn87060032/1917-01-05/ed-1/?sp=1
 Year: 1920 | https://www.loc.gov/resource/sn87060032/1920-01-02/ed-1/?sp=1
 Year: 1921 | https://www.loc.gov/resource/sn87060032/1921-01-07/ed-1/?sp=1
 Year: 1922 | https://www.loc.gov/resource/sn87060032/1922-01-06/ed-1/?sp=1
+
+Pick: February 19, 1904: "Our First Subscriber" | From the very first issue: the editor tells how his mother gave him a silver dollar to be the paper's first subscriber. Shown with the paper's first masthead.
+PickLink: Read our transcription on the Knox County hub | https://khgn-inc.org/counties/knox/#tc-first-issue-the-mountain-advocate-s-masthead-february-1904
+PickLink: See the article itself at the Library of Congress (opens zoomed in) | https://www.loc.gov/resource/sn87060032/1904-02-19/ed-1/?sp=1&r=0.134,0.721,0.449,0.233,0
+PickLink: Read the whole issue | https://www.loc.gov/resource/sn87060032/1904-02-19/ed-1/?sp=1
 
 Pick: June 10, 1921: "Death of Larkin Hubbard" | A death at Hammons, in Knox County, reported on the front page.
 PickLink: Read our transcription on the Knox County hub | https://khgn-inc.org/counties/knox/#tc-death-of-larkin-hubbard-june-1921
