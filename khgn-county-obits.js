@@ -1510,7 +1510,7 @@
       if (nb.length) { menuSep(m); }
       menuLink(m, hubsLink, "All County Hubs");
       /* every county hub links to the statewide hub */
-      if (!statewide) { menuLink(m, "/counties/kentucky/", "Kentucky Statewide"); }
+      if (!statewide) { menuLink(m, "/counties/kentucky/", "Kentucky Statewide Hub"); }
     }, has.neighbors ? ["neighbors"] : []);
 
     var dg = myDistricts();
