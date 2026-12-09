@@ -738,7 +738,7 @@
   ].join("\n");
 
   var CATS = ["photos", "tc-feuds", "tc-obituaries", "getting-started", "events"];
-  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, societies = null, papers = null, districts = null, guides = null, maps = null, mapLegend = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, hubsLink = null, nbrFb = null, here = {};
+  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, societies = null, papers = null, districts = null, guides = null, maps = null, mapLegend = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, fbMore = [], hubsLink = null, nbrFb = null, here = {};
 
   function addStyle() {
     var css = [
@@ -1164,15 +1164,19 @@
     function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
     var county = (document.body.getAttribute("data-county-ticker") || "").trim();
     var words = county.toLowerCase().replace(/[^a-z\s]/g, "").trim().split(/\s+/).filter(Boolean);
-    if (words[words.length - 1] !== "county") { words.push("county"); }
-    var url = "https://www.loc.gov/photos/?q=" + words.join("+") + "+kentucky";
+    var url;
+    if (document.body.hasAttribute("data-statewide")) { url = "https://www.loc.gov/photos/?q=kentucky"; }
+    else {
+      if (words[words.length - 1] !== "county") { words.push("county"); }
+      url = "https://www.loc.gov/photos/?q=" + words.join("+") + "+kentucky";
+    }
     add("h3", "", county + ": Photos at the Library of Congress");
     add("p", "", "The Library of Congress holds photographs of many Kentucky places. This button searches its collection for photos described as taken in " + county + ".");
     var yl = add("ul", "kc-years"), p = document.createElement("li"), a = document.createElement("a"); yl.appendChild(p);
     a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "See " + county + " photos at the Library of Congress";
     a.setAttribute("aria-label", "See " + county + " photos at the Library of Congress (opens loc.gov in a new tab)");
     p.appendChild(a);
-    add("p", "", "If the search shows no results, the Library of Congress has no photos described for this county yet. As the Library adds new photos, they will appear here automatically.");
+    if (!document.body.hasAttribute("data-statewide")) add("p", "", "If the search shows no results, the Library of Congress has no photos described for this county yet. As the Library adds new photos, they will appear here automatically.");
     add("p", "kc-gnote", "Opens the Library of Congress website (loc.gov) in a new tab. The search matches words in each photo's description, so a few results may be from somewhere else. KHGN, Inc. only links to these photos and is not affiliated with the Library of Congress.");
     /* towns from photos.txt lines like  "Town: Corbin | Railroad town on the Knox-Whitley line" */
     var towns = [];
@@ -1223,7 +1227,7 @@
     var county = (document.body.getAttribute("data-county-ticker") || "").trim();
     var cw = county.replace(/[^A-Za-z\s]/g, " ").trim().split(/\s+/).filter(Boolean);
     if (cw.length && cw[cw.length - 1].toLowerCase() !== "county") { cw.push("County"); }
-    var defPlace = cw.join(" ");
+    var defPlace = document.body.hasAttribute("data-statewide") ? "" : cw.join(" ");
     if (!nsState) { nsState = { words: "", place: defPlace, scope: "ky", match: "all", from: "", to: "1926" }; }
     var myPapers = (papers || []).filter(function (x) { return x.lccn; }), seenL = {};
     myPapers.forEach(function (x) { seenL[x.lccn] = 1; });
@@ -1500,19 +1504,23 @@
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
     }, has["town-crier"] ? ["town-crier"] : []);
 
-    addDrop("Border Counties", "", function (m) {
+    var statewide = document.body.hasAttribute("data-statewide");
+    addDrop(statewide ? "County Hubs" : "Border Counties", "", function (m) {
       nb.forEach(function (n) { menuLink(m, n.href, n.label); });
       if (nb.length) { menuSep(m); }
       menuLink(m, hubsLink, "All County Hubs");
+      /* every county hub links to the statewide hub */
+      if (!statewide) { menuLink(m, "/counties/kentucky/", "Kentucky Statewide"); }
     }, has.neighbors ? ["neighbors"] : []);
 
     var dg = myDistricts();
-    if (fbLink && !nb.length && !dg.length) {
+    if (fbLink && !nb.length && !dg.length && !fbMore.length) {
       var fa = addLink(fbLink.href, "Facebook", "kc-fb");
       fa.target = "_blank"; fa.rel = "noopener"; fa.setAttribute("aria-label", fbLink.textContent.trim() || "Facebook group");
     } else if (fbLink || nb.length || dg.length) {
       addDrop("Facebook", "kc-fb", function (m) {
         if (fbLink) { menuLink(m, fbLink.href, fbLink.textContent.trim() || "Our Facebook group", true); }
+        fbMore.forEach(function (a) { menuLink(m, a.href, a.textContent.trim(), true); });
         if (dg.length) {
           menuSep(m);
           menuNote(m, dg.length === 1 ? "District group:" : "District groups:");
@@ -1566,7 +1574,7 @@
     if (tabs) {
       Array.prototype.forEach.call(tabs.querySelectorAll("a"), function (a) {
         if (a.classList.contains("tab-tc")) { return; }
-        if (a.classList.contains("tab-fb") && !fbLink) { fbLink = a; return; }
+        if (a.classList.contains("tab-fb")) { if (!fbLink) { fbLink = a; } else { fbMore.push(a); } return; }
         tabLinks.push(a);
       });
       tabs.hidden = true; tabs.style.display = "none";
