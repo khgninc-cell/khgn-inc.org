@@ -1,0 +1,13 @@
+# Kentucky Statewide, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/kentucky/about.txt in the public repository.
+
+Statehood | June 1, 1792, the 15th state, and the first state west of the Appalachian Mountains
+Formed from | Virginia
+History | On December 31, 1776, Virginia divided Fincastle County and created Kentucky County, which covered almost all of today's Kentucky. In 1780, Kentucky County was divided into three counties: Jefferson, Fayette, and Lincoln. By 1792, there were nine counties, and on June 1 of that year they became the state of Kentucky.
+History | Records before statehood: For families here before 1792, look in Virginia records too. County records such as deeds, wills, and marriage bonds stayed with the counties that became part of Kentucky. Land patents and grants for Kentucky land before 1792 are kept by the Library of Virginia.
+History | Counties: Kentucky's 120 counties were created by acts of the Virginia and Kentucky General Assemblies. When a county was formed from another, older records may still be in the parent county. Each KHGN county hub notes its parent county under "Formed from."
+History | This hub: The statewide home of KHGN, Inc. Find all 120 county hubs, our six statewide Facebook groups, newspaper search, photos, and research help in the bar above.
+Source | U.S. Census Bureau, State and Local Geography Guide: Kentucky
+Source | Library of Virginia, Kentucky research guide
+Source | Kentucky Secretary of State, Kentucky County Formations
