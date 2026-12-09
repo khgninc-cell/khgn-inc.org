@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>County Hubs: All 120 Kentucky Counties | KHGN, Inc.</title>
-<meta name="description" content="KHGN, Inc. County Hubs: a page for every one of Kentucky's 120 counties, plus KHGN's statewide history and genealogy groups.">
+<meta name="description" content="KHGN, Inc. County Hubs: a free page for every one of Kentucky's 120 counties, plus a Kentucky statewide hub. Old newspapers, research guides, photos, and Facebook groups.">
 <link rel="canonical" href="https://khgn-inc.org/socialmedia.html">
 <meta property="og:title" content="County Hubs: All 120 Kentucky Counties | KHGN, Inc.">
-<meta property="og:description" content="A page for every one of Kentucky's 120 counties, plus KHGN's statewide history and genealogy groups.">
+<meta property="og:description" content="A free page for every one of Kentucky's 120 counties, plus a Kentucky statewide hub. Old newspapers, research guides, photos, and Facebook groups.">
 <meta property="og:url" content="https://khgn-inc.org/socialmedia.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://khgn-inc.org/khgn-hero.jpg">
@@ -59,6 +59,17 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .fb-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
 .fb-list a{display:block;padding:12px 14px;border-radius:8px;background:var(--rust);color:#fff !important;text-decoration:none;font-weight:700;}
 .fb-list a:hover{background:var(--rust-bright);}
+.hub-btn{display:inline-block;margin:6px 0 0;padding:12px 18px;border-radius:8px;background:var(--rust);color:#fff !important;text-decoration:none;font-weight:700;}
+.hub-btn:hover{background:var(--rust-bright);}
+.whats{margin:10px 0 0;}
+.whats summary{display:inline-block;cursor:pointer;list-style:none;padding:10px 16px;border-radius:8px;border:2px solid var(--brass);font-weight:700;color:var(--ink);background:rgba(0,0,0,.04);}
+.whats summary::-webkit-details-marker{display:none;}
+.whats summary:hover{border-color:var(--rust);}
+.whats[open] summary{background:var(--brass-bright);}
+.whats-body{margin-top:12px;padding:14px 16px;border:1px solid #D8C7A3;border-radius:8px;background:rgba(0,0,0,.03);}
+.whats-body ul{margin:6px 0 10px;padding-left:22px;}
+.whats-body li{margin:4px 0;}
+.whats-close{min-height:44px;padding:8px 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 16px 'Public Sans',Arial,sans-serif;cursor:pointer;}
 
 </style>
 </head>
@@ -68,18 +79,31 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <h1>County Hubs</h1>
 <p class="legal">KHGN, Inc. is the filed assumed name of Kentucky History and Genealogy Network, Inc., a 501(c)(3) nonprofit. They are one and the same organization.</p>
 
-<section id="statewide">
-<h2>Statewide Facebook Page and Groups</h2>
-<p>KHGN&rsquo;s statewide communities, open to researchers across Kentucky and beyond:</p>
-<ul class="fb-list">
-<li><a href="https://www.facebook.com/KHGNINC/" target="_blank" rel="noopener">Kentucky History and Genealogy Network, Inc. (Official Facebook Page)</a></li>
-<li><a href="https://www.facebook.com/groups/kentuckhistoryandgenealogynetwork" target="_blank" rel="noopener">Kentucky History and Genealogy Network (Private Group)</a></li>
-<li><a href="https://www.facebook.com/groups/kentuckygenealogyrecords" target="_blank" rel="noopener">Genealogy Records Kentucky</a></li>
-<li><a href="https://www.facebook.com/groups/586924011435193" target="_blank" rel="noopener">Genealogical DNA</a></li>
-<li><a href="https://www.facebook.com/groups/cemeteriesofkentucky" target="_blank" rel="noopener">Cemeteries Kentucky</a></li>
-<li><a href="https://www.facebook.com/groups/kentuckytalltales" target="_blank" rel="noopener">Kentucky Tall Tales and Folklore</a></li>
+<section id="hubs-intro">
+<h2>Every County Has a Hub</h2>
+<p>Each of Kentucky&rsquo;s 120 counties has its own free County Hub, a home page for that county&rsquo;s history and families. Choose your county below to start exploring.</p>
+<details class="whats" id="whats">
+<summary>What&rsquo;s on a County Hub? &#9662;</summary>
+<div class="whats-body">
+<ul>
+<li><strong>The Town Crier:</strong> old newspaper stories, obituaries, and community letters, transcribed word for word by KHGN volunteers.</li>
+<li><strong>Read and search the old newspapers:</strong> our reading guides to each county&rsquo;s papers, and a search of newspapers at the Library of Congress.</li>
+<li><strong>Town maps and photos:</strong> old Sanborn town maps and photographs at the Library of Congress.</li>
+<li><strong>At a Glance:</strong> when the county was formed, what it came from, and short notes for researchers.</li>
+<li><strong>Research Help:</strong> plain, step-by-step tips for finding your family.</li>
+<li><strong>Facebook:</strong> the county&rsquo;s KHGN group, plus nearby county and district groups.</li>
 </ul>
-<p style="margin:16px 0 0"><strong>Looking for your county&rsquo;s group?</strong> Find your county below, listed in alphabetical order. Each County Hub links to its own county&rsquo;s Facebook group. <a href="#county-find">Find your county &darr;</a></p>
+<p>Hubs grow as volunteers add to them, so some counties have more than others. Everything is free.</p>
+<button type="button" class="whats-close" onclick="var d=document.getElementById('whats');d.open=false;d.querySelector('summary').focus();">Close</button>
+</div>
+</details>
+</section>
+
+<section id="statewide">
+<h2>Kentucky Statewide Hub</h2>
+<p>The statewide home of Kentucky History and Genealogy Network, Inc. Search old newspapers from across Kentucky, find photos, get research help, and join our six statewide Facebook groups: our official page, our main group, and groups for genealogy records, DNA, cemeteries, and tall tales and folklore.</p>
+<a class="hub-btn" href="counties/kentucky/">Visit the Kentucky Statewide Hub</a>
+<p style="margin:16px 0 0"><strong>Looking for your county?</strong> Find it below, listed in alphabetical order. Each County Hub links to its own county&rsquo;s Facebook group. <a href="#county-find">Find your county &darr;</a></p>
 </section>
 
 <section>
