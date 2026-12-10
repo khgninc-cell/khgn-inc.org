@@ -951,11 +951,12 @@
     else if (kind === "locphotos") { renderLocPhotos(panel); }
     else if (kind === "newssearch") { renderNewsSearch(panel); }
     else if (kind === "civilwar") { renderCivilWar(panel); }
+    else if (kind === "congress") { renderCongress(panel); }
     else { renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel); }
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "congress" ? "Kentucky in the Records of Congress" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1348,6 +1349,48 @@
     });
     add("p", "kc-gnote", "These links open other websites in a new tab. KHGN, Inc. is not affiliated with the Library of Congress, the National Park Service, or the National Archives.");
   }
+  /* ---- Records of Congress (statewide hub): Kentucky in the Library of Congress's legislative material ---- */
+  var cgState = { words: "", from: "1800", to: "1926" };
+  function renderCongress(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    function link(parent, href, text) { var a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; parent.appendChild(a); return a; }
+    function url(words, y1, y2) {
+      var w = String(words || "").replace(/[^\w\s'.-]/g, " ").trim().split(/\s+/).filter(Boolean);
+      return "https://www.loc.gov/search/?dates=" + y1 + "/" + y2 + "&fa=original-format:legislation&q=kentucky" + (w.length ? "+" + w.map(encodeURIComponent).join("+") : "");
+    }
+    add("h3", "", "Kentucky in the Records of Congress");
+    add("p", "", "The Library of Congress holds papers printed by Congress: laws, bills, reports, and petitions. Many name ordinary Kentuckians, such as veterans and widows asking for pensions, people asking Congress to pay a claim or settle a land title, and witnesses in investigations. These are U.S. government publications, free for anyone to use.");
+    var yl = add("ul", "kc-years"), li = document.createElement("li"); yl.appendChild(li);
+    link(li, url("", 1800, 1926), "See Kentucky in Congress's papers, 1800 to 1926").setAttribute("aria-label", "See Kentucky in Congress's papers, 1800 to 1926 (opens loc.gov in a new tab)");
+    var f = add("form", "kc-ns"); f.setAttribute("role", "search"); f.setAttribute("aria-label", "Search Kentucky in the records of Congress");
+    var l = add("label", "", "Add a surname, county, or town (optional)", f); l.setAttribute("for", "kc-cg-words");
+    var inp = add("input", "", "", f); inp.type = "text"; inp.id = "kc-cg-words"; inp.autocomplete = "off"; inp.value = cgState.words;
+    var h = add("p", "kc-hint", "For example: Smith, or Breathitt, or pension. Leave it empty to see everything about Kentucky.", f); h.id = "kc-cg-hint"; inp.setAttribute("aria-describedby", h.id);
+    var yr = add("div", "kc-yrs", "", f);
+    function yfield(id, label, val) {
+      var w = add("div", "", "", yr), lb = add("label", "", label, w); lb.setAttribute("for", id);
+      var i = add("input", "", "", w); i.type = "number"; i.id = id; i.min = "1789"; i.max = "2030"; i.inputMode = "numeric"; i.value = val; return i;
+    }
+    var fy = yfield("kc-cg-from", "From year", cgState.from), ty = yfield("kc-cg-to", "To year", cgState.to);
+    var sb = add("button", "", "Search at the Library of Congress", f); sb.type = "submit";
+    var st = add("p", "kc-hint", "", f); st.setAttribute("role", "status"); st.setAttribute("aria-live", "polite");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      cgState = { words: inp.value, from: fy.value.trim(), to: ty.value.trim() };
+      var y1 = parseInt(cgState.from, 10) || 1789, y2 = parseInt(cgState.to, 10) || 1926;
+      if (y1 > y2) { var t = y1; y1 = y2; y2 = t; }
+      var u = url(cgState.words, y1, y2), win = window.open(u, "_blank", "noopener");
+      st.textContent = "";
+      link(st, u, win ? "Your results opened in a new tab. If you don't see them, open them here." : "Open your results at the Library of Congress");
+    });
+    add("h3", "", "Tips for these records");
+    list("ul", ["Many of these are long documents, some hundreds of pages. Do not page through them. On the document's page, look for the box that searches inside it, and type the name you want.",
+      "The text was read by computer from old print, so a name can be misspelled or broken up. Try other spellings, or just the surname.",
+      "Each item lists its date and what it is: a bill, a law, a report, or a petition. A report or petition often tells a person's whole story.",
+      "If the Library's page shows an error or a \"busy\" message, wait a minute and try again."]);
+    add("p", "kc-gnote", "This opens the Library of Congress website (loc.gov) in a new tab. KHGN, Inc. is not affiliated with the Library of Congress or with Congress.");
+  }
   function normName(n) { return String(n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z]/g, ""); }
   function renderPapers(box) {
     var h = document.createElement("h3"); h.textContent = papersTitle || "Newspapers at the Library of Congress"; box.appendChild(h);
@@ -1543,7 +1586,8 @@
         menuButton(m, lbl, function () { openPanel("map:" + mi, crier); }).setAttribute("aria-label", lbl + ": KHGN guide to the Sanborn maps of " + g.paper);
       });
       menuButton(m, "Photos at the Library of Congress", function () { openPanel("locphotos", crier); });
-      if (document.body.hasAttribute("data-statewide")) { menuButton(m, "Civil War Soldier Photos", function () { openPanel("civilwar", crier); }).setAttribute("aria-label", "Civil War Soldier Photos: Kentucky soldiers in the Liljenquist Family Collection at the Library of Congress"); }
+      if (document.body.hasAttribute("data-statewide")) { menuButton(m, "Civil War Soldier Photos", function () { openPanel("civilwar", crier); }).setAttribute("aria-label", "Civil War Soldier Photos: Kentucky soldiers in the Liljenquist Family Collection at the Library of Congress");
+        menuButton(m, "Records of Congress", function () { openPanel("congress", crier); }).setAttribute("aria-label", "Records of Congress: search Kentucky in legislative records at the Library of Congress"); }
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
     }, has["town-crier"] ? ["town-crier"] : []);
 
