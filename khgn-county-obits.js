@@ -952,11 +952,12 @@
     else if (kind === "newssearch") { renderNewsSearch(panel); }
     else if (kind === "civilwar") { renderCivilWar(panel); }
     else if (kind === "congress") { renderCongress(panel); }
+    else if (kind === "kymaps") { renderKyMaps(panel); }
     else { renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel); }
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "congress" ? "Kentucky in the Records of Congress" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1391,6 +1392,58 @@
       "If the Library's page shows an error or a \"busy\" message, wait a minute and try again."]);
     add("p", "kc-gnote", "This opens the Library of Congress website (loc.gov) in a new tab. KHGN, Inc. is not affiliated with the Library of Congress or with Congress.");
   }
+  /* ---- Kentucky Maps (statewide hub): searches of the Library of Congress map collections ---- */
+  var kmState = { words: "", from: "1780", to: "1926" };
+  function renderKyMaps(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    function link(parent, href, text) { var a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; parent.appendChild(a); return a; }
+    function url(words, y1, y2) {
+      var w = String(words || "").replace(/[^\w\s'.-]/g, " ").trim().split(/\s+/).filter(Boolean);
+      return "https://www.loc.gov/maps/?q=kentucky" + (w.length ? "+" + w.map(encodeURIComponent).join("+") : "") + "&dates=" + y1 + "/" + y2;
+    }
+    add("h3", "", "Kentucky Maps");
+    add("p", "", "The Library of Congress holds hundreds of old maps of Kentucky. They can show which county a place belonged to before newer counties were formed, which post office a family used, and how the railroads reached a town. Choose a kind of map below. Each opens the Library's maps from 1926 and earlier.");
+    var groups = [
+      ["Early maps of Kentucky", "", 1780, 1850, "The first maps of the state and its early counties."],
+      ["Post office and post road maps", "post route", 1800, 1926, "Where the post offices and mail roads were."],
+      ["Railroad maps", "railroad", 1830, 1926, "Rail lines, stations, and the towns they served."],
+      ["County and landowner maps", "county", 1800, 1926, "Some show the names of property owners on their land."],
+      ["All Kentucky maps", "", 1780, 1926, "Everything, 1926 and earlier."]
+    ];
+    var ul = add("ul");
+    groups.forEach(function (g) {
+      var li2 = document.createElement("li"); ul.appendChild(li2);
+      link(li2, url(g[1], g[2], g[3]), g[0]).setAttribute("aria-label", g[0] + " (opens loc.gov in a new tab)");
+      li2.appendChild(document.createTextNode(": " + g[4]));
+    });
+    var f = add("form", "kc-ns"); f.setAttribute("role", "search"); f.setAttribute("aria-label", "Search Kentucky maps");
+    var l = add("label", "", "Search maps by a county, town, river, or other word", f); l.setAttribute("for", "kc-km-words");
+    var inp = add("input", "", "", f); inp.type = "text"; inp.id = "kc-km-words"; inp.autocomplete = "off"; inp.value = kmState.words;
+    var h = add("p", "kc-hint", "For example: Harlan, or Ohio River, or Louisville.", f); h.id = "kc-km-hint"; inp.setAttribute("aria-describedby", h.id);
+    var yr = add("div", "kc-yrs", "", f);
+    function yfield(id, label, val) {
+      var w = add("div", "", "", yr), lb = add("label", "", label, w); lb.setAttribute("for", id);
+      var i = add("input", "", "", w); i.type = "number"; i.id = id; i.min = "1700"; i.max = "2030"; i.inputMode = "numeric"; i.value = val; return i;
+    }
+    var fy = yfield("kc-km-from", "From year", kmState.from), ty = yfield("kc-km-to", "To year", kmState.to);
+    var sb = add("button", "", "Search the maps", f); sb.type = "submit";
+    var st = add("p", "kc-hint", "", f); st.setAttribute("role", "status"); st.setAttribute("aria-live", "polite");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      kmState = { words: inp.value, from: fy.value.trim(), to: ty.value.trim() };
+      var y1 = parseInt(kmState.from, 10) || 1780, y2 = parseInt(kmState.to, 10) || 1926;
+      if (y1 > y2) { var t = y1; y1 = y2; y2 = t; }
+      var u = url(kmState.words, y1, y2), win = window.open(u, "_blank", "noopener");
+      st.textContent = "";
+      link(st, u, win ? "Your results opened in a new tab. If you don't see them, open them here." : "Open your results at the Library of Congress");
+    });
+    add("h3", "", "Tips for old maps");
+    var tl = add("ul");
+    ["Click a map to open it, then use + to zoom in. Most are scanned in great detail, down to single roads and buildings.",
+     "County lines moved as new counties were formed. If a place is in the \"wrong\" county on an old map, that tells you where to look for older records.",
+     "Each map's page says who made it and what you may do with it. Most maps from 1926 and earlier can be used freely."].forEach(function (t) { var li3 = document.createElement("li"); li3.textContent = t; tl.appendChild(li3); });
+    add("p", "kc-gnote", "This opens the Library of Congress website (loc.gov) in a new tab. KHGN, Inc. is not affiliated with the Library of Congress.");
+  }
   function normName(n) { return String(n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z]/g, ""); }
   function renderPapers(box) {
     var h = document.createElement("h3"); h.textContent = papersTitle || "Newspapers at the Library of Congress"; box.appendChild(h);
@@ -1587,6 +1640,7 @@
       });
       menuButton(m, "Photos at the Library of Congress", function () { openPanel("locphotos", crier); });
       if (document.body.hasAttribute("data-statewide")) { menuButton(m, "Civil War Soldier Photos", function () { openPanel("civilwar", crier); }).setAttribute("aria-label", "Civil War Soldier Photos: Kentucky soldiers in the Liljenquist Family Collection at the Library of Congress");
+        menuButton(m, "Kentucky Maps", function () { openPanel("kymaps", crier); }).setAttribute("aria-label", "Kentucky Maps: old maps of Kentucky at the Library of Congress");
         menuButton(m, "Records of Congress", function () { openPanel("congress", crier); }).setAttribute("aria-label", "Records of Congress: search Kentucky in legislative records at the Library of Congress"); }
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
     }, has["town-crier"] ? ["town-crier"] : []);
@@ -1703,8 +1757,9 @@
     getText("/societies.txt").then(function (t) { if (t.trim()) { societies = parseSocieties(t); } });
     getText("/districts.txt").then(function (t) { if (t.trim()) { districts = parseDistricts(t); render(); } });
     getText("guide.txt").then(function (t) { if (t.trim()) { var gs = parseGuides(t); if (gs.length) { guides = gs; render(); } } });
-    getText("/sanborn-legend.txt").then(function (t) { if (t.trim()) { mapLegend = t; } });
-    getText("maps.txt").then(function (t) { if (t.trim()) { var ms = parseMaps(t); if (ms.length) { maps = ms; render(); } } });
+    if (!document.body.hasAttribute("data-statewide")) getText("/sanborn-legend.txt").then(function (t) { if (t.trim()) { mapLegend = t; } });
+    /* the statewide hub has its own Kentucky Maps panel, so it does not look for a maps.txt */
+    if (!document.body.hasAttribute("data-statewide")) getText("maps.txt").then(function (t) { if (t.trim()) { var ms = parseMaps(t); if (ms.length) { maps = ms; render(); } } });
     getText("newspapers.txt").then(function (t) { if (t.trim()) { var ps = parsePapers(t); if (ps.length) { papers = ps; render(); } } });
     getText("/research-help.txt").then(function (t) { if (t.trim()) { helpText = t; } });
     getText("/about-khgn.txt").then(function (t) { if (t.trim()) { aboutText = t; var sh = shortLine(t); if (sh) { setIndep(sh); } } });
