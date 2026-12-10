@@ -950,11 +950,12 @@
     else if (kind === "papers") { renderPapers(panel); }
     else if (kind === "locphotos") { renderLocPhotos(panel); }
     else if (kind === "newssearch") { renderNewsSearch(panel); }
+    else if (kind === "civilwar") { renderCivilWar(panel); }
     else { renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel); }
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1306,6 +1307,47 @@
     ma.textContent = "Open the Library's own Advanced Search"; mp.appendChild(ma);
     add("p", "kc-gnote", "There you can also search by city or county, language, front pages only, and more. Click the \"Collection Items\" tab to see it. KHGN, Inc. is not affiliated with the Library of Congress.");
   }
+  /* ---- Civil War Soldier Photos (statewide hub): the Liljenquist Family Collection at the Library of Congress ---- */
+  function renderCivilWar(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    function link(parent, href, text) { var a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; parent.appendChild(a); return a; }
+    var BASE = "https://www.loc.gov/photos/?q=kentucky+liljenquist";
+    add("h3", "", "Civil War Soldier Photos");
+    add("p", "", "The Library of Congress holds the Liljenquist Family Collection: more than 1,000 small portrait photographs, called ambrotypes and tintypes, of Union and Confederate soldiers in the Civil War. The family began giving the collection to the Library in 2010. This button opens the photos whose records mention Kentucky.");
+    var yl = add("ul", "kc-years"), li = document.createElement("li"); yl.appendChild(li);
+    link(li, BASE, "See Kentucky photos in the collection").setAttribute("aria-label", "See Kentucky photos in the Liljenquist Family Collection (opens loc.gov in a new tab)");
+    var f = add("form", "kc-ns"); f.setAttribute("role", "search"); f.setAttribute("aria-label", "Search the Kentucky Civil War photos");
+    var l = add("label", "", "Add a surname, regiment, or town (optional)", f); l.setAttribute("for", "kc-cw-words");
+    var inp = add("input", "", "", f); inp.type = "text"; inp.id = "kc-cw-words"; inp.autocomplete = "off";
+    var h = add("p", "kc-hint", "For example: Smith, or 8th Kentucky Cavalry, or Louisville. Most soldiers in the collection are not named, so a surname search often finds nothing.", f); h.id = "kc-cw-hint"; inp.setAttribute("aria-describedby", h.id);
+    var sb = add("button", "", "Search the collection", f); sb.type = "submit";
+    var st = add("p", "kc-hint", "", f); st.setAttribute("role", "status"); st.setAttribute("aria-live", "polite");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var w = String(inp.value || "").replace(/[^\w\s'.-]/g, " ").trim().split(/\s+/).filter(Boolean);
+      var url = BASE + (w.length ? "+" + w.map(encodeURIComponent).join("+") : "");
+      var win = window.open(url, "_blank", "noopener");
+      st.textContent = "";
+      var a = link(st, url, win ? "Your results opened in a new tab. If you don't see them, open them here." : "Open your results at the Library of Congress");
+    });
+    add("h3", "", "Reading a photo's record");
+    list("ul", ["Click a photo to open its page. The title describes the soldier, such as his uniform, weapons, or regiment, when it is known.",
+      "Look at the subject lines near the bottom. A line like \"Military personnel--Union--Kentucky\" tells you the side and the state.",
+      "Kentucky men served on both sides, so you will find Union and Confederate soldiers here. Some photos are of veterans at reunions after the war.",
+      "Most of these soldiers are unidentified. The photos were separated from their families long ago."]);
+    add("h3", "", "Do you recognize someone?");
+    add("p", "", "If a face matches a photo in your family, the Library of Congress welcomes information that helps identify these soldiers. Use the \"Ask a Librarian\" link on the photo's page to tell them what you know and how you know it.");
+    add("h3", "", "Can I use these photos?");
+    add("p", "", "The Library of Congress says there are no known restrictions on publishing or sharing the images in the Liljenquist Family Collection, so they can be used without asking permission. Please credit them as: Liljenquist Family Collection of Civil War Photographs, Prints and Photographs Division, Library of Congress.");
+    add("h3", "", "Finding a soldier's service record");
+    var ul = add("ul");
+    [["National Park Service: Soldiers and Sailors Database", "https://www.nps.gov/civilwar/search-soldiers.htm", "names, sides, and regiments of men who served"],
+     ["National Archives: Civil War records", "https://www.archives.gov/research/military/civil-war", "service records and pensions"]].forEach(function (x) {
+      var li2 = document.createElement("li"); ul.appendChild(li2); link(li2, x[1], x[0]); li2.appendChild(document.createTextNode(": " + x[2] + "."));
+    });
+    add("p", "kc-gnote", "These links open other websites in a new tab. KHGN, Inc. is not affiliated with the Library of Congress, the National Park Service, or the National Archives.");
+  }
   function normName(n) { return String(n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z]/g, ""); }
   function renderPapers(box) {
     var h = document.createElement("h3"); h.textContent = papersTitle || "Newspapers at the Library of Congress"; box.appendChild(h);
@@ -1501,6 +1543,7 @@
         menuButton(m, lbl, function () { openPanel("map:" + mi, crier); }).setAttribute("aria-label", lbl + ": KHGN guide to the Sanborn maps of " + g.paper);
       });
       menuButton(m, "Photos at the Library of Congress", function () { openPanel("locphotos", crier); });
+      if (document.body.hasAttribute("data-statewide")) { menuButton(m, "Civil War Soldier Photos", function () { openPanel("civilwar", crier); }).setAttribute("aria-label", "Civil War Soldier Photos: Kentucky soldiers in the Liljenquist Family Collection at the Library of Congress"); }
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
     }, has["town-crier"] ? ["town-crier"] : []);
 
