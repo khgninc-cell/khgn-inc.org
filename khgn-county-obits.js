@@ -617,7 +617,9 @@
     window.KHGN_TOWN_CRIER = true;
     var obitBox = document.getElementById("obituaries");
     var obitSrc = (obitBox && obitBox.getAttribute("data-src")) || "obituaries.txt";
-    Promise.all([getText("news.txt"), getText(obitSrc), getText("other-news.txt"), getText("issues.txt")]).then(function (r) {
+    /* the statewide hub keeps no obituaries or issues list, so it does not look for those files */
+    var sw = document.body.hasAttribute("data-statewide");
+    Promise.all([getText("news.txt"), sw ? Promise.resolve("") : getText(obitSrc), getText("other-news.txt"), sw ? Promise.resolve("") : getText("issues.txt")]).then(function (r) {
       var others = parseNews(r[2]); others.forEach(function (a) { a.other = true; });
       var arts = parseNews(r[0]).concat(others), obits = parseObits(r[1]), extra = parseIssues(r[3]);
       if (arts.length || obits.length || extra.length) { build(arts, obits, extra); }
@@ -1406,14 +1408,14 @@
     var groups = [
       ["Early maps of Kentucky", "", 1780, 1850, "The first maps of the state and its early counties."],
       ["Post office and post road maps", "post route", 1800, 1926, "Where the post offices and mail roads were."],
-      ["Railroad maps", "railroad", 1830, 1926, "Rail lines, stations, and the towns they served."],
+      ["Railroad maps", "https://www.loc.gov/collections/railroad-maps-1828-to-1900/?q=kentucky", 0, 0, "Rail lines, stations, and the towns they served, from the Library's Railroad Maps collection, 1828 to 1900."],
       ["County and landowner maps", "county", 1800, 1926, "Some show the names of property owners on their land."],
       ["All Kentucky maps", "", 1780, 1926, "Everything, 1926 and earlier."]
     ];
     var ul = add("ul");
     groups.forEach(function (g) {
       var li2 = document.createElement("li"); ul.appendChild(li2);
-      link(li2, url(g[1], g[2], g[3]), g[0]).setAttribute("aria-label", g[0] + " (opens loc.gov in a new tab)");
+      link(li2, /^https:/.test(g[1]) ? g[1] : url(g[1], g[2], g[3]), g[0]).setAttribute("aria-label", g[0] + " (opens loc.gov in a new tab)");
       li2.appendChild(document.createTextNode(": " + g[4]));
     });
     var f = add("form", "kc-ns"); f.setAttribute("role", "search"); f.setAttribute("aria-label", "Search Kentucky maps");
@@ -1756,11 +1758,11 @@
 
     getText("/societies.txt").then(function (t) { if (t.trim()) { societies = parseSocieties(t); } });
     getText("/districts.txt").then(function (t) { if (t.trim()) { districts = parseDistricts(t); render(); } });
-    getText("guide.txt").then(function (t) { if (t.trim()) { var gs = parseGuides(t); if (gs.length) { guides = gs; render(); } } });
+    if (!document.body.hasAttribute("data-statewide")) getText("guide.txt").then(function (t) { if (t.trim()) { var gs = parseGuides(t); if (gs.length) { guides = gs; render(); } } });
     if (!document.body.hasAttribute("data-statewide")) getText("/sanborn-legend.txt").then(function (t) { if (t.trim()) { mapLegend = t; } });
     /* the statewide hub has its own Kentucky Maps panel, so it does not look for a maps.txt */
     if (!document.body.hasAttribute("data-statewide")) getText("maps.txt").then(function (t) { if (t.trim()) { var ms = parseMaps(t); if (ms.length) { maps = ms; render(); } } });
-    getText("newspapers.txt").then(function (t) { if (t.trim()) { var ps = parsePapers(t); if (ps.length) { papers = ps; render(); } } });
+    if (!document.body.hasAttribute("data-statewide")) getText("newspapers.txt").then(function (t) { if (t.trim()) { var ps = parsePapers(t); if (ps.length) { papers = ps; render(); } } });
     getText("/research-help.txt").then(function (t) { if (t.trim()) { helpText = t; } });
     getText("/about-khgn.txt").then(function (t) { if (t.trim()) { aboutText = t; var sh = shortLine(t); if (sh) { setIndep(sh); } } });
 
