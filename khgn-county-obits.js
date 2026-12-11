@@ -785,6 +785,8 @@
       ".kc-panel ul.kc-years li{margin:0}",
       ".kc-panel ul.kc-years a{display:block;text-align:center;padding:12px 6px;border:2px solid #D4AF6A;border-radius:10px;text-decoration:none;font-size:19px}",
       ".kc-panel ul.kc-years a:hover{background:#3A2C20}",
+      ".kc-panel ul.kc-years.kc-one{grid-template-columns:minmax(0,max-content)}",
+      ".kc-panel ul.kc-years.kc-one a{padding:12px 20px}",
       ".kc-panel .kc-pick{border-left:4px solid #D4AF6A;background:#1C140F;padding:8px 14px;margin:0 0 12px}",
       ".kc-panel .kc-pick p{margin:4px 0}",
       ".kc-panel ol{margin:0 0 10px;padding-left:24px}",
@@ -955,11 +957,12 @@
     else if (kind === "civilwar") { renderCivilWar(panel); }
     else if (kind === "congress") { renderCongress(panel); }
     else if (kind === "kymaps") { renderKyMaps(panel); }
+    else if (kind === "training") { renderTraining(panel); }
     else { renderText(kind === "help" ? (helpText || DEFAULT_HELP) : (aboutText || DEFAULT_ABOUT), panel); }
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : kind === "training" ? "KHGN Training: the Tipple Trial" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1177,7 +1180,7 @@
     }
     add("h3", "", county + ": Photos at the Library of Congress");
     add("p", "", "The Library of Congress holds photographs of many Kentucky places. This button searches its collection for photos described as taken in " + county + ".");
-    var yl = add("ul", "kc-years"), p = document.createElement("li"), a = document.createElement("a"); yl.appendChild(p);
+    var yl = add("ul", "kc-years kc-one"), p = document.createElement("li"), a = document.createElement("a"); yl.appendChild(p);
     a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "See " + county + " photos at the Library of Congress";
     a.setAttribute("aria-label", "See " + county + " photos at the Library of Congress (opens loc.gov in a new tab)");
     p.appendChild(a);
@@ -1319,7 +1322,7 @@
     var BASE = "https://www.loc.gov/photos/?q=kentucky+liljenquist";
     add("h3", "", "Civil War Soldier Photos");
     add("p", "", "The Library of Congress holds the Liljenquist Family Collection: more than 1,000 small portrait photographs, called ambrotypes and tintypes, of Union and Confederate soldiers in the Civil War. The family began giving the collection to the Library in 2010. This button opens the photos whose records mention Kentucky.");
-    var yl = add("ul", "kc-years"), li = document.createElement("li"); yl.appendChild(li);
+    var yl = add("ul", "kc-years kc-one"), li = document.createElement("li"); yl.appendChild(li);
     link(li, BASE, "See Kentucky photos in the collection").setAttribute("aria-label", "See Kentucky photos in the Liljenquist Family Collection (opens loc.gov in a new tab)");
     var f = add("form", "kc-ns"); f.setAttribute("role", "search"); f.setAttribute("aria-label", "Search the Kentucky Civil War photos");
     var l = add("label", "", "Add a surname, regiment, or town (optional)", f); l.setAttribute("for", "kc-cw-words");
@@ -1364,7 +1367,7 @@
     }
     add("h3", "", "Kentucky in the Records of Congress");
     add("p", "", "The Library of Congress holds papers printed by Congress: laws, bills, reports, and petitions. Many name ordinary Kentuckians, such as veterans and widows asking for pensions, people asking Congress to pay a claim or settle a land title, and witnesses in investigations. These are U.S. government publications, free for anyone to use.");
-    var yl = add("ul", "kc-years"), li = document.createElement("li"); yl.appendChild(li);
+    var yl = add("ul", "kc-years kc-one"), li = document.createElement("li"); yl.appendChild(li);
     link(li, url("", 1800, 1926), "See Kentucky in Congress's papers, 1800 to 1926").setAttribute("aria-label", "See Kentucky in Congress's papers, 1800 to 1926 (opens loc.gov in a new tab)");
     var f = add("form", "kc-ns"); f.setAttribute("role", "search"); f.setAttribute("aria-label", "Search Kentucky in the records of Congress");
     var l = add("label", "", "Add a surname, county, or town (optional)", f); l.setAttribute("for", "kc-cg-words");
@@ -1445,6 +1448,19 @@
      "County lines moved as new counties were formed. If a place is in the \"wrong\" county on an old map, that tells you where to look for older records.",
      "Each map's page says who made it and what you may do with it. Most maps from 1926 and earlier can be used freely."].forEach(function (t) { var li3 = document.createElement("li"); li3.textContent = t; tl.appendChild(li3); });
     add("p", "kc-gnote", "This opens the Library of Congress website (loc.gov) in a new tab. KHGN, Inc. is not affiliated with the Library of Congress.");
+  }
+  /* ---- Training invitation (More menu): the Tipple Trial, first stop on the Trailhead ---- */
+  var trainingHref = "/tipple-trial.html";
+  function renderTraining(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    add("h3", "", "New to KHGN? Start with the Tipple Trial");
+    add("p", "", "We cordially invite you to try the Tipple Trial, the first stop on KHGN's Trailhead training. It shows you how our Facebook groups work: how to post, share your family's photos and stories, and follow the group rules so your posts reach the people who can help.");
+    add("p", "", "The whole trial takes about two hours, in four stages of about half an hour each. You don't have to do it all at once. Finish a stage today, and come back for the next one whenever you're ready.");
+    add("p", "", "When you've finished all four stages, you're welcome to go further. If you enjoy it, you might decide to volunteer with KHGN, and the training continues as you grow with us.");
+    var yl = add("ul", "kc-years kc-one"), li = document.createElement("li"); yl.appendChild(li);
+    var a = document.createElement("a"); a.href = trainingHref; a.textContent = "Start the Tipple Trial"; li.appendChild(a);
+    var p = add("p", "kc-gnote"), t = document.createElement("a");
+    t.href = "/game-portal.html"; t.textContent = "See all our training at the Trailhead"; p.appendChild(t);
   }
   function normName(n) { return String(n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z]/g, ""); }
   function renderPapers(box) {
@@ -1681,8 +1697,14 @@
     }
 
     if (tabLinks.length) {
-      addDrop("More", "", function (m) {
-        tabLinks.forEach(function (a) { menuLink(m, a.href, a.textContent.trim(), !!a.target); });
+      var moreBtn = addDrop("Pathfinder", "", function (m) {
+        tabLinks.forEach(function (a) {
+          /* the Tipple Trial link opens a short invitation to KHGN's training first */
+          if (/tipple-trial/i.test(a.getAttribute("href") || "")) {
+            trainingHref = a.href;
+            menuButton(m, "Training: Start the Tipple Trial", function () { openPanel("training", moreBtn); }).setAttribute("aria-label", "Training: an invitation to KHGN's Tipple Trial");
+          } else { menuLink(m, a.href, a.textContent.trim(), !!a.target); }
+        });
       });
     }
 
