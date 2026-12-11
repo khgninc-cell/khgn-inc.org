@@ -955,6 +955,7 @@
     else if (kind === "locphotos") { renderLocPhotos(panel); }
     else if (kind === "newssearch") { renderNewsSearch(panel); }
     else if (kind === "civilwar") { renderCivilWar(panel); }
+    else if (kind === "uss") { renderUSS(panel); }
     else if (kind === "congress") { renderCongress(panel); }
     else if (kind === "kymaps") { renderKyMaps(panel); }
     else if (kind === "training") { renderTraining(panel); }
@@ -962,7 +963,7 @@
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : kind === "training" ? "KHGN Training: the Tipple Trial" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "uss" ? "Battleship USS Kentucky" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : kind === "training" ? "KHGN Training: the Tipple Trial" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1314,6 +1315,24 @@
     ma.textContent = "Open the Library's own Advanced Search"; mp.appendChild(ma);
     add("p", "kc-gnote", "There you can also search by city or county, language, front pages only, and more. Click the \"Collection Items\" tab to see it. KHGN, Inc. is not affiliated with the Library of Congress.");
   }
+  /* ---- Battleship USS Kentucky (statewide hub): Detroit Publishing Company photos at the Library of Congress ---- */
+  function renderUSS(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    function button(href, text, label) { var yl = add("ul", "kc-years kc-one"), li = document.createElement("li"), a = document.createElement("a"); yl.appendChild(li); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; a.setAttribute("aria-label", label + " (opens loc.gov in a new tab)"); li.appendChild(a); return a; }
+    add("h3", "", "Battleship USS Kentucky");
+    add("p", "", "The first Navy ship named for Kentucky was the battleship USS Kentucky (Battleship No. 6). She was launched at Newport News, Virginia, on March 24, 1898. Her sponsor was Miss Christine S. Bradley, daughter of Governor William O'Connell Bradley of Kentucky, who christened the ship with a cut-glass bottle of water from Sinking Spring Farm, the Lincoln birthplace farm near Hodgenville, instead of champagne.");
+    add("p", "", "The Kentucky was commissioned on May 15, 1900, with Capt. Colby M. Chester in command. She later sailed with the \"Great White Fleet\" around the world. She was placed out of commission in 1920 and sold for scrap in 1923.");
+    add("h3", "", "Photos at the Library of Congress");
+    add("p", "", "Edward H. Hart photographed the ship in 1900 or 1901 for the Detroit Publishing Company. The photos show her decks, bridge, and gun turrets, her crew and Marines, Capt. Chester in his cabin, and the silver service presented to the ship by the citizens of Kentucky.");
+    button("https://www.loc.gov/pictures/search/?q=U.S.S.%20Kentucky&co=det", "See all the USS Kentucky photos", "See all the USS Kentucky photos in the Detroit Publishing Company collection");
+    button("https://www.loc.gov/pictures/resource/det.4a14330/?co=det", "Capt. Chester in his cabin", "Photo: U.S.S. Kentucky, Capt. Chester in his cabin");
+    add("h3", "", "Tips");
+    list("ul", ["Click a photo to open its page and see a larger view.",
+      "Each photo's page has a \"Rights Advisory\" line. Check it before you share or reuse a photo.",
+      "The search matches words in each photo's title, so a few results may show other ships."]);
+    add("p", "kc-gnote", "Ship history from the Navy's Dictionary of American Naval Fighting Ships (Naval History and Heritage Command). The buttons open the Library of Congress website (loc.gov) in a new tab. KHGN, Inc. only links to these photos and is not affiliated with the Library of Congress or the U.S. Navy.");
+  }
   /* ---- Civil War Soldier Photos (statewide hub): the Liljenquist Family Collection at the Library of Congress ---- */
   function renderCivilWar(box) {
     function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
@@ -1658,6 +1677,7 @@
       });
       menuButton(m, "Photos at the Library of Congress", function () { openPanel("locphotos", crier); });
       if (document.body.hasAttribute("data-statewide")) { menuButton(m, "Civil War Soldier Photos", function () { openPanel("civilwar", crier); }).setAttribute("aria-label", "Civil War Soldier Photos: Kentucky soldiers in the Liljenquist Family Collection at the Library of Congress");
+        menuButton(m, "Battleship USS Kentucky", function () { openPanel("uss", crier); }).setAttribute("aria-label", "Battleship USS Kentucky: the ship, and photos at the Library of Congress");
         menuButton(m, "Kentucky Maps", function () { openPanel("kymaps", crier); }).setAttribute("aria-label", "Kentucky Maps: old maps of Kentucky at the Library of Congress");
         menuButton(m, "Records of Congress", function () { openPanel("congress", crier); }).setAttribute("aria-label", "Records of Congress: search Kentucky in legislative records at the Library of Congress"); }
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
@@ -1895,6 +1915,8 @@
   function init() {
     if (!document.body.hasAttribute("data-county-ticker") || window.KHGN_PHOTOS) { return; }
     window.KHGN_PHOTOS = true;
+    /* the statewide hub uses only the Library of Congress photo search, so it does not look for a photos.txt */
+    if (document.body.hasAttribute("data-statewide")) { window.KHGN_PHOTOS_TEXT = ""; return; }
     fetch("photos.txt", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; })
       .then(function (t) { window.KHGN_PHOTOS_TEXT = t || ""; var p = parse(t); if (p.length) { build(p); } });
   }
