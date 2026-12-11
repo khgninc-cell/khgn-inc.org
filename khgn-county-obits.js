@@ -956,6 +956,7 @@
     else if (kind === "newssearch") { renderNewsSearch(panel); }
     else if (kind === "civilwar") { renderCivilWar(panel); }
     else if (kind === "uss") { renderUSS(panel); }
+    else if (kind === "courts") { renderCourts(panel); }
     else if (kind === "congress") { renderCongress(panel); }
     else if (kind === "kymaps") { renderKyMaps(panel); }
     else if (kind === "training") { renderTraining(panel); }
@@ -963,7 +964,7 @@
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "uss" ? "Battleship USS Kentucky" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : kind === "training" ? "KHGN Training: the Tipple Trial" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "uss" ? "Battleship USS Kentucky" : kind === "courts" ? "Kentucky Court Cases" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : kind === "training" ? "KHGN Training: the Tipple Trial" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1468,6 +1469,71 @@
      "Each map's page says who made it and what you may do with it. Most maps from 1926 and earlier can be used freely."].forEach(function (t) { var li3 = document.createElement("li"); li3.textContent = t; tl.appendChild(li3); });
     add("p", "kc-gnote", "This opens the Library of Congress website (loc.gov) in a new tab. KHGN, Inc. is not affiliated with the Library of Congress.");
   }
+  /* ---- Kentucky Court Cases (statewide hub): the Kentucky Reports at Harvard's Caselaw Access Project (case.law) ----
+     KY_VOLS lists the years in each volume, 1 through 314, from case.law's volume list.
+     "~" marks years estimated from the volumes around it (case.law gives none). Volume 1's years come from its case list. */
+  var KY_VOLS = "1785-1801,1804-1805,1805-1808,1808-1809,1810-1812,1813-1814,1815-1817,1817-1819,1819-1820,1820-1821,1822,1822-1824~,1822-1824~,1822-1824~,1822-1824~,1795-1821,1824-1825~,1824-1825~,1825-1826,1827,1827,1827-1828,1828,1829,1829,1829-1830~,1830,1830-1831,1831,1831-1832,1833,1835,1835,1836,1837,1837-1838,1838,1839,1839-1840,1840-1841,1841-1842,1842-1843,1843-1844,1844-1845,1845-1846,1846-1847,1847-1848,1848-1849,1849-1850,1850,1851,1852,1853-1854,1854-1855,1855,1856,1857,1858,1859,1860-1861,1862-1863,1863-1864,1865-1866,1866,1867,1867-1868,1868,1868-1869,1869,1869-1870,1871,1872-1873,1873-1874,1874-1876,1876-1877,1877-1878,1878-1879,1879-1880,1879-1882,1882-1883,1883-1884,1884-1885,1885-1886,1886-1887,1887,1887-1888,1888,1888-1889,1889-1890,1890,1890-1891,1891-1892,1892-1893,1893,1893-1894,1894-1895,1895,1895-1896,1896,1896-1897,1897,1897-1898,1898,1898,1898-1899,1899,1899-1900,1900,1900-1901,1901,1901,1901-1902,1902,1902-1903,1903,1903,1903-1904,1904,1904-1905,1905,1905-1906,1906,1906,1906-1907,1907,1907,1907-1908,1908,1908,1908,1908-1909,1909,1909,1909,1909,1909-1910,1909-1910,1910,1910,1910,1910-1911,1910-1911,1911,1911,1911,1911-1912,1912,1912,1912,1912,1912-1913,1913,1913,1913,1913,1913-1914,1914,1914,1914,1914,1914,1914-1915,1915,1915,1915,1915,1915-1916,1916,1916,1916,1916,1916,1916-1917,1917,1917,1917,1917,1917-1918,1918,1918,1918-1919~,1918-1919,1919,1919,1919,1919-1920,1920,1920,1920,1920-1921,1921,1921,1921-1922,1922,1922,1922,1922-1923,1922-1923,1923,1923-1924,1923-1924,1924,1924,1924,1924,1924-1925,1924-1925,1925,1925,1925,1925,1925-1926,1925-1926~,1926~,1926,1926,1926-1927,1926-1927,1926-1927,1926-1927,1927,1927-1928,1927-1928~,1927-1928,1928,1928,1928-1929,1928-1929,1929,1929,1929,1929-1930~,1930,1930,1930,1930-1931,1930-1931,1931,1931,1931,1931-1932,1931-1932,1931-1932~,1932,1932-1933,1933,1933,1933,1933,1933,1933,1933-1934~,1934,1934,1934,1934-1935,1934-1935,1935,1935,1935,1935,1935-1936~,1936,1936,1936,1936-1937,1937,1937,1937,1937,1937-1938~,1938,1938,1938,1938,1938-1939,1939,1939,1939,1939,1939-1940~,1940,1940,1940,1940-1941,1941,1941,1941,1941-1942~,1942,1942,1942-1943,1943,1943,1943,1943-1944~,1944,1944-1945,1945,1945,1945-1946~,1946,1946-1947,1947,1947,1947-1948~,1948,1948,1949,1949~,1949-1950,1950,1950,1950-1951~".split(",");
+  var ccState = { from: "", to: "" };
+  function renderCourts(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    function list(items) { var l = add("ul"); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    function link(parent, href, text) { var a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; parent.appendChild(a); return a; }
+    add("h3", "", "Kentucky Court Cases");
+    add("p", "", "When a Kentucky dispute was appealed to the state's highest court, the Court of Appeals, its decision was printed in the Kentucky Reports. Harvard Law School's Caselaw Access Project has scanned every volume, from the 1780s to 1951, and made them free to read. Land disputes, estates and heirs, divorces, debts, and criminal appeals all name the people involved, often with dates, places, and witnesses.");
+    add("h3", "", "Find the volumes for your years");
+    var f = add("form", "kc-ns"); f.setAttribute("aria-label", "Find Kentucky Reports volumes by year");
+    var yr = add("div", "kc-yrs", "", f);
+    function yfield(id, label, val) {
+      var w = add("div", "", "", yr), lb = add("label", "", label, w); lb.setAttribute("for", id);
+      var i = add("input", "", "", w); i.type = "number"; i.id = id; i.inputMode = "numeric"; i.value = val; return i;
+    }
+    var fy = yfield("kc-cc-from", "From year", ccState.from), ty = yfield("kc-cc-to", "To year", ccState.to);
+    var h = add("p", "kc-hint", "For example: from 1903 to 1906. For one year, fill in just the first box.", f); h.id = "kc-cc-hint"; fy.setAttribute("aria-describedby", h.id);
+    var sb = add("button", "", "Show the volumes", f); sb.type = "submit";
+    var st = add("div", "", "", f); st.setAttribute("role", "status"); st.setAttribute("aria-live", "polite");
+    function show() {
+      st.textContent = "";
+      var y1 = parseInt(ccState.from, 10), y2 = parseInt(ccState.to, 10);
+      if (!y1 && !y2) { return false; }
+      if (!y1) { y1 = y2; } if (!y2) { y2 = y1; }
+      if (y1 > y2) { var t = y1; y1 = y2; y2 = t; }
+      var hits = [];
+      KY_VOLS.forEach(function (r, i) {
+        var est = /~$/.test(r), m = r.replace("~", "").split("-"), a = parseInt(m[0], 10), b = parseInt(m[1] || m[0], 10);
+        if (a <= y2 && b >= y1) { hits.push({ vol: i + 1, years: (a === b ? String(a) : a + "–" + b), est: est }); }
+      });
+      var span = y1 === y2 ? String(y1) : y1 + " to " + y2;
+      if (!hits.length) { add("p", "kc-hint", "No volumes cover " + span + ". The Kentucky Reports run from 1785 to 1951.", st); return true; }
+      add("p", "kc-hint", hits.length === 1 ? "1 volume covers " + span + ":" : hits.length + " volumes cover " + span + ":", st);
+      var ul = add("ul", "kc-papers", "", st);
+      hits.forEach(function (x) {
+        var li = document.createElement("li"); ul.appendChild(li);
+        var lbl = "Volume " + x.vol + " (" + (x.est ? "about " : "") + x.years + ")";
+        link(li, "https://case.law/caselaw/?reporter=ky&volume=" + x.vol, lbl).setAttribute("aria-label", lbl + ", Kentucky Reports (opens case.law in a new tab)");
+      });
+      if (hits.length > 25) { add("p", "kc-hint", "That's a long list. A shorter span of years is easier to search.", st); }
+      return true;
+    }
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      ccState = { from: fy.value.trim(), to: ty.value.trim() };
+      if (!show()) { add("p", "kc-hint", "Please type a year in the From box.", st); fy.focus(); }
+    });
+    if (ccState.from || ccState.to) { show(); }
+    add("h3", "", "Searching a volume");
+    list(["Each volume page lists every case with its year. Press Ctrl+F (on a phone, choose \"Find on page\") and type a surname.",
+      "Click a case name to read it, or choose \"View scanned PDF\" to see the printed page.",
+      "The readable text was made by a computer from the scans, and it has slips, such as \"ho\" for \"he.\" If Find on page misses a name, try part of it, and check the scanned PDF for the exact wording.",
+      "A case decided late in a year may be printed in the next volume, so check the volumes on either side too."]);
+    add("h3", "", "Reading a case name");
+    list(["Smith v. Jones: \"v.\" means versus. The first name is usually the person who appealed.",
+      "Commonwealth v. Smith: usually a criminal case, with the state prosecuting Smith.",
+      "Smith's Adm'r or Smith's Ex'r: the administrator or executor of Smith's estate, which tells you Smith had died.",
+      "Heirs of Smith: the people who inherited from Smith, often named one by one inside the case."]);
+    add("h3", "", "Only part of the story");
+    add("p", "", "Only cases appealed to the high court were printed. Most lawsuits ended in the county's own circuit court, and those papers stay with the county's records.");
+    add("p", "kc-gnote", "Source: Caselaw Access Project, Harvard University (case.law), including the list of years in each volume. These links open case.law in a new tab. KHGN, Inc. is not affiliated with Harvard. This guide is for family history only and is not legal advice. Years marked \"about\" are estimated from the volumes around them.");
+  }
   /* ---- Training invitation (More menu): the Tipple Trial, first stop on the Trailhead ---- */
   var trainingHref = "/tipple-trial.html";
   function renderTraining(box) {
@@ -1679,7 +1745,8 @@
       if (document.body.hasAttribute("data-statewide")) { menuButton(m, "Civil War Soldier Photos", function () { openPanel("civilwar", crier); }).setAttribute("aria-label", "Civil War Soldier Photos: Kentucky soldiers in the Liljenquist Family Collection at the Library of Congress");
         menuButton(m, "Battleship USS Kentucky", function () { openPanel("uss", crier); }).setAttribute("aria-label", "Battleship USS Kentucky: the ship, and photos at the Library of Congress");
         menuButton(m, "Kentucky Maps", function () { openPanel("kymaps", crier); }).setAttribute("aria-label", "Kentucky Maps: old maps of Kentucky at the Library of Congress");
-        menuButton(m, "Records of Congress", function () { openPanel("congress", crier); }).setAttribute("aria-label", "Records of Congress: search Kentucky in legislative records at the Library of Congress"); }
+        menuButton(m, "Records of Congress", function () { openPanel("congress", crier); }).setAttribute("aria-label", "Records of Congress: search Kentucky in legislative records at the Library of Congress");
+        menuButton(m, "Kentucky Court Cases", function () { openPanel("courts", crier); }).setAttribute("aria-label", "Kentucky Court Cases: find Kentucky Reports volumes by year at case.law"); }
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
     }, has["town-crier"] ? ["town-crier"] : []);
 
