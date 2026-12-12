@@ -1,0 +1,8 @@
+# Breckinridge County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Breckinridge County Newspapers at the Library of Congress
+Note: The paper spelled its name "Breckenridge," with an e, though the county is Breckinridge.
+The Breckenridge News | Cloverport | 1876 to 1955 | sn86069309 | Online issues July 1878 to June 1921.
