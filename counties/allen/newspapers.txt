@@ -5,3 +5,5 @@
 # Lines starting with # are notes and do not appear on the page.
 Title: Allen County Newspapers at the Library of Congress
 The Allen County Times | Scottsville | 1912 on | sn92056607 | Online issues: one from 1912 (February 2), then 1917 and 1918.
+The Citizen | Scottsville | 1908 to 1918 | sn92056606 | Online issues 1911 to 1918.
+The Citizen=Times | Scottsville | 1918 on | sn86069484 | Online issues from 1919.
