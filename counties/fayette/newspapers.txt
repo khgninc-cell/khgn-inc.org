@@ -1,0 +1,18 @@
+# Fayette County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Fayette County Newspapers at the Library of Congress
+Note: The first five are one paper under changing names: the Kentucky Gazette, Kentucky's first newspaper, begun in Lexington in 1787. Its first issues spelled the name "Kentucke." Names are given as the Library of Congress lists them.
+Note: The Blue-Grass Blade was printed in Cincinnati, Ohio, for a time in 1898 and 1899, so the Library also lists it under Ohio.
+Note: The Library of Congress lists the Lexington Standard and the Lexington Weekly News as African American newspapers.
+The Kentucke Gazette (1787-1789) | Lexington | 1787 to 1789 | sn82014784 | Online issues August 1787 to March 1789.
+The Kentucky Gazette (1789-1803) | Lexington | 1789 to 1803 | sn82014782 | Online issues March 1789 to January 1803.
+Kentucky Gazette and General Advertiser (1803-1809) | Lexington | 1803 to 1809 | sn84038147 | Online issues January 1803 to April 1809.
+Kentucky Gazette (1809-1848) | Lexington | 1809 to 1848 | sn82014783 | Online issues April 1809 to June 1845.
+The Kentucky Gazette (1866-1907) | Lexington | 1866 to 1907 | sn84027460 | Online issues June 1866 to June 1902.
+Blue-Grass Blade | Lexington | 1880s to 1910 | sn86069867 | Online issues February 1886 to August 1910.
+The Lexington Record | Lexington | 1890 on | sn86069074 | Online issues October 1890 to May 1891.
+The Lexington Standard | Lexington | 1892 to 1912 | sn83025729 | Nine issues online, 1900 to 1911.
+Lexington Weekly News | Lexington | 1912 on | sn86069070 | Three issues online, March to August 1912.
