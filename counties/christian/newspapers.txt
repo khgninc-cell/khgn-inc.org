@@ -1,0 +1,14 @@
+# Christian County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Christian County Newspapers at the Library of Congress
+Note: All seven are from Hopkinsville, and most are one family of papers under changing names: the South Kentuckian, then the Semi-Weekly South Kentuckian, then the Hopkinsville Kentuckian, with daily editions at times. If an issue is not in one, try the paper next to it on this list.
+The South Kentuckian | Hopkinsville | 1879 to 1883 | sn86069392 | Online issues February 1879 to October 1883.
+Daily South Kentuckian | Hopkinsville | 1881 to the 1880s | sn86069393 | Seven issues online, October 1884 to October 1885.
+Semi-Weekly South Kentuckian | Hopkinsville | 1883 to 1889 | sn86069394 | Online issues November 1883 to January 1889.
+Hopkinsville Kentuckian | Hopkinsville | 1889 to 1918 | sn86069395 | Online issues January 1889 to March 1918.
+The Daily Kentuckian (1898) | Hopkinsville | 1898 | sn86069396 | Online issues April to August 1898.
+Daily Kentuckian (1918) | Hopkinsville | 1918 to the 1910s | sn86069397 | Online issues March to August 1918.
+The Kentuckian | Hopkinsville | 1910s on | sn86069398 | Online issues April to December 1919.
