@@ -4,9 +4,11 @@
 #   Name | Town | Years printed | Library of Congress number | What is online (optional)
 # Lines starting with # are notes and do not appear on the page.
 Title: Crittenden County Newspapers at the Library of Congress
-Note: All four are from Marion. The Press and the Record were printed side by side from 1904 to 1907, then merged. The Library's catalog also files them under "Marion County"; they are from the town of Marion in Crittenden County.
+Note: All six are from Marion. The Press and the Record were printed side by side from 1904 to 1907, then merged as the Record=Press. In the summer of 1909 it came out twice a week for a few weeks, then became the weekly Crittenden Record-Press. The Library's catalog also files them under "Marion County"; they are from the town of Marion in Crittenden County.
 Note: Some dates have two editions. These are usually two copies of the same paper. If a page is hard to read, try the other edition from the dropdown at the top of the Library's page.
 Crittenden Press (1886-1907) | Marion | 1879 to 1907 | sn86069457 | Online issues 1886 to 1907, except 1887 and 1889.
 Crittenden Record (1904-1907) | Marion | 1904 to 1907 | sn86069456 | Online issues begin in July 1904.
+Crittenden Record=Press (1907-1909) | Marion | 1907 to 1909 | sn86069458 | Online issues February 1907 to August 1909.
+Twice-A-Week Record-Press (1909) | Marion | 1909 | sn86069459 | Online issues August 10 to September 17, 1909.
 Crittenden Record-Press (1909-1918) | Marion | 1909 to about 1918 | sn86069460 | Online issues begin in September 1909. Only three issues for 1914, all in November.
 Crittenden Press (1919-1922) | Marion | 1919 on | sn86069461 | Online issues begin in September 1919.
