@@ -1,0 +1,9 @@
+# Daviess County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Daviess County Newspapers at the Library of Congress
+Note: Only one issue of each paper survives online. The Library of Congress lists the Kentucky Reporter as an African American newspaper. The Library's catalog spells the Vindicator's town "Owenboro."
+The Kentucky Vindicator | Owensboro | 1890s to 1900s | sn2007058208 | One issue online, June 26, 1901.
+Kentucky Reporter | Owensboro | dates unknown | sn86069325 | One issue online, March 22, 1902.
