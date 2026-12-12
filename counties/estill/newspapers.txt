@@ -1,0 +1,9 @@
+# Powell County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Powell County Newspapers at the Library of Congress
+Note: The Clay City Times continued the Spout Spring Times of Spout Springs, in neighboring Estill County, and kept its volume numbers. The two papers were both printed for a few weeks in 1902.
+The Spout Spring Times | Spout Springs, Estill County | 1896 to the early 1900s | sn88061168 | Online issues January 1896 to April 1902.
+The Clay City Times | Clay City | 1901 to today | sn86069657 | Online issues November 1901 to 1922.
