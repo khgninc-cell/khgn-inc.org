@@ -1479,7 +1479,7 @@
     function list(items) { var l = add("ul"); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
     function link(parent, href, text) { var a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; parent.appendChild(a); return a; }
     add("h3", "", "Kentucky Court Cases");
-    add("p", "", "When a Kentucky dispute was appealed to the state's highest court, the Court of Appeals, its decision was printed in the Kentucky Reports. Harvard Law School's Caselaw Access Project has scanned every volume, from the 1780s to 1951, and made them free to read. Land disputes, estates and heirs, divorces, debts, and criminal appeals all name the people involved, often with dates, places, and witnesses.");
+    add("p", "", "When a Kentucky dispute was appealed to the state's highest court, the Court of Appeals, its decision was printed in the Kentucky Reports. Harvard Law School's Caselaw Access Project has scanned every volume, from the 1780s to 1951, and made them free to read. Land disputes, estates and heirs, divorces, debts, and criminal appeals all name the people involved, often with dates, places, and witnesses. These cases often don't turn up in Google or other search engines, so the volume lists here are the surest way to find them.");
     add("h3", "", "Find the volumes for your years");
     var f = add("form", "kc-ns"); f.setAttribute("aria-label", "Find Kentucky Reports volumes by year");
     var yr = add("div", "kc-yrs", "", f);
@@ -1551,7 +1551,7 @@
   function renderPapers(box) {
     var h = document.createElement("h3"); h.textContent = papersTitle || "Newspapers at the Library of Congress"; box.appendChild(h);
     var p = document.createElement("p");
-    p.textContent = "Each link opens a calendar of every issue at the Library of Congress, in a new tab. The calendar opens on the first year it has; choose a later year near the top to see more issues.";
+    p.textContent = "Each newspaper's name opens a calendar of every issue at the Library of Congress, in a new tab. The calendar opens on the first year it has; choose a later year near the top to see more issues. \"Front pages\" shows every front page of that newspaper as pictures, in date order.";
     box.appendChild(p);
     var withStories = {};
     (window.KHGN_ISSUES || []).forEach(function (x) { if (x.count) { withStories[normName(x.paper)] = true; } });
@@ -1566,7 +1566,12 @@
         a.textContent = x.name;
         a.setAttribute("aria-label", x.name + ", every issue on a calendar (opens in a new tab)");
         li.appendChild(a);
-        li.appendChild(document.createTextNode(", " + x.years + (x.online ? ". " + x.online : "")));
+        li.appendChild(document.createTextNode(", " + x.years + (x.online ? ". " + x.online : "") + " "));
+        var fp = document.createElement("a");
+        fp.href = "https://www.loc.gov/collections/chronicling-america/?dl=page&fa=number_page:0000000001%7Cnumber_lccn:" + x.lccn + "&sb=date&st=gallery";
+        fp.target = "_blank"; fp.rel = "noopener"; fp.textContent = "Front pages";
+        fp.setAttribute("aria-label", x.name + ", every front page as pictures in date order (opens in a new tab)");
+        li.appendChild(fp);
         if (withStories[normName(x.name)]) { var b = document.createElement("span"); b.className = "kc-has"; b.textContent = "Stories on our site"; li.appendChild(b); }
         var gp = guideFor(x.lccn);
         if (gp !== -1) { var gb = document.createElement("button"); gb.type = "button"; gb.className = "kc-close"; gb.style.margin = "6px 0 0 8px"; gb.textContent = "Our reading guide"; gb.addEventListener("click", function () { openPanel("guide:" + gp, opener); }); li.appendChild(gb); }
