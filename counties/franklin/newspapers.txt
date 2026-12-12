@@ -1,0 +1,10 @@
+# Franklin County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Franklin County Newspapers at the Library of Congress
+Note: All three are one Frankfort paper under changing names: The Weekly Roundabout, then The Frankfort Roundabout, then the Frankfort Weekly News and Roundabout. If an issue is not in one, try the paper next to it on this list.
+The Weekly Roundabout | Frankfort | 1877 to 1882 | sn86069847
+The Frankfort Roundabout | Frankfort | 1882 to 1908 | sn86069848
+Frankfort Weekly News and Roundabout | Frankfort | 1908 on | sn86069849
