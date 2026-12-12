@@ -1,0 +1,7 @@
+# Bath County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Bath County Newspapers at the Library of Congress
+Owingsville Outlook | Owingsville | 1879 to the 1920s | sn86069620 | 411 issues online, August 1884 to November 1922. That is fewer than one a week, so some years are thin or missing.
