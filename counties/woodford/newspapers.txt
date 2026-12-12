@@ -1,0 +1,8 @@
+# Woodford County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Newspapers for Woodford County at the Library of Congress
+Note: Woodford County's own old newspapers, such as the Woodford Sun of Versailles, are not free online yet. For Woodford news from 1885 to 1929, look in The Anderson News of neighboring Lawrenceburg, in Anderson County.
+The Anderson News | Lawrenceburg, Anderson County | 1800s to today | sn86069242 | Online issues 1885 to 1929.
