@@ -1,0 +1,13 @@
+# Floyd County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/floyd/about.txt in the public repository.
+
+Formed | 1800 (the act passed December 13, 1799; the state marker says 1799)
+Formed from | Parts of Fleming, Montgomery, and Mason counties
+Named for | Col. John Floyd, born in Amherst County, Virginia, in 1750, who led a party surveying Kentucky land in 1774 and was killed in an ambush in 1783
+History | Floyd County's seat is Prestonsburg. The state says that from 1806 to 1884, all or parts of fifteen other Kentucky counties were formed from Floyd's original land. During the Civil War, Prestonsburg changed hands a number of times.
+History | Records: Because Floyd once covered much of eastern Kentucky, early families from many later counties, including Perry, Lawrence, Pike, Morgan, Johnson, Magoffin, Martin, and Knott, may show up in Floyd's records. For families before 1800, check Fleming, Montgomery, and Mason counties.
+History | Newspapers: The Library of Congress has no Floyd County papers in its free collection yet. Lawrence County's Big Sandy News may carry Floyd County news.
+Source | Kentucky Historical Society, Historical Marker #817, "County Named, 1799"
+Source | Kentucky Historical Society, ExploreKYHistory, "County Named, 1799"
+Source | Kentucky Atlas and Gazetteer, Floyd County (counties later formed from Floyd)
