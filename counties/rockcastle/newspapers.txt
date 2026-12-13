@@ -1,0 +1,9 @@
+# Rockcastle County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Rockcastle County Newspapers at the Library of Congress
+Note: Both are from Mount Vernon, and the names suggest one paper: The Mountain Signal, then the Mount Vernon Signal, which is still printed today. The Library of Congress has only some older issues online, so use the calendar or Front pages link to see which years are there.
+The Mountain Signal | Mount Vernon | 1887 to the late 1800s | sn86069560
+Mount Vernon Signal | Mount Vernon | 1800s to today | sn86069561
