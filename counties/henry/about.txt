@@ -1,0 +1,12 @@
+# Henry County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/henry/about.txt in the public repository.
+
+Formed | 1798
+Formed from | Shelby County
+Named for | Patrick Henry (1736-1799), Virginia patriot and orator, remembered for "Give me liberty or give me death"
+History | Henry County's seat is New Castle. Its largest town is Eminence. The Kentucky River forms its eastern boundary.
+History | Records: For families living in the area before 1798, check Shelby County. Oldham County (1823) and Trimble County (1836) were later formed partly from Henry, so families who never moved may show up in those counties' records too.
+History | Newspapers: The Library of Congress has no Henry County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #805, "County Named, 1798"
+Source | National Register of Historic Places nomination, Henry County Courthouse (Oldham and Trimble formed from Henry)
