@@ -1,0 +1,8 @@
+# Montgomery County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Montgomery County Newspapers at the Library of Congress
+Note: The Mt. Sterling Advocate is still printed today. The Library of Congress has only some of its older issues online, so use the calendar or Front pages link to see which years are there.
+The Mt. Sterling Advocate | Mt. Sterling | 1890 to today | sn86069675
