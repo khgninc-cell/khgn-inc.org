@@ -1,0 +1,16 @@
+# Mason County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Mason County Newspapers at the Library of Congress
+Note: All eight are from Maysville, in two families. The Bulletin family ran from 1862 to 1905 under several names: weekly, then daily and evening editions. The Ledger family ran from 1892: the Daily Public Ledger, then The Public Ledger. Two papers are both named Daily Evening Bulletin, so check the years. If an issue is not in one, try the paper next to it on this list.
+Note: The first two Bulletins cover the Civil War years 1862 to 1866, a good place to look for soldiers and home-front news.
+The Dollar Weekly Bulletin | Maysville | 1862 to 1864 | sn86069123
+Maysville Weekly Bulletin | Maysville | 1864 to 1866 | sn84038223
+Daily Evening Bulletin | Maysville | 1881 to 1882 | sn86069124
+Evening Bulletin | Maysville | 1882 to 1883 | sn86069125
+Daily Evening Bulletin | Maysville | 1883 to 1887 | sn87060189
+The Evening Bulletin | Maysville | 1887 to 1905 | sn87060190
+Daily Public Ledger | Maysville | 1892 to the 1910s | sn86069117
+The Public Ledger | Maysville | 1913 to 1968 | sn85038022
