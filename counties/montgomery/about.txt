@@ -1,0 +1,14 @@
+# Montgomery County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/montgomery/about.txt in the public repository.
+
+Formed | 1797 (the act passed December 14, 1796, and took effect in 1797)
+Formed from | Clark County
+Named for | Gen. Richard Montgomery, Revolutionary War officer, born in Ireland, killed in the attack on Quebec in 1775
+History | The state historical marker says the original county, taken from Clark, included the area of 2 present counties and parts of 8 others. Its county seat is Mt. Sterling.
+History | Civil War: State markers at Mt. Sterling recall a Confederate cavalry raid on the town on March 22, 1863, and fighting on June 8 and 9, 1864, when Gen. John Hunt Morgan's men came through on his last raid into Kentucky.
+History | Records: For families in the area before 1797, check Clark County, then Bourbon and Fayette. Montgomery once covered more ground than it does today, so early deeds for land now in neighboring counties, such as Bath, may be found at Mt. Sterling.
+History | Newspapers: The Mt. Sterling Advocate is free to read at the Library of Congress from 1890 on.
+Source | Kentucky Historical Society, Historical Marker #1216, "Montgomery County, 1797"
+Source | Kentucky Historical Society, Historical Markers #177, #628, and #629 (Mt. Sterling, Civil War)
+Source | Library of Congress, Chronicling America, The Mt. Sterling Advocate
