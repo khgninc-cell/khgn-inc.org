@@ -1,0 +1,13 @@
+# Mason County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/mason/about.txt in the public repository.
+
+Formed | 1788
+Formed from | Bourbon County, Virginia
+Named for | George Mason of Virginia, author of the Virginia Declaration of Rights (1776), a foundation for the U.S. Bill of Rights
+History | Mason County was established by the Virginia legislature in 1788, while Kentucky was still part of Virginia. The state historical marker says the original county took in the area of 16 present-day counties and parts of 3 others, much of northeastern Kentucky.
+History | Washington, a few miles inland, was the first county seat. The seat later moved to Maysville, the river town on the Ohio.
+History | Records: Because Mason once covered so much of northeastern Kentucky, early families from many later counties may show up in Mason's records. For families before 1788, check Bourbon County.
+History | Newspapers: Maysville's papers, the Bulletin and the Public Ledger, are free to read at the Library of Congress from 1862 on.
+Source | Kentucky Historical Society, Historical Marker #1244, "Mason County, 1788"
+Source | Library of Congress, Chronicling America, Maysville newspapers
