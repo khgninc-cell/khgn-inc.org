@@ -1,0 +1,14 @@
+# Powell County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/powell/about.txt in the public repository.
+
+Formed | 1852
+Formed from | Parts of Clark, Estill, and Montgomery counties
+Named for | Gov. Lazarus W. Powell, born in Henderson County in 1812, governor of Kentucky 1851 to 1855 and U.S. Senator 1859 to 1865
+History | Powell County was formed January 7, 1852. Its county seat is Stanton. The county later gave land to Wolfe (1860) and Menifee (1869) counties.
+History | Civil War: A state marker in Stanton recalls the courthouse being burned during the war. Ask the county clerk which early records survive.
+History | Records: For families living in the area before 1852, check Clark, Estill, and Montgomery counties.
+History | Newspapers: The Spout Spring Times and The Clay City Times are free to read at the Library of Congress, from 1896 on.
+Source | Kentucky Historical Society, Historical Marker #790, "County Named, 1852"
+Source | Kentucky Atlas and Gazetteer, Powell County (counties later formed from Powell)
+Source | Library of Congress, Chronicling America, Clay City newspapers
