@@ -1,0 +1,11 @@
+# Harrison County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/harrison/about.txt in the public repository.
+
+Formed | 1793
+Formed from | Parts of Bourbon and Scott counties
+Named for | Col. Benjamin Harrison, who came to the area in 1776. He served as a colonel from Pennsylvania in the Revolution and was a member of Kentucky's statehood conventions of 1787 and 1788 and the 1792 Constitutional Convention at Danville.
+History | Harrison County's seat is Cynthiana, on the South Fork of the Licking River.
+History | Records: For families living in the area before 1793, check Bourbon and Scott counties. The state marker says parts of Campbell, Boone, Pendleton, Owen, Grant, Kenton, and Robertson counties were later taken from Harrison, so families who never moved may show up in those counties' records too.
+History | Newspapers: The Library of Congress has no Harrison County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #1171, "County Named, 1793"
