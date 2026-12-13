@@ -1,0 +1,13 @@
+# Grayson County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/grayson/about.txt in the public repository.
+
+Formed | 1810
+Formed from | Parts of Hardin and Ohio counties
+Named for | Col. William Grayson (1740-1790), aide-de-camp to Gen. George Washington. The state marker says Washington once owned 5,000 acres in the county.
+History | Grayson County's seat is Leitchfield, named for David Leitch, whose estate gave the land for the county seat.
+History | Records: The state marker says that on December 24, 1864, part of Confederate Gen. Hylan B. Lyon's force burned the courthouse at Leitchfield, and the records were destroyed. For families before 1810, check Hardin and Ohio counties. Church, cemetery, and family records are especially important here.
+History | Newspapers: The Library of Congress has no Grayson County papers in its free collection yet. Ohio County's Hartford papers may carry Grayson County news.
+Source | Kentucky Historical Society, Historical Marker #873, "County Named, 1810"
+Source | Kentucky Historical Society, Historical Marker #589, "Courthouse Burned"
+Source | Kentucky Historical Society, Historical Marker #1741, "Leitchfield Landmarks"
