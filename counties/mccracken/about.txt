@@ -1,0 +1,15 @@
+# McCracken County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/mccracken/about.txt in the public repository.
+
+Formed | 1824 (the state marker's date; some sources give January 1825)
+Formed from | Hickman County
+Named for | Capt. Virgil McCracken of Woodford County, killed at the Battle of River Raisin near Detroit in the War of 1812
+History | McCracken County is part of the Jackson Purchase, the land west of the Tennessee River that the United States secured in 1818. The first county seat was Wilmington, in 1825. It moved to Paducah, where the Tennessee River meets the Ohio, in 1832.
+History | Civil War: Paducah was first occupied by Union forces under Gen. U. S. Grant and became a supply base for his Mississippi River campaign. Confederate Gen. Nathan Bedford Forrest raided Paducah in March 1864. Paducah's waterfront was also home to the 8th U.S. Colored Heavy Artillery.
+History | Records: For families living in the area before McCracken was formed, check Hickman County.
+History | Newspapers: The Paducah Sun and its sister papers are free to read at the Library of Congress from 1896 on.
+Source | Kentucky Historical Society, Historical Marker #916, "Paducah, Kentucky / McCracken County"
+Source | Kentucky Historical Society, Historical Marker #918 (county seat at Wilmington, 1825, moved to Paducah, 1832)
+Source | Kentucky Historical Society, ExploreKYHistory, "Explore McCracken County, Kentucky" (Markers #517, #1006, #1065)
+Source | Library of Congress, Chronicling America, Paducah newspapers
