@@ -1,0 +1,12 @@
+# Casey County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/casey/about.txt in the public repository.
+
+Formed | 1806
+Formed from | Lincoln County
+Named for | Col. William Casey, early Kentucky pioneer and great-grandfather of Samuel L. Clemens, "Mark Twain." Born in Virginia, he came to Kentucky in 1779 and built Casey's Station on the Dix River in 1791.
+History | Casey County was formed in 1806 from the western part of Lincoln County. Its county seat is Liberty.
+History | Records: For families living in the area before 1806, check Lincoln County, whose courthouse holds records from 1781.
+History | Newspapers: The Library of Congress has no Casey County papers in its free collection yet. Neighboring Lincoln County's Interior Journal may carry Casey County news.
+Source | Kentucky Historical Society, Historical Marker #781, "County Named, 1806"
+Source | Kentucky Historical Society, Historical Marker, "Lincoln County" (records from 1781)
