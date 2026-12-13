@@ -1,0 +1,11 @@
+# Grant County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/grant/about.txt in the public repository.
+
+Formed | 1820
+Formed from | Pendleton County
+Named for | The Grant brothers, who came from North Carolina in 1779 and established Grant's Station. John developed salt works on the Licking River. Samuel was killed by Indians in Indiana in 1794.
+History | Grant County's seat is Williamstown. The state marker says William Arnold, a captain in the Revolution, gave the courthouse site, and Williamstown is named for him.
+History | Records: For families living in the area before 1820, check Pendleton County.
+History | Newspapers: The Library of Congress has no Grant County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #942, "Grant County"
