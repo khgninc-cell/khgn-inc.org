@@ -1,0 +1,14 @@
+# Perry County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/perry/about.txt in the public repository.
+
+Formed | 1821 (the state marker's date; some sources give November 1820, when the act passed)
+Formed from | Parts of Clay and Floyd counties
+Named for | Commodore Oliver Hazard Perry (1785-1819), hero of the Battle of Lake Erie in the War of 1812. The county seat, Hazard, is named for him too.
+History | Elijah Combs came to Kentucky with his parents and seven brothers in 1790. The state marker calls him the first settler at Hazard and a leader in forming the county. He deeded the land Hazard stands on to trustees in 1826.
+History | Records: For families living in the area before 1821, check Clay and Floyd counties. Perry later gave land to Breathitt, Letcher, Leslie, and Knott counties, so families who never moved may show up in those counties' records too.
+History | Newspapers: The Hazard Herald and the Hazard Leader are free to read at the Library of Congress, from 1911 on.
+Source | Kentucky Historical Society, Historical Marker #1249, "Perry County, 1821"
+Source | Kentucky Historical Society, Historical Marker #758, "Founder of Hazard"
+Source | Kentucky Atlas and Gazetteer, Perry County (counties later formed from Perry)
+Source | Library of Congress, Chronicling America, Hazard newspapers
