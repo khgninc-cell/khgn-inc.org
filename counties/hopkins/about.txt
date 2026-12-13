@@ -1,0 +1,14 @@
+# Hopkins County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/hopkins/about.txt in the public repository.
+
+Formed | 1806
+Formed from | Henderson County
+Named for | Gen. Samuel Hopkins (1753-1819), on George Washington's staff in the Revolution, commander in chief on the western frontier in 1812, and U.S. Congressman. Hopkinsville is named for him too.
+History | Hopkins County's seat is Madisonville. The county lies in the western Kentucky coal field.
+History | Civil War: Confederate Gen. Hylan B. Lyon burned seven courthouses used by Union forces during his December 1864 raid. The courthouse at Madisonville was burned December 17, 1864.
+History | Records: Because of the 1864 fire, ask the county clerk which early records survive. For families living in the area before 1806, check Henderson County.
+History | Newspapers: The Bee of Earlington is free to read at the Library of Congress from 1889 on.
+Source | Kentucky Historical Society, Historical Marker #849, "County Named, 1806"
+Source | Kentucky Historical Society, Historical Marker #580, "Courthouse Burned"
+Source | Library of Congress, Chronicling America, The Bee (Earlington, Ky.)
