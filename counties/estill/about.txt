@@ -1,0 +1,13 @@
+# Estill County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/estill/about.txt in the public repository.
+
+Formed | 1808
+Formed from | Parts of Clark and Madison counties
+Named for | Capt. James Estill, soldier and frontiersman, killed at Estill's Defeat on March 22, 1782, in what is now Montgomery County. He and 7 of his 25 men died fighting a band of Wyandots.
+History | Estill was the 50th county formed in Kentucky. Its county seat is Irvine, on the Kentucky River.
+History | Records: For families living in the area before 1808, check Clark and Madison counties. The state marker says parts of 5 counties were later taken from Estill: Breathitt, Owsley, Powell, Jackson, and Lee. Families who never moved may show up in those counties' records too.
+History | Newspapers: The Spout Spring Times is free to read at the Library of Congress for 1896 to 1902.
+Source | Kentucky Historical Society, Historical Marker #1219, "County Named, 1808"
+Source | Kentucky Atlas and Gazetteer, Estill County (counties later formed from Estill)
+Source | Library of Congress, Chronicling America, The Spout Spring Times
