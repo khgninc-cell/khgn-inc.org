@@ -1,0 +1,13 @@
+# Clinton County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/clinton/about.txt in the public repository.
+
+Formed | 1835
+Formed from | Parts of Cumberland and Wayne counties
+Named for | DeWitt Clinton (1769-1828) of New York, governor of New York and sponsor of the Erie Canal
+History | Clinton County lies on the Tennessee line. Its county seat is Albany. Clinton County gave Kentucky two governors, Thomas E. Bramlette and Preston H. Leslie.
+History | Records: The state marker says the courthouse at Albany was burned by guerrillas late in 1864 and all county records were destroyed. A later courthouse burned in 1980. For families before 1835, check Cumberland and Wayne counties. Church, cemetery, and family records are especially important here.
+History | Newspapers: The Library of Congress has no Clinton County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #811, "County Named, 1835"
+Source | Kentucky Historical Society, Historical Marker #597, "Courthouse Burned"
+Source | Kentucky Historical Society, ExploreKYHistory, "Explore Clinton County, Kentucky"
