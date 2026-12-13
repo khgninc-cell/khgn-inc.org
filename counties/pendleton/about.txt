@@ -1,0 +1,13 @@
+# Pendleton County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/pendleton/about.txt in the public repository.
+
+Formed | 1798 (the act passed December 13, 1798, and took effect May 10, 1799)
+Formed from | Parts of Bracken and Campbell counties
+Named for | Edmund Pendleton (1721-1803), Virginia patriot and statesman, member of the First Continental Congress and chief of Virginia's Court of Appeals
+History | Pendleton County was formed from parts of Bracken and Campbell counties. Its county seat is Falmouth. The county touches the Ohio River on its northeast side, across from Clermont County, Ohio.
+History | Records: For families living in the area before 1799, check Bracken and Campbell counties.
+History | Newspapers: Several Falmouth papers are free to read at the Library of Congress, from the 1870s on.
+Source | Kentucky Historical Society, Historical Marker #937, "County Named, 1798"
+Source | Kentucky Secretary of State, Land Office, County Formation Table
+Source | Library of Congress, Chronicling America, Falmouth newspapers
