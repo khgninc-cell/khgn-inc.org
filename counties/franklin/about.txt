@@ -1,0 +1,12 @@
+# Franklin County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/franklin/about.txt in the public repository.
+
+Formed | 1795 (the state marker's date; the act passed December 7, 1794)
+Formed from | Parts of Woodford, Mercer, and Shelby counties
+Named for | Benjamin Franklin, one of the leaders for independence and the creation of the United States
+History | Frankfort became Kentucky's capital in 1792, three years before Franklin County was formed. The legislature first met there in 1793, and Frankfort was made the county seat in 1795.
+History | Records: For families living in the area before 1795, check Woodford, Mercer, and Shelby counties. Franklin later gave land to Gallatin, Owen, and Anderson counties.
+History | Newspapers: The Roundabout papers of Frankfort are free to read at the Library of Congress from 1877 on.
+Source | Kentucky Historical Society, Historical Marker #1359, "Franklin County, 1795"
+Source | Library of Congress, Chronicling America, Frankfort newspapers
