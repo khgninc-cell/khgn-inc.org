@@ -1,0 +1,12 @@
+# Lewis County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Lewis County Newspapers at the Library of Congress
+Note: The last four are one Vanceburg paper whose name went back and forth: The Vanceburg Sun, then The Sun, then The Vanceburg Sun again, then The Sun. Check the years to pick the right one. If an issue is not in one, try the paper next to it on this list.
+The Vanceburg Courier | Vanceburg | 1870s | sn86069597
+The Vanceburg Sun | Vanceburg | 1889 to 1910 | sn86069598
+The Sun | Vanceburg | 1910 to 1915 | sn86069599
+The Vanceburg Sun | Vanceburg | 1915 to 1917 | sn86069600
+The Sun | Vanceburg | 1917 to 1924 | sn86069601
