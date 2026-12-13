@@ -1,0 +1,13 @@
+# McCracken County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: McCracken County Newspapers at the Library of Congress
+Note: All six are from Paducah. Five are one family, the Paducah Sun, printed as daily, weekly and evening editions under changing names. The Library does not know when the first one began, so it is listed first. If an issue is not in one, try the others in the Sun family.
+Paducah Sun | Paducah | Up to 1902 | sn85052117
+The Paducah Daily Sun | Paducah | 1896 to 1898 | sn85052118
+The Paducah Sun | Paducah | 1898 to 1906 | sn85052116
+The Sunday Chat | Paducah | 1901 on | sn85052182
+The Paducah Weekly Sun | Paducah | 1902 on | sn85052115
+The Paducah Evening Sun | Paducah | 1906 to 1929 | sn85052114
