@@ -82,8 +82,8 @@
       if (/^town crier style:\s*whole paper\s*$/i.test(line) && (!cur || (!cur.title && !cur.paras.length))) { wholePaper = true; return; }
       if (/^-{3,}$/.test(line)) { if (cur) { arts.push(cur); } cur = null; return; }
       if (!line) { return; }
-      if (!cur) { cur = { title: "", place: "", source: "", link: "", category: "", date: "", feud: "", event: "", credit: "", paras: [] }; }
-      var m = line.match(/^(Title|Place|Source|Link|Category|Date|Feud|Event|Credit):\s*(.*)$/i);
+      if (!cur) { cur = { title: "", place: "", source: "", link: "", linklabel: "", category: "", date: "", feud: "", event: "", credit: "", paras: [] }; }
+      var m = line.match(/^(Title|Place|Source|LinkLabel|Link|Category|Date|Feud|Event|Credit):\s*(.*)$/i);
       if (m && !cur.paras.length) { cur[m[1].toLowerCase()] = m[2]; return; }
       cur.paras.push(line);
     });
@@ -392,7 +392,7 @@
       if (a.credit) { body.appendChild(creditLine(a.credit)); }
       var links = el("div", "tc-links");
       if (/^https?:\/\//i.test(a.link)) {
-        var o = el("a", "", "See the original newspaper page"); o.href = a.link; o.target = "_blank"; o.rel = "noopener"; links.appendChild(o);
+        var o = el("a", "", a.linklabel || "See the original newspaper page"); o.href = a.link; o.target = "_blank"; o.rel = "noopener"; links.appendChild(o);
       }
       var back = el("a", "", "Back to the list of articles"); back.href = arts.length ? "#tc-tocwrap" : "#town-crier"; links.appendChild(back);
       body.appendChild(links);
