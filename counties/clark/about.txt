@@ -1,0 +1,13 @@
+# Clark County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/clark/about.txt in the public repository.
+
+Formed | 1792 (the act passed December 6, 1792; the courthouse marker says 1793)
+Formed from | Parts of Bourbon and Fayette counties
+Named for | Gen. George Rogers Clark, Revolutionary War hero, who came to Kentucky from Virginia in 1775
+History | Clark County was formed the same year Kentucky became a state. The state historical marker says the original county covered the area of 5 present counties and parts of 8 others. Its county seat is Winchester, where a two-room log courthouse was built in 1794 on land given by John Baker.
+History | Records: For families living in the area before 1792, check Bourbon and Fayette counties. Clark later gave land to Montgomery, Estill, Powell, and other counties, so families who never moved may show up in those counties' records too.
+History | Newspapers: The Winchester News is free to read at the Library of Congress for 1908 to 1912.
+Source | Kentucky Historical Society, Historical Marker #1217, "County Named, 1793"
+Source | Kentucky Historical Society, Historical Marker #2256, "Clark County Courthouse"
+Source | Library of Congress, Chronicling America, The Winchester News
