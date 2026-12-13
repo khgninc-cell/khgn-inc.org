@@ -1,0 +1,14 @@
+# Christian County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/christian/about.txt in the public repository.
+
+Formed | 1797 (the state marker's date; the act passed December 13, 1796)
+Formed from | Logan County
+Named for | Col. William Christian, native Virginian, Revolutionary War colonel, member of the Virginia legislature, and Kentucky pioneer
+History | The state historical marker says the original county, taken from Logan, included the area of 16 present-day counties and parts of 4 others, much of western Kentucky. Its county seat is Hopkinsville.
+History | Civil War: Confederate Gen. Hylan B. Lyon invaded Kentucky with 800 men in December 1864 and burned seven courthouses used by Union forces in 23 days. The courthouse at Hopkinsville was burned December 12, 1864. The present courthouse was built in 1869.
+History | Records: Because of the 1864 fire, ask the county clerk which early records survive. Because Christian once covered so much of western Kentucky, early families from many later counties may show up in its records. For families before 1797, check Logan County.
+History | Newspapers: Seven Hopkinsville papers, the Kentuckian family, are free to read at the Library of Congress.
+Source | Kentucky Historical Society, Historical Marker #1224, "County Named, 1797"
+Source | Kentucky Historical Society, Historical Marker #577, "Courthouse Burned"
+Source | Library of Congress, Chronicling America, Hopkinsville newspapers
