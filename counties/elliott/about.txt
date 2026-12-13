@@ -1,12 +1,12 @@
-# Edmonson County, KHGN, Inc. - At a Glance banner
+# Elliott County, KHGN, Inc. - At a Glance banner
 # Lines starting with # are notes and do not appear on the page.
-# Upload to: counties/edmonson/about.txt in the public repository.
+# Upload to: counties/elliott/about.txt in the public repository.
 
-Formed | 1825
-Formed from | Parts of Grayson, Hart, and Warren counties
-Named for | Capt. John Edmonson, born in Virginia in 1764, who fought at King's Mountain in the Revolution, came to Kentucky in 1790, and was killed at the Battle of River Raisin on January 22, 1813. The state marker says he is one of nine leaders killed there for whom Kentucky counties are named.
-History | Edmonson County's seat is Brownsville. Mammoth Cave lies within the county.
-History | Records: For families living in the area before 1825, check Grayson, Hart, and Warren counties.
-History | Newspapers: The Library of Congress has no Edmonson County papers in its free collection yet.
-Source | Kentucky Historical Society, Historical Marker #797, "County Named, 1825"
-Source | Kentucky Historical Society, Kentucky History Moment, "Edmonson County"
+Formed | 1869
+Formed from | Parts of Morgan, Lawrence, and Carter counties
+Named for | Judge John Milton Elliott, U.S. Congressman and later judge of Kentucky's Court of Appeals. Some sources say the county was named for his father, John Lisle Elliott, an early settler and state legislator.
+History | Elliott County's seat is Sandy Hook.
+History | Records: For families living in the area before 1869, check Morgan, Lawrence, and Carter counties. Ask the county clerk which early records survive.
+History | Newspapers: The Library of Congress has no Elliott County papers in its free collection yet. Lawrence County's Big Sandy News may carry Elliott County news.
+Source | Kentucky Historical Society, Historical Marker #796, "County Named, 1869"
+Source | Kentucky Atlas and Gazetteer, Elliott County (namesake)
