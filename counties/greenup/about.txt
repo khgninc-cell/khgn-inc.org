@@ -1,0 +1,13 @@
+# Greenup County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/greenup/about.txt in the public repository.
+
+Formed | 1804 (the act passed December 12, 1803; the state marker says 1803)
+Formed from | Mason County
+Named for | Christopher Greenup, born in Virginia in 1750, an officer in the Revolution, one of Kentucky's first two members of Congress (1793-1797), and governor of Kentucky (1804-1808)
+History | Greenup County lies on the Ohio River. Its county seat is the town of Greenup, which was called Greenupsburg until 1872.
+History | Records: For families living in the area before 1804, check Mason County. Greenup later gave land to Lawrence (1822), Carter (1838), and Boyd (1860) counties, so families who never moved may show up in those counties' records too. Older records may name the county seat as Greenupsburg.
+History | Newspapers: The Library of Congress has no Greenup County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #784, "County Named, 1803"
+Source | Kentucky Secretary of State, Land Office, City of Greenup (Greenupsburg name change)
+Source | Kentucky Atlas and Gazetteer, Greenup County (counties later formed from Greenup)
