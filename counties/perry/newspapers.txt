@@ -1,0 +1,9 @@
+# Perry County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Perry County Newspapers at the Library of Congress
+Note: Both papers are from Hazard. They are two separate papers, so a story may be in one and not the other. Use the calendar or Front pages link to see which issues are online.
+The Hazard Herald | Hazard | 1911 to 1975 | sn85052003
+The Hazard Leader | Hazard | 1920s on | sn87060006
