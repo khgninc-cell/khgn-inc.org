@@ -1,0 +1,9 @@
+# Ohio County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Ohio County Newspapers at the Library of Congress
+Note: Hartford had two separate papers printing at the same time, the Herald and the Republican. A story may be in one and not the other, so check both.
+The Hartford Herald | Hartford | 1875 to 1926 | sn84037890
+The Hartford Republican | Hartford | 1800s to 1926 | sn86069313
