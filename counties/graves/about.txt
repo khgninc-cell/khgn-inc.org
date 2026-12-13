@@ -1,0 +1,11 @@
+# Graves County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/graves/about.txt in the public repository.
+
+Formed | 1823 (the state marker's date; some sources say 1824)
+Formed from | Hickman County
+Named for | Maj. Benjamin Franklin Graves, born in Virginia in 1771, who came to Kentucky in 1791. He was wounded and captured at the Battle of River Raisin on January 22, 1813, and is presumed to have been killed.
+History | Graves County is part of the Jackson Purchase. Its county seat is Mayfield. The Mayfield courthouse was badly damaged by the tornado of December 10, 2021.
+History | Records: For families living in the area before 1823, check Hickman County. Ask the county clerk which early records survive.
+History | Newspapers: The Library of Congress has no Graves County papers in its free collection yet. The Paducah papers in McCracken County may carry Graves County news.
+Source | Kentucky Historical Society, Historical Marker #869, "County Named, 1823"
