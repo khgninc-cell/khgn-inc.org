@@ -1,0 +1,15 @@
+ Daviess County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/daviess/about.txt in the public repository.
+
+Formed | 1815
+Formed from | Ohio County
+Named for | Col. Joseph Hamilton Daveiss, killed at the Battle of Tippecanoe in 1811. As U.S. District Attorney for Kentucky, he prosecuted Aaron Burr for treason in 1806. A clerk's misspelling gave the county the name Daviess, which was never corrected.
+History | Daviess County lies on the Ohio River. Its county seat, Owensboro, was first known as Yellow Banks, for the yellowish river bank there.
+History | Civil War: Guerrillas burned the Daviess County courthouse on January 4, 1865. There was enough warning for the county officers to save the records and most of the furniture.
+History | Records: For families living in the area before 1815, check Ohio County. Daviess later gave land to Hancock (1829) and McLean (1854) counties.
+History | Newspapers: Two Owensboro papers are free to read at the Library of Congress, one issue each, from 1901 and 1902.
+Source | Kentucky Historical Society, Historical Marker #1158, "Daviess County"
+Source | Kentucky Historical Society, Historical Marker #590, "Courthouse Burned" (ExploreKYHistory)
+Source | Kentucky Atlas and Gazetteer, Daviess County (counties later formed from Daviess)
+Source | Library of Congress, Chronicling America, Owensboro newspapers
