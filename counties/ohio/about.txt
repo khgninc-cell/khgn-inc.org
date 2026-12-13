@@ -1,0 +1,14 @@
+# Ohio County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/ohio/about.txt in the public repository.
+
+Formed | 1798
+Formed from | Hardin County
+Named for | The Ohio River, which was first its northern boundary
+History | Ohio County was formed in 1798 from Hardin County. Its county seat is Hartford, on the Rough River. Two early settlements were Hartford Station, about 1785, and Barnett's Station.
+History | The state marker says Butler, Grayson, Daviess, Hancock, and McLean counties were later formed from Ohio County's territory, so families who never moved may show up in those counties' records too.
+History | Records: Confederate raiders under Gen. H. B. Lyon captured the Hartford garrison and burned the courthouse during their raid in the winter of 1864-65. The county records were in another building and were saved on the plea of Dr. Samuel O. Peyton, a local doctor. For families before 1798, check Hardin County.
+History | Newspapers: The Hartford Herald and the Hartford Republican are free to read at the Library of Congress, up to 1926.
+Source | Kentucky Historical Society, Historical Marker #1144, "County Named, 1798"
+Source | Kentucky Historical Society, Historical Marker #581, "Courthouse Burned"
+Source | Library of Congress, Chronicling America, Hartford newspapers
