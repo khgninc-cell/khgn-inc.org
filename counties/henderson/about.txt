@@ -1,0 +1,12 @@
+# Henderson County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/henderson/about.txt in the public repository.
+
+Formed | 1798 (the act passed December 1798 and took effect May 1799)
+Formed from | Christian County
+Named for | Col. Richard Henderson, founder of the Transylvania Land Company. The state marker says Virginia granted the company land on the Green and Ohio rivers in 1778, to make up for voiding its purchase of land from the Cherokees in eastern Kentucky.
+History | Henderson County lies on the Ohio River. The early settlement of Red Banks became the county seat, renamed Henderson.
+History | Records: For families living in the area before 1799, check Christian County. Older records may call the town Red Banks.
+History | Newspapers: The Library of Congress has no Henderson County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #1206, "County Formed, Named"
+Source | Kentucky Historical Society, ExploreKYHistory, "County Formed, Named"
