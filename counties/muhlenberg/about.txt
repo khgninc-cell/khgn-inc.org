@@ -1,0 +1,13 @@
+# Muhlenberg County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/muhlenberg/about.txt in the public repository.
+
+Formed | 1798
+Formed from | Parts of Logan and Christian counties
+Named for | Gen. Peter Muhlenberg (1746-1807) of Pennsylvania, an ordained minister who became a Revolutionary War officer
+History | Muhlenberg County was formed in 1798 from parts of Logan and Christian counties. Its county seat is Greenville. It lies in the western Kentucky coal field, with the Green River on its eastern side.
+History | Its namesake is remembered for the words on the state marker, "A time to preach and a time to fight." He entered the Revolutionary Army as colonel of the Eighth Virginia, a regiment of German settlers.
+History | Records: For families living in the area before 1798, check Logan and Christian counties.
+History | Newspapers: The Record of Greenville is free to read at the Library of Congress from 1899 on.
+Source | Kentucky Historical Society, Historical Marker #821, "Muhlenberg County"
+Source | Library of Congress, Chronicling America, The Record (Greenville, Ky.)
