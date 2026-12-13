@@ -1,0 +1,13 @@
+# Hancock County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/hancock/about.txt in the public repository.
+
+Formed | 1829
+Formed from | Parts of Breckinridge, Daviess, and Ohio counties
+Named for | John Hancock (1737-1793), patriot, statesman, and soldier, president of the Continental Congress
+History | Hancock County and Hawesville were created by Kentucky law on January 3, 1829. The county seat is named for Richard Hawes, who gave the land for the town. His son, Richard Hawes Jr., became the Confederate governor of Kentucky in 1862. The first county court met in March 1829 in the log home of James Dupey.
+History | Records: For families living in the area before 1829, check Breckinridge, Daviess, and Ohio counties.
+History | Newspapers: The Library of Congress has no Hancock County papers in its free collection yet. Daviess County's Owensboro papers may carry Hancock County news.
+Source | Kentucky Historical Society, Historical Marker #762, "County Named, 1829"
+Source | Kentucky Historical Society, Historical Marker, "Hawesville"
+Source | Kentucky Historical Society, Historical Marker, "First Court Proceedings"
