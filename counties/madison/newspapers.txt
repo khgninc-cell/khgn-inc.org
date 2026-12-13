@@ -1,0 +1,16 @@
+# Madison County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Madison County Newspapers at the Library of Congress
+Note: Richmond had two families of papers. The Climax family: The Climax, The Richmond Climax, The Madisonian, the Climax-Madisonian, then The Richmond Climax again. The Register family: The Kentucky Register, then the Richmond Daily Register. If an issue is not in one, try the others in the same family.
+Note: The Citizen was printed in Berea.
+The Climax | Richmond | 1887 to 1897 | sn86069161
+The Richmond Climax | Richmond | 1897 to 1914 | sn86069162
+The Citizen | Berea | 1899 to 1958 | sn85052076
+The Kentucky Register | Richmond | 1900s to 1917 | sn86069167
+The Madisonian | Richmond | 1913 to 1914 | sn86069163
+The Climax-Madisonian | Richmond | 1914 to 1917 | sn86069164
+The Richmond Climax | Richmond | 1917 to the late 1910s | sn86069165
+Richmond Daily Register | Richmond | 1917 to 1978 | sn86069168
