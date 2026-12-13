@@ -1,0 +1,8 @@
+# Knox County, KHGN, Inc. - the county's newspapers at the Library of Congress
+# Shown when a reader chooses Read a Newspaper in The Town Crier menu.
+# One paper per line, oldest first:
+#   Name | Town | Years printed | Library of Congress number | What is online (optional)
+# Lines starting with # are notes and do not appear on the page.
+Title: Knox County Newspapers at the Library of Congress
+Note: The Mountain Advocate was printed in Barbourville, the county seat. Use the calendar or Front pages link to see which issues are online.
+Mountain Advocate | Barbourville | 1904 to 1935 | sn87060032
