@@ -1,0 +1,15 @@
+# Lincoln County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/lincoln/about.txt in the public repository.
+
+Formed | 1780
+Formed from | Kentucky County, Virginia
+Named for | Benjamin Lincoln, general in the Revolutionary War
+History | Lincoln County is one of the three original counties formed in 1780, when Virginia divided Kentucky County into Lincoln, Jefferson, and Fayette counties. It was part of Virginia until Kentucky became a state in 1792.
+History | Benjamin Logan built Logan's Fort, also called St. Asaphs, about a mile west of present-day Stanford. The first land court in Kentucky met there in 1779. Stanford was named and made the county seat in 1786.
+History | Records: The state historical marker says Lincoln's courthouse holds records from 1781, the oldest in the state. Lincoln once covered a large part of early Kentucky, and later gave land to many counties, including Madison and Mercer (1785), Logan, Green, Garrard, Pulaski, Knox, Casey, Rockcastle, and Boyle. Families who never moved may show up in Lincoln's early records.
+History | Newspapers: The Interior Journal of Stanford is free to read at the Library of Congress under several names, from 1872 on.
+Source | Kentucky Historical Society, Historical Marker, "Lincoln County"
+Source | Kentucky Historical Society, Historical Marker #774, "County Named, 1780"
+Source | Kentucky Atlas and Gazetteer, Lincoln County (counties later formed from Lincoln)
+Source | Library of Congress, Chronicling America, The Interior Journal (Stanford, Ky.)
