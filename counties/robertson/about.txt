@@ -1,0 +1,12 @@
+# Robertson County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/robertson/about.txt in the public repository.
+
+Formed | 1867
+Formed from | Parts of Bracken, Harrison, Mason, and Nicholas counties
+Named for | George Robertson (1790-1874), born in Kentucky, congressman (1817-1821), longtime Speaker of the Kentucky House, chief justice of the Court of Appeals, and professor of law at Transylvania University
+History | Robertson County's seat is Mount Olivet. It is Kentucky's smallest county by population.
+History | Records: Robertson was formed late, in 1867, so families who lived there before then will be found in the records of Bracken, Harrison, Mason, or Nicholas County.
+History | Newspapers: The Library of Congress has no Robertson County papers in its free collection yet. Mason County's Maysville papers may carry Robertson County news.
+Source | Kentucky Historical Society, Historical Marker #816, "County Named, 1867"
+Source | Robertson County government, county history
