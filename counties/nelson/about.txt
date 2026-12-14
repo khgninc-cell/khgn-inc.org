@@ -1,0 +1,13 @@
+# Nelson County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/nelson/about.txt in the public repository.
+
+Formed | 1784, by act of Virginia, before Kentucky became a state
+Formed from | Jefferson County, Virginia
+Named for | Thomas Nelson (1738-1789), signer of the Declaration of Independence and commander of the Virginia militia
+History | Nelson County's seat is Bardstown, laid off by William Bard, who granted land for the courthouse in the name of his brother David. Bardstown became an early center of Catholic life in Kentucky under Bishop Benedict Joseph Flaget.
+History | Records: Nelson once covered a large part of central Kentucky. Hardin County was formed from Nelson in 1792, and other counties later took parts of it, so families who never moved may show up in Nelson's early records. For families before 1784, check Jefferson County.
+History | Newspapers: The Library of Congress has no Nelson County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #956, "County Named, 1784"
+Source | Kentucky Historical Society, Historical Marker, "Bardstown"
+Source | Kentucky Historical Society, Historical Marker #1827, "Benedict Joseph Flaget"
