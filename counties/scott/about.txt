@@ -1,0 +1,13 @@
+# Scott County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/scott/about.txt in the public repository.
+
+Formed | 1792
+Formed from | Woodford County
+Named for | Gen. Charles Scott (1739-1813), a Virginia native and officer in the Revolution, who served at Trenton, Germantown, Monmouth, and Stony Point, came to Kentucky in 1785, and was Kentucky's fourth governor (1808-1812)
+History | The state marker says Scott was the second county created after Kentucky became a state. Its county seat is Georgetown. Robert Johnson's station at Great Crossing, begun in 1783, was the county's first permanent settlement.
+History | Records: The county courthouse burned in the 1830s and again in 1876, so ask the county clerk what early records survive. For families before 1792, check Woodford County.
+History | Newspapers: The Library of Congress has no Scott County papers in its free collection yet. The Lexington papers in Fayette County may carry Scott County news.
+Source | Kentucky Historical Society, Historical Marker #1248, "Scott County, 1792"
+Source | Scott County government, county history (Great Crossing)
+Source | Kentucky Department for Libraries and Archives, Scott County Clerk record description (courthouse fires)
