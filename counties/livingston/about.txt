@@ -1,0 +1,12 @@
+# Livingston County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/livingston/about.txt in the public repository.
+
+Formed | 1798
+Formed from | Christian County
+Named for | Robert R. Livingston of New York, minister to France for President Jefferson (1801-1804) and partner of Robert Fulton in building the first steamboat
+History | Livingston County's seat is Smithland, where the Cumberland River meets the Ohio. The county seat moved several times before it settled at Smithland, so early records may name other towns.
+History | Records: For families living in the area before 1798, check Christian County.
+History | Newspapers: The Library of Congress has no Livingston County papers in its free collection yet. The Paducah papers in McCracken County may carry Livingston County news.
+Source | Kentucky Historical Society, Historical Marker #801, "County Named, 1798"
+Source | Kentucky Historical Society, ExploreKYHistory, "Livingston County Named, 1798"
