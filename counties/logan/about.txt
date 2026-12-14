@@ -1,0 +1,12 @@
+# Logan County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/logan/about.txt in the public repository.
+
+Formed | 1792
+Formed from | Lincoln County
+Named for | Gen. Benjamin Logan (1743-1802), pioneer, who called the Danville Assembly of 1784 that led to the ten conventions before Kentucky separated from Virginia. He was a delegate to all ten.
+History | Logan County was organized right after Kentucky became a state. Its county seat is Russellville.
+History | Records: Logan once covered much of southern and western Kentucky. Christian (1797), Warren (1797), Muhlenberg (1799), Butler (1810), Simpson (1819), and Todd (1820) counties were later formed from it, so families who never moved may show up in Logan's early records. For families before 1792, check Lincoln County.
+History | Newspapers: The Library of Congress has no Logan County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #1138, "County Named, 1792"
+Source | Kentucky Atlas and Gazetteer, Logan County (counties later formed from Logan)
