@@ -1,0 +1,12 @@
+# Lyon County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/lyon/about.txt in the public repository.
+
+Formed | 1854
+Formed from | Caldwell County
+Named for | Col. Chittenden Lyon, born in Vermont in 1787, who came to this area with his father, Col. Matthew Lyon, in 1801. He served in Congress from 1827 to 1835.
+History | Lyon was Kentucky's 102nd county. Its county seat is Eddyville, first settled in 1799. Confederate Gen. Hylan B. Lyon, who burned several Kentucky courthouses in 1864, was Chittenden Lyon's son.
+History | Records: For families living in the area before 1854, check Caldwell County.
+History | Newspapers: The Library of Congress has no Lyon County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #1245, "Lyon County, 1854"
+Source | Kentucky Historical Society, ExploreKYHistory, "Courthouse Burned" (Gen. Hylan B. Lyon)
