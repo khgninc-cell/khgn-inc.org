@@ -1,0 +1,11 @@
+# Russell County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/russell/about.txt in the public repository.
+
+Formed | 1825
+Formed from | Parts of Adair, Wayne, and Cumberland counties
+Named for | Col. William Russell (1758-1825), a lieutenant in the Revolution who fought at Kings Mountain, then served in the Indian campaigns of 1791 and 1794, at Tippecanoe in 1811, and in the Kentucky legislature
+History | The state marker says Jamestown, the county seat, was established by the legislature in 1827. Russell Springs is the county's largest city.
+History | Records: For families living in the area before 1826, check Adair, Wayne, and Cumberland counties.
+History | Newspapers: The Library of Congress has no Russell County papers in its free collection yet. The Adair County News, printed next door in Columbia, may carry Russell County news.
+Source | Kentucky Historical Society, Historical Marker #954, "Russell County"
