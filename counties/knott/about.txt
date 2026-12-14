@@ -1,0 +1,12 @@
+# Knott County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/knott/about.txt in the public repository.
+
+Formed | 1884
+Formed from | Parts of Breathitt, Floyd, Letcher, and Perry counties
+Named for | J. Proctor Knott, governor of Kentucky from 1883 to 1887 when the county was formed. Born in Marion County in 1830, he served six terms in Congress.
+History | Knott County's seat is Hindman, named for Lt. Gov. James Hindman. Hindman is home to the Hindman Settlement School.
+History | Records: Knott was formed late, in 1884, so families who lived there before then will be found in the records of Breathitt, Floyd, Letcher, or Perry County, depending on which part of the county they lived in.
+History | Newspapers: The Library of Congress has no Knott County papers in its free collection yet. The Hazard papers in Perry County and the Mountain Eagle in Letcher County may carry Knott County news.
+Source | Kentucky Historical Society, Historical Marker #791, "County Named, 1884"
+Source | Kentucky Atlas and Gazetteer, Knott County (parent counties)
