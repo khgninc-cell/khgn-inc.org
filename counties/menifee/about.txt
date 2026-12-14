@@ -1,0 +1,13 @@
+# Menifee County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/menifee/about.txt in the public repository.
+
+Formed | 1869
+Formed from | Parts of Bath, Montgomery, Morgan, Powell, and Wolfe counties
+Named for | Richard H. Menefee of Owingsville, called one of Kentucky's great orators, a congressman who died young in 1841. The county's spelling differs from his name, apparently by an error when it was formed.
+History | Menifee County's seat is Frenchburg, named for Judge Richard French, the man Menefee defeated for Congress in 1837.
+History | Records: Menifee was formed late, in 1869, so families who lived there before then will be found in the records of Bath, Montgomery, Morgan, Powell, or Wolfe County.
+History | Newspapers: The Library of Congress has no Menifee County papers in its free collection yet. The Owingsville Outlook in Bath County and the Mt. Sterling Advocate in Montgomery County may carry Menifee County news.
+Source | Kentucky Historical Society, Historical Marker #787, "Menifee County"
+Source | Kentucky Atlas and Gazetteer, Menifee County (parent counties and spelling)
+Source | Menifee County government, county history (Frenchburg's name)
