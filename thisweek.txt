@@ -1,0 +1,41 @@
+# This Week in History, KHGN, Inc. - used by the statewide hub
+# Built from the counties' news.txt, other-news.txt, obituaries and issues.txt. Rebuilt when clippings are added.
+# Lines starting with # are notes. One issue or clipping per line:
+# Date | County | Newspaper | Headline (blank = whole paper) | Link
+
+1868-04-18 | Fulton County | Hickman Courier | V. A. M'Cutchen, Wholesale and Retail Grocer, April 1868 | /counties/fulton/#issue=1868-04-18-hickman-courier
+1878-07-17 | Breckinridge County | Breckenridge News |  | /counties/breckinridge/#issue=1878-07-17-breckenridge-news
+1882-03-07 | Bourbon County | Bourbon News (Millersburg) |  | /counties/bourbon/#issue=1882-03-07-bourbon-news-millersburg
+1883-09-04 | Bourbon County | Semi-Weekly Bourbon News |  | /counties/bourbon/#issue=1883-09-04-semi-weekly-bourbon-news
+1884-09-11 | Bath County | Owingsville Outlook |  | /counties/bath/#issue=1884-09-11-owingsville-outlook
+1885-08-06 | Anderson County | Anderson News |  | /counties/anderson/#issue=1885-08-06-anderson-news
+1886-03-18 | Crittenden County | Crittenden Press (1886-1907) |  | /counties/crittenden/#issue=1886-03-18-crittenden-press-1886-1907
+1896-12-11 | Rockcastle County | Mount Vernon Signal |  | /counties/rockcastle/#issue=1896-12-11-mount-vernon-signal
+1897-01-05 | Bourbon County | Bourbon News (Paris) |  | /counties/bourbon/#issue=1897-01-05-bourbon-news-paris
+1897-01-22 | Jefferson County | Mount Vernon Signal | Louisville Bank Closed, January 1897 | /counties/jefferson/#issue=other-newspapers
+1897-01-22 | Laurel County | Mount Vernon Signal | The Riley House, London, January 1897 | /counties/laurel/#issue=other-newspapers
+1898-01-27 | Knox County | Evening Bulletin | Riot at a Husking Bee, January 1898 | /counties/knox/#issue=other-newspapers
+1899-06-17 | Bell County | The Middlesborough News | Married at Knoxville: Robert Euster and Tillie Horr, June 1899 | /counties/bell/#issue=1899-06-17-the-middlesborough-news
+1899-06-17 | Harlan County | The Middlesborough News | An Old Feud Breaks Out, June 1899 | /counties/harlan/#issue=other-newspapers
+1899-07-21 | Laurel County | Daily Public Ledger | The Deadly Feud: Philpots and Morrises, July 1899 | /counties/laurel/#issue=other-newspapers
+1900-01-03 | Adair County | Adair County News |  | /counties/adair/#issue=1900-01-03-adair-county-news
+1903-05-17 | Kentucky (statewide) | Courier-Journal | A Prosperous County Scarred by Crime, May 1903 (Part 1) | /counties/kentucky/#issue=1903-05-17-courier-journal
+1903-05-29 | Breathitt County | Breathitt County News |  | /counties/breathitt/#issue=1903-05-29-breathitt-county-news
+1903-09-18 | Breathitt County | Breathitt County News | Fifty Shots Exchanged, September 1903 | /counties/breathitt/#issue=1903-09-18-breathitt-county-news
+1903-09-18 | Jefferson County | Breathitt County News | Preparing For the Maneuvers, September 1903 | /counties/jefferson/#issue=other-newspapers
+1903-09-18 | Warren County | Breathitt County News | His Plan Fell Through, September 1903 | /counties/warren/#issue=other-newspapers
+1904-02-19 | Knox County | Mountain Advocate | Business Cards, February 1904 | /counties/knox/#issue=1904-02-19-mountain-advocate
+1904-06-24 | Knox County | Mountain Advocate | Candidates for Office, June 1904 | /counties/knox/#issue=1904-06-24-mountain-advocate
+1904-07-15 | Crittenden County | Crittenden Record (1904-1907) |  | /counties/crittenden/#issue=1904-07-15-crittenden-record-1904-1907
+1905-08-29 | Breathitt County | Fergus County Democrat | Threatened to Murder: Another Chapter in the Breathitt County Feud, August 1905 | /counties/breathitt/#issue=other-newspapers
+1906-08-31 | Breathitt County | Breathitt County News | Bays Correspondence, August 1906 | /counties/breathitt/#issue=1906-08-31-breathitt-county-news
+1909-09-23 | Crittenden County | Crittenden Record-Press (1909-1918) |  | /counties/crittenden/#issue=1909-09-23-crittenden-record-press-1909-1918
+1910-02-16 | Ballard County | Liberty |  | /counties/ballard/#issue=1910-02-16-liberty
+1911-08-17 | Morgan County | Licking Valley Courier |  | /counties/morgan/#issue=1911-08-17-licking-valley-courier
+1912-02-02 | Allen County | Allen County Times |  | /counties/allen/#issue=1912-02-02-allen-county-times
+1919-09-05 | Crittenden County | Crittenden Press (1919-1922) |  | /counties/crittenden/#issue=1919-09-05-crittenden-press-1919-1922
+1921-06-10 | Knox County | Mountain Advocate | Death of Larkin Hubbard, June 1921 | /counties/knox/#issue=1921-06-10-mountain-advocate
+1922-01-03 | Adair County | Adair County News | Davis Hardware Co., Carey Fibre Coating, January 1922 | /counties/adair/#issue=1922-01-03-adair-county-news
+1922-01-20 | Knox County | Mountain Advocate | King News, January 1922 | /counties/knox/#issue=1922-01-20-mountain-advocate
+1922-05-10 | Clay County | Richmond Daily Register | A. P. Story of Feud Fight on Train, May 1922 | /counties/clay/#issue=other-newspapers
+1922-05-17 | Bell County | Richmond Daily Register | Feud Outbreak in Bell Court House, May 1922 | /counties/bell/#issue=other-newspapers
