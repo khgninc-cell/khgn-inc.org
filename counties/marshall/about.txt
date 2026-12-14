@@ -1,0 +1,12 @@
+# Marshall County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/marshall/about.txt in the public repository.
+
+Formed | 1842
+Formed from | Calloway County
+Named for | John Marshall, Chief Justice of the United States
+History | Marshall County is part of the Jackson Purchase. The first county court met in June 1842 at James Clark's home near Spout Spring. The county seat, Benton, is named for Senator Thomas H. Benton of Missouri. The state marker says the first church west of the Tennessee River in Kentucky was started here by the Rev. H. Darnall, a Baptist, in 1819 on Soldier Creek.
+History | Records: For families living in the area before 1842, check Calloway County.
+History | Newspapers: The Library of Congress has no Marshall County papers in its free collection yet. The Paducah papers in McCracken County may carry Marshall County news.
+Source | Kentucky Historical Society, Historical Marker #874, "County Named, 1842"
+Source | Kentucky Historical Society, Historical Marker #2035, "Spout Spring"
