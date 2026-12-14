@@ -1,0 +1,13 @@
+# Pike County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/pike/about.txt in the public repository.
+
+Formed | 1821
+Formed from | Floyd County
+Named for | Gen. Zebulon M. Pike, the explorer who found Pikes Peak in 1806, killed in the attack on York, Canada, on April 27, 1813
+History | The Kentucky legislature set up Pike County on December 19, 1821. A state marker says the first county seat was called Liberty, on the Peyton Justice farm, but no courthouse was built there. The county seat is Pikeville. Pike lies on the Tug Fork, across from West Virginia.
+History | Records: For families living in the area before 1822, check Floyd County. A state marker notes a curiosity: in 1845 the legislature put Tandy R. Stratton's farm on Mare Creek back into Floyd County, so it is a small piece of Floyd surrounded by Pike. Records for that farm may be in Floyd.
+History | Newspapers: The Library of Congress has no Pike County papers in its free collection yet. Lawrence County's Big Sandy News may carry Pike County news.
+Source | Kentucky Historical Society, Historical Marker #808, "County Named, 1821"
+Source | Kentucky Historical Society, Historical Marker, "Liberty, First County Seat"
+Source | Kentucky Historical Society, Historical Marker #905, "Little Floyd"
