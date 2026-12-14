@@ -1,0 +1,12 @@
+# Trimble County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/trimble/about.txt in the public repository.
+
+Formed | 1837 (the state marker says 1836, when the act was passed)
+Formed from | Parts of Gallatin, Henry, and Oldham counties
+Named for | Robert Trimble, born in Virginia in 1777, who came to Kentucky in 1780, practiced law in Paris, served in the state legislature and on the Kentucky Court of Appeals, and was a U.S. Supreme Court Justice from 1826 to 1828, appointed by President John Quincy Adams
+History | Trimble County's seat is Bedford. The county lies on the Ohio River across from Indiana.
+History | Records: For families living in the area before 1837, check Gallatin, Henry, and Oldham counties. Trimble gave land to Carroll County in 1838.
+History | Newspapers: The Library of Congress has no Trimble County papers in its free collection yet. The Louisville papers in Jefferson County may carry Trimble County news.
+Source | Kentucky Historical Society, Historical Marker #765, "County Named, 1836"
+Source | Kentucky Atlas and Gazetteer, Trimble County
