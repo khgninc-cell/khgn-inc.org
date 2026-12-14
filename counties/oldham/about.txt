@@ -1,0 +1,13 @@
+# Oldham County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/oldham/about.txt in the public repository.
+
+Formed | 1824 (the state marker's date; the act passed December 15, 1823)
+Formed from | Parts of Jefferson, Shelby, and Henry counties
+Named for | Col. William Oldham, a native Virginian and officer in the Revolution, killed in 1791 at St. Clair's Defeat, where the state marker says more than 800 men died, half of the troops engaged
+History | Oldham was Kentucky's 74th county. A state marker says the Ohio River town of Westport was the first county seat. The county seat today is La Grange.
+History | Records: For families living in the area before 1824, check Jefferson, Shelby, and Henry counties. Oldham first included what is now Trimble County.
+History | Newspapers: The Library of Congress has no Oldham County papers in its free collection yet. The Louisville papers in Jefferson County may carry Oldham County news.
+Source | Kentucky Historical Society, Historical Marker #1251, "Oldham County, 1824"
+Source | Kentucky Historical Society, Historical Marker, "Westport"
+Source | Oldham County government, "Colonel William Oldham Statue" (Trimble County)
