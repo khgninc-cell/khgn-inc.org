@@ -1,0 +1,12 @@
+# Hickman County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/hickman/about.txt in the public repository.
+
+Formed | 1821
+Formed from | Caldwell and Livingston counties (the Jackson Purchase lands)
+Named for | Capt. Paschal Hickman of Franklin County, killed after the Battle of River Raisin in January 1813, one of nine Kentucky officers killed there for whom counties are named
+History | The state marker says Hickman County first took in all of the Jackson Purchase in Kentucky, and eight counties were later formed within that area. The first county seat was Columbus. The county seat today is Clinton.
+History | Records: Because Hickman once covered the whole Jackson Purchase, early families from Ballard, Calloway, Carlisle, Fulton, Graves, Marshall, and McCracken counties may show up in Hickman's records.
+History | Newspapers: The Library of Congress has no Hickman County papers in its free collection yet. The Paducah papers in McCracken County may carry Hickman County news.
+Source | Kentucky Historical Society, Historical Marker #895, "County Named, 1821"
+Source | Kentucky Secretary of State, Land Office, County Formation Table (parent counties)
