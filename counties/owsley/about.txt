@@ -1,0 +1,12 @@
+# Owsley County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/owsley/about.txt in the public repository.
+
+Formed | 1843
+Formed from | Parts of Clay, Breathitt, and Estill counties
+Named for | William Owsley, judge of the Kentucky Court of Appeals for 15 years, state senator, Secretary of State, and governor of Kentucky from 1844 to 1848
+History | Owsley County's seat is Booneville. A state marker says Daniel Boone and his party camped near the spot in 1780-1781, and the camp was called Boone's Station until the county was organized in 1843.
+History | Records: Most sources say a 1929 courthouse fire destroyed Owsley County's early records, so ask the county clerk what survives. For families before 1843, check Clay, Breathitt, and Estill counties. Church, cemetery, and family records are especially important here.
+History | Newspapers: The Library of Congress has no Owsley County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #813, "County Named, 1843"
+Source | Kentucky Historical Society, Historical Marker, "Boone's Station"
