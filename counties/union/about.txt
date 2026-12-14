@@ -1,0 +1,12 @@
+# Union County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/union/about.txt in the public repository.
+
+Formed | 1811
+Formed from | Henderson County
+Named for | The state marker says the name was "possibly so named because of the unanimity of its citizens for division of the old county."
+History | Union was the 55th Kentucky county. Its seat, Morganfield, was named for Gen. Daniel Morgan, Revolutionary War officer from Quebec in 1775 to Cowpens in 1781, who owned the land. The county says Abraham Lincoln spoke at a political rally in Morganfield in 1840.
+History | Records: For families living in the area before 1811, check Henderson County. Union gave land to Webster County in 1860.
+History | Newspapers: The Library of Congress has no Union County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #1250, "Union County, 1811"
+Source | Union County government, county history
