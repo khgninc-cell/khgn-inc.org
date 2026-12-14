@@ -1,0 +1,12 @@
+# Rowan County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/rowan/about.txt in the public repository.
+
+Formed | 1856
+Formed from | Parts of Fleming and Morgan counties
+Named for | Judge John Rowan (1773-1843), born in Pennsylvania, who came to Kentucky in 1783, served in the 1799 Constitutional Convention, and was Kentucky's Secretary of State from 1804 to 1806
+History | Rowan County's seat is Morehead, named for Gov. James T. Morehead.
+History | Records: The state marker says guerrillas burned the courthouse at Morehead on March 21, 1864, and it burned again in 1880. County records before 1880 were all destroyed by the fires. For families before 1856, check Fleming and Morgan counties. Church, cemetery, and family records are especially important here.
+History | Newspapers: The Library of Congress has no Rowan County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #788, "County Named, 1856"
+Source | Kentucky Historical Society, Historical Marker, "Courthouse Burned" (Morehead)
