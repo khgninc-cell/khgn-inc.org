@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | KHGN, Inc.</title>
+<script>
+/* If the address starts with a county hub's address, go straight to that hub. */
+(function () {
+  var hubs = ["adair","allen","anderson","ballard","barren","bath","bell","boone","bourbon","boyd","boyle","bracken","breathitt","breckinridge","bullitt","butler","caldwell","calloway","campbell","carlisle","carroll","carter","casey","christian","clark","clay","clinton","crittenden","cumberland","daviess","edmonson","elliott","estill","fayette","fleming","floyd","franklin","fulton","gallatin","garrard","grant","graves","grayson","green","greenup","hancock","hardin","harlan","harrison","hart","henderson","henry","hickman","hopkins","jackson","jefferson","jessamine","johnson","kenton","kentucky","knott","knox","larue","laurel","lawrence","lee","leslie","letcher","lewis","lincoln","livingston","logan","lyon","madison","magoffin","marion","marshall","martin","mason","mccracken","mccreary","mclean","meade","menifee","mercer","metcalfe","monroe","montgomery","morgan","muhlenberg","nelson","nicholas","ohio","oldham","owen","owsley","pendleton","perry","pike","powell","pulaski","robertson","rockcastle","rowan","russell","scott","shelby","simpson","spencer","taylor","todd","trigg","trimble","union","warren","washington","wayne","webster","whitley","wolfe","woodford"];
+  var path = location.pathname.toLowerCase().replace(/\/+/g, "/");
+  if (/\.(txt|js|json|css|xml|jpg|jpeg|png|gif|webp|ico|svg|php|env)$/.test(path)) { return; }
+  var m = path.match(/^\/counties\/([a-z-]+)(\/|$)/) || path.match(/^\/([a-z-]+)(\/|$)/);
+  if (m && hubs.indexOf(m[1]) !== -1) {
+    var target = "/counties/" + m[1] + "/";
+    if (location.pathname !== target) { location.replace(target + location.hash); }
+  }
+})();
+</script>
+<style>
+body{font-family:Arial,sans-serif;font-size:19px;line-height:1.65;color:#EDE0C8;background:#2B211A;max-width:760px;margin:0 auto;padding:30px 20px 50px}
+h1,h2{font-family:Georgia,serif;font-weight:400;color:#D4AF6A}
+h1{font-size:34px;margin:10px 0 6px}
+h2{font-size:24px;margin:28px 0 8px}
+.box{background:#1C140F;border:2px solid #B08D57;border-radius:12px;padding:16px 18px}
+a{color:#F6D57A}
+ul.big{list-style:none;padding:0;margin:0}
+ul.big li{margin:10px 0}
+ul.big a{display:inline-block;padding:10px 16px;border:2px solid #B08D57;border-radius:999px;text-decoration:none;font-weight:700;color:#EDE0C8}
+ul.big a:hover,ul.big a:focus{background:#3A2C20;color:#D4AF6A}
+a:focus{outline:3px solid #F6D57A;outline-offset:3px}
+.small{font-size:15px;color:#C9B79A}
+</style>
+</head>
+<body>
+<p class="small">Kentucky History and Genealogy Network, Inc. (KHGN, Inc.)</p>
+<h1>Sorry, that page isn't here.</h1>
+<div class="box">
+<p>The link you followed may be old, or part of the address may be missing. Everything on KHGN is still free to use. These links will take you back in:</p>
+<ul class="big">
+<li><a href="/counties/kentucky/">Kentucky Statewide Hub</a></li>
+<li><a href="/socialmedia.html">All 120 County Hubs</a></li>
+<li><a href="/">KHGN, Inc. home page</a></li>
+</ul>
+</div>
+<h2>Looking for one county?</h2>
+<p>Open <a href="/socialmedia.html">the County Hubs</a> and choose your county. Each county's address is khgn-inc.org/counties/ followed by the county's name, for example <a href="/counties/knox/">khgn-inc.org/counties/knox/</a>.</p>
+<p class="small">If a link on our site or in one of our Facebook groups brought you here, please let us know so we can fix it.</p>
+</body>
+</html>
