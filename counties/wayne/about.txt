@@ -1,0 +1,13 @@
+# Wayne County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/wayne/about.txt in the public repository.
+
+Formed | 1800
+Formed from | Parts of Pulaski and Cumberland counties
+Named for | Gen. Anthony Wayne, Revolutionary War hero, whose 1794 victory at Fallen Timbers ended most Indian raids on Kentucky settlers
+History | Wayne was Kentucky's 43rd county. A state marker says Monticello became the county seat when the county was formed in 1800, named for the home of Thomas Jefferson, who became president that year.
+History | Records: For families living in the area before 1801, check Pulaski and Cumberland counties. Wayne later gave land to Russell (1825), Clinton (1836), and McCreary (1912), so families who never moved may show up in those counties' records too.
+History | Newspapers: The Library of Congress has no Wayne County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #804, "County Named, 1800"
+Source | Kentucky Historical Society, Historical Marker, "Monticello"
+Source | Kentucky Atlas and Gazetteer, Wayne County
