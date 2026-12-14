@@ -1,0 +1,14 @@
+# LaRue County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/larue/about.txt in the public repository.
+
+Formed | 1843
+Formed from | Hardin County
+Named for | John LaRue, an early settler and grandfather of John LaRue Helm, then Speaker of the Kentucky House and later governor
+History | The state marker says LaRue County was established March 1, 1843, after a debate over its name. A bill to name it Helm County was changed in the Senate. The county court first met March 25, 1843. The county seat is Hodgenville, which became the seat that year.
+History | Abraham Lincoln was born near Hodgenville in 1809, when the land was still part of Hardin County.
+History | Records: Families who lived in LaRue County before 1843, including the Lincolns, will be found in Hardin County's records.
+History | Newspapers: The Library of Congress has no LaRue County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #1115, "Larue County"
+Source | Kentucky Historical Society, Historical Marker, "Hodgenville"
+Source | Kentucky Atlas and Gazetteer, LaRue County (namesake)
