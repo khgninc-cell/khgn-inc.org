@@ -1,0 +1,12 @@
+# Mercer County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/mercer/about.txt in the public repository.
+
+Formed | 1785, by act of Virginia, before Kentucky became a state
+Formed from | Lincoln County, Virginia
+Named for | Gen. Hugh Mercer, a native of Scotland, who served with Washington and was killed at the Battle of Princeton in 1777
+History | Harrodsburg, founded as Harrodstown by James Harrod in 1774, was the first permanent English settlement west of the Allegheny Mountains. It was the seat of government of Kentucky County in 1776, of Lincoln County in 1780, and of Mercer County from 1785.
+History | Records: The state marker says Mercer first included most of present Anderson and Boyle counties and parts of Franklin, Casey, and Garrard. Families who lived in those areas in the early years may show up in Mercer's records. For families before 1785, check Lincoln County.
+History | Newspapers: The Library of Congress has no Mercer County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #1258, "Mercer County / County Named"
+Source | Kentucky Historical Society, Historical Marker #1083, "Mercer County before Kentucky Became a State"
