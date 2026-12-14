@@ -1,0 +1,13 @@
+# Marion County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/marion/about.txt in the public repository.
+
+Formed | 1834
+Formed from | Washington County
+Named for | Gen. Francis Marion (1732-1795), the "Swamp Fox" of the American Revolution, a South Carolina planter
+History | Marion County's seat is Lebanon. Early Catholic settlers came here about 1790, and a state marker notes the first Catholic church west of the Allegheny Mountains. Gov. J. Proctor Knott was born near Raywick in 1830.
+History | Records: The state marker says that on July 5, 1863, Gen. John Hunt Morgan's men burned the clerk's office at Lebanon to destroy treason charges against some of his men, and all the county records were destroyed. For families before 1834, check Washington County. Catholic church records are especially important here.
+History | Newspapers: The Library of Congress has no Marion County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #585, "Courthouse Burned"
+Source | Kentucky Historical Society, Historical Marker, "Lebanon" (County Named, 1834)
+Source | Kentucky Historical Society, ExploreKYHistory, "Explore Marion County, Kentucky"
