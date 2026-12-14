@@ -1,0 +1,13 @@
+# Webster County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/webster/about.txt in the public repository.
+
+Formed | 1860
+Formed from | Parts of Henderson, Hopkins, and Union counties
+Named for | Daniel Webster (1782-1852), U.S. senator, secretary of state, and one of the most famous orators of his time
+History | Webster was Kentucky's 109th county. Its seat is Dixon, and its largest city is Providence. The county saw several Civil War skirmishes, and Nathan Bedford Forrest's cavalry passed through in the fall of 1861.
+History | Records: Webster was formed late, in 1860, so families who lived there before then will be found in the records of Henderson, Hopkins, or Union County.
+History | Newspapers: The Library of Congress has no Webster County papers in its free collection yet. The Bee, printed in Earlington in Hopkins County, may carry Webster County news.
+Source | Kentucky Historical Society, Historical Marker #783, "County Named, 1860"
+Source | Kentucky Historical Society, Historical Marker #617 (Providence)
+Source | Kentucky Department for Libraries and Archives, Webster County Clerk record description
