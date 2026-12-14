@@ -1994,3 +1994,81 @@
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();
+
+/* ==================================================================
+   THIS WEEK IN HISTORY (statewide hub)
+   Reads /thisweek.txt (Date | County | Newspaper | Headline | Link) and
+   shows a story printed within 3 days of today's date in an earlier
+   year. If nothing falls in that week, it shows the nearest date under
+   "From the Archives". Only items 100 or more years old are shown.
+   The list is rebuilt from the county files when clippings are added.
+   ================================================================== */
+(function () {
+  if (!document.body || !document.body.hasAttribute("data-statewide")) { return; }
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } return e; }
+  function niceDate(iso) { var p = iso.split("-"); return MONTHS[Number(p[1]) - 1] + " " + Number(p[2]) + ", " + p[0]; }
+  function dayOfYear(m, d) { if (m === 2 && d === 29) { d = 28; } return Math.round((Date.UTC(2001, m - 1, d) - Date.UTC(2001, 0, 1)) / 86400000) + 1; }
+  function dist(a, b) { var x = Math.abs(a - b); return Math.min(x, 365 - x); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  fetch("/thisweek.txt", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }).then(function (text) {
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    var limit = (y - 100) + "-" + pad(m) + "-" + pad(d), today = dayOfYear(m, d);
+    var rows = [];
+    (text || "").split(/\r?\n/).forEach(function (raw) {
+      var line = raw.trim();
+      if (!line || line.charAt(0) === "#") { return; }
+      var p = line.split("|").map(function (s) { return s.trim(); });
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(p[0] || "") || p[0] > limit) { return; }
+      if (!/^\/[^\s]*$/.test(p[4] || "")) { return; }
+      var mo = Number(p[0].slice(5, 7)), da = Number(p[0].slice(8, 10));
+      rows.push({ date: p[0], county: p[1] || "", paper: p[2] || "", head: p[3] || "", link: p[4], gap: dist(dayOfYear(mo, da), today) });
+    });
+    if (!rows.length) { return; }
+
+    var inWeek = rows.filter(function (r) { return r.gap <= 3; });
+    var archive = !inWeek.length;
+    var pool = archive ? rows : inWeek;
+    var best = Math.min.apply(null, pool.map(function (r) { return r.gap; }));
+    var top = pool.filter(function (r) { return r.gap === best; });
+    var lead = top[(today + y) % top.length];
+    var more = inWeek.filter(function (r) { return r !== lead; }).sort(function (a, b) { return a.gap - b.gap || (a.date < b.date ? -1 : 1); }).slice(0, 3);
+
+    if (!document.getElementById("khgn-tw-style")) {
+      var st = el("style"); st.id = "khgn-tw-style";
+      st.textContent = [
+        "#this-week{background:#1C140F;color:#EDE0C8;border:2px solid #B08D57;border-radius:12px;padding:14px 16px;margin:0 0 18px}",
+        "#this-week h2{margin:0 0 4px;color:#D4AF6A}",
+        "#this-week .tw-sub{margin:0 0 10px;color:#C9B79A;font-size:15px}",
+        "#this-week .tw-when{margin:0 0 4px;color:#D4AF6A;font-weight:700}",
+        "#this-week .tw-lead{margin:0 0 8px;font-size:20px;line-height:1.35}",
+        "#this-week a{color:#F6D57A}",
+        "#this-week h3{margin:12px 0 4px;font-size:17px;color:#D4AF6A}",
+        "#this-week ul{margin:0;padding-left:20px}",
+        "#this-week li{margin:4px 0;color:#EDE0C8}"
+      ].join("\n");
+      document.head.appendChild(st);
+    }
+
+    function label(r) { return r.head || ("Read the whole " + r.paper + " issue"); }
+    var box = el("section"); box.id = "this-week"; box.setAttribute("aria-labelledby", "this-week-h");
+    var h = el("h2", "", archive ? "From the Archives" : "This Week in History"); h.id = "this-week-h";
+    box.appendChild(h);
+    box.appendChild(el("p", "tw-sub", archive ? "A story from the old newspapers on KHGN's county hubs, from the nearest date we have." : "A story printed this week in an earlier year, from the old newspapers on KHGN's county hubs."));
+    box.appendChild(el("p", "tw-when", niceDate(lead.date) + " · " + lead.county + " · " + lead.paper));
+    var lp = el("p", "tw-lead"); var la = el("a", "", label(lead)); la.href = lead.link; lp.appendChild(la); box.appendChild(lp);
+    if (more.length) {
+      box.appendChild(el("h3", "", "Also this week"));
+      var ul = el("ul");
+      more.forEach(function (r) {
+        var li = el("li"); var a = el("a", "", label(r)); a.href = r.link;
+        li.appendChild(a); li.appendChild(document.createTextNode(" (" + niceDate(r.date) + ", " + r.county + ")"));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+    var at = document.getElementById("about") || document.getElementById("getting-started");
+    if (at && at.parentNode) { at.parentNode.insertBefore(box, at); } else { document.body.appendChild(box); }
+  });
+})();
