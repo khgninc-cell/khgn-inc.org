@@ -1,0 +1,12 @@
+# Spencer County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/spencer/about.txt in the public repository.
+
+Formed | 1824
+Formed from | Parts of Nelson, Shelby, and Bullitt counties
+Named for | Capt. Spier Spencer [the state marker spells it "Spear"], who served in the Kentucky "Corn Stalk" Militia and in the St. Clair and Wayne Indian campaigns. He formed Spencer's "Yellow Jackets" and was killed at the Battle of Tippecanoe on November 7, 1811.
+History | Spencer was Kentucky's 77th county. Taylorsville, where Brashears Creek meets the Salt River, became the county seat in December 1824.
+History | Records: For families living in the area before 1824, check Nelson, Shelby, and Bullitt counties.
+History | Newspapers: The Library of Congress has no Spencer County papers in its free collection yet. The Louisville papers in Jefferson County may carry Spencer County news.
+Source | Kentucky Historical Society, Historical Marker #837, "County Named, 1824"
+Source | Kentucky Historical Society, Historical Marker #1748 (Taylorsville)
