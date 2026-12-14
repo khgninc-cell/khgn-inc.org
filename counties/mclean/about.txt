@@ -1,0 +1,11 @@
+# McLean County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/mclean/about.txt in the public repository.
+
+Formed | 1854
+Formed from | Parts of Daviess, Ohio, and Muhlenberg counties
+Named for | Judge Alney McLean, lawyer and politician, founder of Greenville in Muhlenberg County
+History | McLean County's seat is Calhoun, on the Green River. The state marker says the town began in 1784 as Rhoadsville, became known as Fort Vienna in 1785 when Solomon Rhoads built a fort there, and was later named for John Calhoun, a circuit judge and congressman.
+History | Records: For families living in the area before 1854, check Daviess, Ohio, and Muhlenberg counties. Older records may call the town Fort Vienna.
+History | Newspapers: The Library of Congress has no McLean County papers in its free collection yet. Muhlenberg County's Greenville paper and the Hartford papers in Ohio County may carry McLean County news.
+Source | Kentucky Historical Society, Historical Marker #1123, "County Named / Calhoun"
