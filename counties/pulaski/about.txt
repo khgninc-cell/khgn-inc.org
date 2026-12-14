@@ -1,0 +1,11 @@
+# Pulaski County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/pulaski/about.txt in the public repository.
+
+Formed | 1799 (the state marker's date; the act passed December 10, 1798)
+Formed from | Parts of Lincoln and Green counties
+Named for | Count Casimir Pulaski, Polish patriot and brigadier general in the Revolution, who gave his life for the American cause on October 11, 1779
+History | Pulaski was Kentucky's 27th county. The state marker says Somerset was made the county seat in 1801, on forty acres given by William Dodson near the Old Town Spring.
+History | Records: For families living in the area before 1799, check Lincoln and Green counties. Pulaski later gave land to Wayne and McCreary counties, so families who never moved may show up in those counties' records too.
+History | Newspapers: The Library of Congress has no Pulaski County papers in its free collection yet.
+Source | Kentucky Historical Society, Historical Marker #1607, "Pulaski County, 1799 / Town Spring"
