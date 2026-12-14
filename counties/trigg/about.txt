@@ -1,0 +1,12 @@
+# Trigg County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/trigg/about.txt in the public repository.
+
+Formed | 1820
+Formed from | Parts of Caldwell and Christian counties
+Named for | Col. Stephen Trigg, a Virginian who came to Kentucky in 1779 on the Court of Land Commissioners, settled Trigg's Station near Harrodsburg in 1780, and was killed at the Battle of Blue Licks on August 19, 1782
+History | A state marker says the first Trigg County court met on May 15, 1820, at the log home of Samuel Orr, in the town of Warrington, about four miles west of Cadiz. Cadiz is the county seat. The western part of the county lies in Land Between the Lakes.
+History | Records: For families living in the area before 1820, check Caldwell and Christian counties.
+History | Newspapers: The Library of Congress has no Trigg County papers in its free collection yet. The Hopkinsville papers in Christian County may carry Trigg County news.
+Source | Kentucky Historical Society, Historical Marker #1159, "County Named, 1820"
+Source | Kentucky Historical Society, Historical Marker #1838, "First Court of Trigg County"
