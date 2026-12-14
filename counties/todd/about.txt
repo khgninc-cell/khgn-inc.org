@@ -1,0 +1,12 @@
+# Todd County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/todd/about.txt in the public repository.
+
+Formed | 1819 (the county was organized in 1820)
+Formed from | Parts of Christian and Logan counties
+Named for | Col. John Todd, born in Pennsylvania in 1750, who fought at Point Pleasant in 1774, came to Kentucky in 1775, went with George Rogers Clark to capture the Illinois country in 1778, and was killed at the Battle of Blue Licks in August 1782
+History | Todd County's seat is Elkton. The county is the birthplace of Confederate President Jefferson Davis and of poet Robert Penn Warren.
+History | Records: For families living in the area before 1820, check Christian and Logan counties.
+History | Newspapers: The Library of Congress has no Todd County papers in its free collection yet. The Hopkinsville papers in Christian County may carry Todd County news.
+Source | Kentucky Historical Society, Historical Marker #800, "County Named, 1819"
+Source | Todd County government, county history
