@@ -1,0 +1,12 @@
+# Shelby County, KHGN, Inc. - At a Glance banner
+# Lines starting with # are notes and do not appear on the page.
+# Upload to: counties/shelby/about.txt in the public repository.
+
+Formed | 1792
+Formed from | Jefferson County
+Named for | Isaac Shelby (1750-1826), Kentucky's first governor (1792-1796), elected again in 1812. He served in the Revolution, the Indian campaigns, and the War of 1812, and came to Kentucky in 1783.
+History | The state marker says Shelby was the third county created after Kentucky became a state. It was Kentucky's twelfth county. Its county seat is Shelbyville.
+History | Records: For families before 1792, check Jefferson County. Shelby later gave land to Spencer County in 1824, so families who never moved may show up in both.
+History | Newspapers: The Library of Congress has no Shelby County papers in its free collection yet. The Louisville papers in Jefferson County may carry Shelby County news.
+Source | Kentucky Historical Society, Historical Marker #1238, "Shelby County, 1792"
+Source | Shelby County Historical Society, county history
