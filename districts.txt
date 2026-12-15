@@ -1,14 +1,14 @@
 # KHGN, Inc. - District Facebook groups
 # One group per line:  Group name | Facebook link | County, County, County
 # Lines starting with # are notes and do not appear on the page.
-Clay County, Jackson County and Rockcastle County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/claycountyjacksoncountyrockcastlecountykentucky | Clay, Jackson, Rockcastle
-Bell County, Harlan County and Leslie County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/bellcountyharlancountylesliecountykentucky | Bell, Harlan, Leslie
-Adair County, Metcalfe County and Russell County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/adairmetcalferussellkentuckyhistoryandgenealogy | Adair, Metcalfe, Russell
-Allen County, Simpson County and Warren County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/allencountysimpsoncountywarrencounty | Allen, Simpson, Warren
-Knox, Laurel, McCreary and Whitley County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/BellKnoxLaurelMcCrearyWhitleyCountyKyHistoryandGen | Knox, Laurel, McCreary, Whitley
-Green County, Hart County and Taylor County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/greencountyhartcountytaylorcounty | Green, Hart, Taylor
-Boone, Campbell, Gallatin, Kenton, County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/boonecampbellgallatinkentoncountykygenealogy | Boone, Campbell, Gallatin, Kenton
-Lee County and Wolfe County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/leecountywolfecountykyhistoryandgenealogy | Lee, Wolfe
+Clay Jackson Rockcastle County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/claycountyjacksoncountyrockcastlecountykentucky | Clay, Jackson, Rockcastle
+Bell Harlan Leslie County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/bellcountyharlancountylesliecountykentucky | Bell. Harlan, Leslie
+Adair Metcalfe Russell County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/adairmetcalferussellkentuckyhistoryandgenealogy | Adair, Metcalfe, Russell
+Allen Simpson Warren County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/allencountysimpsoncountywarrencounty | Allen, Simpson, Warren
+Knox Laurel Whitley County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/BellKnoxLaurelMcCrearyWhitleyCountyKyHistoryandGen | Knox, Laurel, Whitley
+Gree Hart Taylor County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/greencountyhartcountytaylorcounty | Green, Hart, Taylor
+Boone Campbell Gallatin Kenton County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/boonecampbellgallatinkentoncountykygenealogy | Boone, Campbell, Gallatin, Kenton
+Lee Wolfe County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/leecountywolfecountykyhistoryandgenealogy | Lee, Wolfe
 Ballard Carlisle Fulton Hickman Kentucky History Genealogy Network, Inc. | https://www.facebook.com/groups/ballardcarlislefultonhickmankentuckygenealogy | Ballard, Carlisle, Fulton, Hickman
 Boyd Carter Lawrence Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/boydcountycartercountylawrencecounty | Boyd, Carter, Lawrence
 Hopkins McClean Muhlenberg Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/hopkinsmuhlenbergmccleankentuckyhistorygenealogy |  Hopkins, McClean, Muhlenberg
