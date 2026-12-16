@@ -2,7 +2,7 @@
 # One group per line:  Group name | Facebook link | County, County, County
 # Lines starting with # are notes and do not appear on the page.
 Clay Jackson Rockcastle County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/claycountyjacksoncountyrockcastlecountykentucky | Clay, Jackson, Rockcastle
-Bell Harlan Leslie County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/bellcountyharlancountylesliecountykentucky | Bell. Harlan, Leslie
+Bell Harlan Leslie County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/bellcountyharlancountylesliecountykentucky | Bell, Harlan, Leslie
 Adair Metcalfe Russell County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/adairmetcalferussellkentuckyhistoryandgenealogy | Adair, Metcalfe, Russell
 Allen Simpson Warren County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/allencountysimpsoncountywarrencounty | Allen, Simpson, Warren
 Knox Laurel Whitley County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/BellKnoxLaurelMcCrearyWhitleyCountyKyHistoryandGen | Knox, Laurel, Whitley
@@ -10,3 +10,4 @@ Green Hart Taylor County Kentucky History and Genealogy Network, Inc. | https://
 Boone Campbell Gallatin Kenton County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/boonecampbellgallatinkentoncountykygenealogy | Boone, Campbell, Gallatin, Kenton
 Lee Wolfe County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/leecountywolfecountykyhistoryandgenealogy | Lee, Wolfe
 Ballard Carlisle Fulton Hickman Kentucky History Genealogy Network, Inc. | https://www.facebook.com/groups/ballardcarlislefultonhickmankentuckygenealogy | Ballard, Carlisle, Fulton, Hickman
+Floyd Martin Pike County Kentucky History and Genealogy Network, Inc. | https://www.facebook.com/groups/floydmartinpikecountykentuckyhistoryandgenealogy | Floyd, Martin, Pike
