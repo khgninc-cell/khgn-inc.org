@@ -33,6 +33,7 @@
 1910-02-16 | Ballard County | Liberty |  | /counties/ballard/#issue=1910-02-16-liberty
 1911-08-17 | Morgan County | Licking Valley Courier |  | /counties/morgan/#issue=1911-08-17-licking-valley-courier
 1912-02-02 | Allen County | Allen County Times |  | /counties/allen/#issue=1912-02-02-allen-county-times
+1919-01-09 | Allen County | The Citizen=Times | Prominent Doctor Dies Suddenly: Dr. A. L. Wagoner, January 1919 | /counties/allen/#issue=1919-01-09-the-citizen-times
 1919-09-05 | Crittenden County | Crittenden Press (1919-1922) |  | /counties/crittenden/#issue=1919-09-05-crittenden-press-1919-1922
 1921-06-10 | Knox County | Mountain Advocate | Death of Larkin Hubbard, June 1921 | /counties/knox/#issue=1921-06-10-mountain-advocate
 1922-01-03 | Adair County | Adair County News | Davis Hardware Co., Carey Fibre Coating, January 1922 | /counties/adair/#issue=1922-01-03-adair-county-news
