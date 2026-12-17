@@ -740,7 +740,7 @@
   ].join("\n");
 
   var CATS = ["photos", "tc-feuds", "tc-obituaries", "getting-started", "events"];
-  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, societies = null, papers = null, districts = null, guides = null, maps = null, mapLegend = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, fbMore = [], hubsLink = null, nbrFb = null, here = {};
+  var bar, list, panel, menus, helpBtn = null, opener = null, drop = null, sig = "", spy = null, helpText = null, aboutText = null, societies = null, papers = null, districts = null, guides = null, maps = null, mapLegend = null, papersTitle = "", papersNotes = [], tabLinks = [], fbLink = null, fbMore = [], hubsLink = null, nbrFb = null, here = {}, front = null, frontSub = null, warn = null, stash = null, crierPlaced = false, hashDone = false;
 
   function addStyle() {
     var css = [
@@ -804,6 +804,14 @@
       ".kc-panel .kc-close{min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid #B08D57;background:transparent;color:#EDE0C8;font:700 16px 'Public Sans',Arial,sans-serif;cursor:pointer;margin-top:4px}",
       ".kc-jump a:focus-visible,.kc-jump button:focus-visible{outline:3px solid #D4AF6A;outline-offset:2px}",
       ".kc-indep{font-size:16px;color:#E0D0AC;margin:-4px 0 14px}",
+      ".kc-front{text-align:center;background:#1C140F;border:2px solid #B08D57;border-radius:12px;padding:24px 20px 20px;margin:0 0 12px}",
+      ".kc-front h2{font-family:'Rye',Georgia,serif;font-weight:400;color:#D4AF6A;font-size:clamp(34px,7vw,52px);margin:0;line-height:1.1}",
+      ".kc-front .kc-hear{font-family:'Rye',Georgia,serif;color:#EDE0C8;font-size:clamp(19px,3.6vw,24px);margin:10px 0 6px}",
+      ".kc-front .kc-fsub{color:#E0D0AC;font-size:17px;margin:0}",
+      ".kc-warn{margin:2px 2px 10px;padding:8px 12px;border-left:4px solid #A63D2F;background:#2B211A;border-radius:6px;color:#EDE0C8;font-size:16px;line-height:1.5}",
+      ".kc-warn b{color:#F0B8A8}",
+      ".kc-jump.kc-stuck .kc-warn{display:none}",
+      ".kc-panel[data-kind='glance'] #about,.kc-panel[data-kind='photos'] #photos{margin:0 0 10px}",
       ".kc-indep button{background:none;border:0;padding:0 2px;color:#D4AF6A;font:700 16px 'Public Sans',Arial,sans-serif;text-decoration:underline;cursor:pointer}",
       "body section[id],#town-crier,#town-crier article,#tc-read,#tc-searchbox{scroll-margin-top:var(--kc-offset,150px)}"
     ].join("");
@@ -946,10 +954,12 @@
     closeDrop();
     if (same) { closePanel(); return; }
     opener = from || helpBtn;
+    unstash();
     panel.innerHTML = ""; panel.setAttribute("data-kind", kind); panel.hidden = false;
     var gm = /^guide:(\d+)$/.exec(kind);
     var mm = /^map:(\d+)$/.exec(kind);
-    if (gm) { renderGuide(panel, guides[Number(gm[1])]); }
+    if (kind === "glance" || kind === "photos") { var sec = document.getElementById(kind === "glance" ? "about" : "photos"); if (sec) { panel.appendChild(sec); } }
+    else if (gm) { renderGuide(panel, guides[Number(gm[1])]); }
     else if (mm) { renderMapGuide(panel, maps[Number(mm[1])]); }
     else if (kind === "papers") { renderPapers(panel); }
     else if (kind === "locphotos") { renderLocPhotos(panel); }
@@ -964,7 +974,7 @@
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "uss" ? "Battleship USS Kentucky" : kind === "courts" ? "Kentucky Court Cases" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : kind === "training" ? "KHGN Training: the Tipple Trial" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "glance" ? countyName() + " at a Glance" : kind === "photos" ? "Photographs" : kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "uss" ? "Battleship USS Kentucky" : kind === "courts" ? "Kentucky Court Cases" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : kind === "training" ? "KHGN Training: the Tipple Trial" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1585,7 +1595,7 @@
     box.appendChild(sbn);
   }
 
-  function closePanel() { panel.hidden = true; panel.removeAttribute("data-kind"); if (helpBtn) { helpBtn.setAttribute("aria-expanded", "false"); } offsets(); }
+  function closePanel() { unstash(); panel.hidden = true; panel.removeAttribute("data-kind"); if (helpBtn) { helpBtn.setAttribute("aria-expanded", "false"); } offsets(); }
 
   /* ---- drop-down menus (Categories, Border Counties, Facebook, More) ---- */
   function closeDrop() {
@@ -1672,18 +1682,69 @@
     })).then(function (list) { nbrFb = list.filter(Boolean); return nbrFb; });
   }
 
+  /* ---- front page: The Town Crier masthead on top, then this box ---- */
+  function countyName() { return document.body.getAttribute("data-county-ticker") || "This county"; }
+  function unstash() {
+    if (!stash || !panel) { return; }
+    ["about", "photos"].forEach(function (id) { var s = document.getElementById(id); if (s && panel.contains(s)) { stash.appendChild(s); } });
+  }
+  function layout() {
+    if (!front) { return; }
+    ["about", "photos", "neighbors"].forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s && !stash.contains(s) && !panel.contains(s)) { stash.appendChild(s); }
+    });
+    var crier = document.getElementById("town-crier");
+    if (crier && !crierPlaced) {
+      crierPlaced = true;
+      var m = crier.querySelector(".tc-mast"), b = crier.querySelector(".tc-break"), n = crier.querySelector(".tc-notice");
+      if (m) { m.parentNode.removeChild(m); }
+      if (b) { b.parentNode.removeChild(b); }
+      if (n && n.parentNode) { n.parentNode.hidden = true; }
+      frontSub.textContent = "News from " + countyName() + "\u2019s old newspapers, transcribed by KHGN volunteers from items at least 100 years old.";
+      bar.parentNode.insertBefore(crier, bar.nextSibling);
+    }
+    if (!hashDone && /^#(about|photos)$/.test(location.hash)) {
+      var want = location.hash.slice(1), ws = document.getElementById(want);
+      if (ws && (want !== "about" || !ws.hidden)) { hashDone = true; setTimeout(function () { openPanel(want === "about" ? "glance" : "photos", null); bar.scrollIntoView(); }, 50); }
+    }
+  }
+  function buildFront() {
+    front = document.createElement("div"); front.className = "kc-front"; front.id = "kc-front";
+    var h = document.createElement("h2"); h.textContent = "The Town Crier"; front.appendChild(h);
+    var hear = document.createElement("p"); hear.className = "kc-hear"; hear.textContent = "Hear ye, hear ye! Read all about it!"; front.appendChild(hear);
+    frontSub = document.createElement("p"); frontSub.className = "kc-fsub";
+    frontSub.textContent = "Stories from " + countyName() + "\u2019s old newspapers are on the way. Until then, use the menus below to read the old papers at the Library of Congress.";
+    front.appendChild(frontSub);
+    warn = document.createElement("p"); warn.className = "kc-warn";
+    var wb = document.createElement("b"); wb.textContent = "Newspapers are leads, not proof. "; warn.appendChild(wb);
+    warn.appendChild(document.createTextNode("Old newspapers can contain mistakes in names, dates, and places. Use what you find as a clue, then confirm it in the official records."));
+    bar.insertBefore(warn, bar.firstChild);
+    stash = document.createElement("div"); stash.hidden = true; stash.className = "kc-stash"; document.body.appendChild(stash);
+    /* hide the warning while the box is pinned under the site menu */
+    if ("IntersectionObserver" in window) {
+      var mark = document.createElement("div"); mark.setAttribute("aria-hidden", "true"); mark.style.height = "1px";
+      bar.parentNode.insertBefore(mark, bar);
+      new IntersectionObserver(function (es) { es.forEach(function (e) { bar.classList.toggle("kc-stuck", !e.isIntersecting && e.boundingClientRect.top < 0); offsets(); }); }).observe(mark);
+    }
+  }
+
   function render() {
     tagNeighbors();
+    layout();
     var has = {};
     SECTIONS.forEach(function (s) { if (visible(document.getElementById(s.id))) { has[s.id] = s.label; } });
     var nb = neighborLinks();
-    var now = Object.keys(has).join(",") + "|" + nb.length + "|" + (papers ? papers.length : 0) + "|" + myDistricts().length + "|" + (guides ? guides.length : 0) + "|" + (maps ? maps.length : 0) + "|" + (window.KHGN_ISSUES || []).length;
+    var now = Object.keys(has).join(",") + "|" + nb.length + "|" + (papers ? papers.length : 0) + "|" + myDistricts().length + "|" + (guides ? guides.length : 0) + "|" + (maps ? maps.length : 0) + "|" + (window.KHGN_ISSUES || []).length + "|" + (document.getElementById("about") && !document.getElementById("about").hidden ? 1 : 0) + (document.getElementById("photos") ? 1 : 0);
     if (now === sig) { return; }
     sig = now;
     closeDrop(); list.innerHTML = ""; menus.innerHTML = ""; here = {};
 
+    var aboutSec = document.getElementById("about"), photoSec = document.getElementById("photos");
     var glance = addDrop("At a Glance", "", function (m) {
-      if (has.about) { menuLink(m, "#about", "At a Glance"); }
+      if (front && aboutSec && !aboutSec.hidden) { menuButton(m, "County Facts and History", function () { openPanel("glance", glance); }); }
+      else if (has.about) { menuLink(m, "#about", "At a Glance"); }
+      if (front && photoSec) { menuButton(m, "Photographs", function () { openPanel("photos", glance); }); }
       menuButton(m, "About KHGN, Inc.", function () { openPanel("about", glance); });
     }, has.about ? ["about"] : []);
 
@@ -1869,6 +1930,7 @@
     setIndep(shortLine(DEFAULT_ABOUT));
     if (after) { after.parentNode.insertBefore(indep, after.nextSibling); }
     anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+    if (!document.body.hasAttribute("data-statewide")) { buildFront(); bar.parentNode.insertBefore(front, bar); }
 
     getText("/societies.txt").then(function (t) { if (t.trim()) { societies = parseSocieties(t); } });
     getText("/districts.txt").then(function (t) { if (t.trim()) { districts = parseDistricts(t); render(); } });
