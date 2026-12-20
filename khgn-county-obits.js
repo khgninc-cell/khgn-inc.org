@@ -759,6 +759,8 @@
       ".kc-jump a.kc-feud{border-color:#7A2418}",
       ".kc-jump a.kc-feud[aria-current='true']{background:#7A2418;border-color:#7A2418;color:#fff}",
       ".kc-jump a.kc-fb,.kc-jump button.kc-b.kc-fb{background:#2F5F8A;border-color:#2F5F8A;color:#fff}",
+      ".kc-jump a.kc-search{background:#D4AF6A;border-color:#D4AF6A;color:#1C140F}",
+      ".kc-jump a.kc-search:hover{background:#E0BE7E;color:#1C140F}",
       ".kc-jump a.kc-fb:hover,.kc-jump button.kc-b.kc-fb:hover{background:#3B72A3;color:#fff}",
       ".kc-jump button.kc-b.kc-here{background:#D4AF6A;border-color:#D4AF6A;color:#1C140F}",
       ".kc-menu .kc-sep{border-top:1px solid #4A392A;margin:6px 4px}",
@@ -1747,6 +1749,8 @@
       if (front && photoSec) { menuButton(m, "Photographs", function () { openPanel("photos", glance); }); }
       menuButton(m, "About KHGN, Inc.", function () { openPanel("about", glance); });
     }, has.about ? ["about"] : []);
+    var hubSlug = (location.pathname.match(/\/counties\/([a-z0-9-]+)\//i) || [])[1];
+    addLink("/search.html" + (hubSlug ? "?county=" + encodeURIComponent(hubSlug) : ""), "Search Records", "kc-search").setAttribute("aria-label", "Search Records: search every county's clippings, obituaries and photographs");
 
     var cats = CATS.filter(function (id) { return has[id]; });
     var tcCats = (has["town-crier"] && window.KHGN_SHOW_CATEGORY && window.KHGN_CATEGORIES) ? window.KHGN_CATEGORIES : [];
