@@ -1,6 +1,7 @@
 # KHGN statewide ticker. Shown on any county page whose own ticker.txt is empty.
 # Format, one item per line:  Label | Text | Link   (the link is optional)
 # Lines starting with # are notes and are ignored.
+New | Search Records: No more searching county by county. Search every hub's clippings, obituaries and photographs at once. | /search.html
 Core Training | The Tipple Trial: Join the caravan: the core skills every KHGN volunteer needs. | /tipple-trial.html
 Core Training | Flagging and Welcoming: Learn to flag rule-breaking posts and welcome new members. | /community-steward-flagging.html
 First Steps | Getting Started in Genealogy: Start with your family and follow the trail to original records. | /getting-started-genealogy.html
