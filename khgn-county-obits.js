@@ -969,6 +969,7 @@
     else if (kind === "civilwar") { renderCivilWar(panel); }
     else if (kind === "uss") { renderUSS(panel); }
     else if (kind === "courts") { renderCourts(panel); }
+    else if (kind === "milland") { renderMilLand(panel); }
     else if (kind === "congress") { renderCongress(panel); }
     else if (kind === "kymaps") { renderKyMaps(panel); }
     else if (kind === "training") { renderTraining(panel); }
@@ -976,7 +977,7 @@
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "glance" ? countyName() + " at a Glance" : kind === "photos" ? "Photographs" : kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "uss" ? "Battleship USS Kentucky" : kind === "courts" ? "Kentucky Court Cases" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : kind === "training" ? "KHGN Training: the Tipple Trial" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "glance" ? countyName() + " at a Glance" : kind === "photos" ? "Photographs" : kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "uss" ? "Battleship USS Kentucky" : kind === "courts" ? "Kentucky Court Cases" : kind === "milland" ? "Military Land Grants" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : kind === "training" ? "KHGN Training: the Tipple Trial" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1486,6 +1487,77 @@
      "~" marks years estimated from the volumes around it (case.law gives none). Volume 1's years come from its case list. */
   var KY_VOLS = "1785-1801,1804-1805,1805-1808,1808-1809,1810-1812,1813-1814,1815-1817,1817-1819,1819-1820,1820-1821,1822,1822-1824~,1822-1824~,1822-1824~,1822-1824~,1795-1821,1824-1825~,1824-1825~,1825-1826,1827,1827,1827-1828,1828,1829,1829,1829-1830~,1830,1830-1831,1831,1831-1832,1833,1835,1835,1836,1837,1837-1838,1838,1839,1839-1840,1840-1841,1841-1842,1842-1843,1843-1844,1844-1845,1845-1846,1846-1847,1847-1848,1848-1849,1849-1850,1850,1851,1852,1853-1854,1854-1855,1855,1856,1857,1858,1859,1860-1861,1862-1863,1863-1864,1865-1866,1866,1867,1867-1868,1868,1868-1869,1869,1869-1870,1871,1872-1873,1873-1874,1874-1876,1876-1877,1877-1878,1878-1879,1879-1880,1879-1882,1882-1883,1883-1884,1884-1885,1885-1886,1886-1887,1887,1887-1888,1888,1888-1889,1889-1890,1890,1890-1891,1891-1892,1892-1893,1893,1893-1894,1894-1895,1895,1895-1896,1896,1896-1897,1897,1897-1898,1898,1898,1898-1899,1899,1899-1900,1900,1900-1901,1901,1901,1901-1902,1902,1902-1903,1903,1903,1903-1904,1904,1904-1905,1905,1905-1906,1906,1906,1906-1907,1907,1907,1907-1908,1908,1908,1908,1908-1909,1909,1909,1909,1909,1909-1910,1909-1910,1910,1910,1910,1910-1911,1910-1911,1911,1911,1911,1911-1912,1912,1912,1912,1912,1912-1913,1913,1913,1913,1913,1913-1914,1914,1914,1914,1914,1914,1914-1915,1915,1915,1915,1915,1915-1916,1916,1916,1916,1916,1916,1916-1917,1917,1917,1917,1917,1917-1918,1918,1918,1918-1919~,1918-1919,1919,1919,1919,1919-1920,1920,1920,1920,1920-1921,1921,1921,1921-1922,1922,1922,1922,1922-1923,1922-1923,1923,1923-1924,1923-1924,1924,1924,1924,1924,1924-1925,1924-1925,1925,1925,1925,1925,1925-1926,1925-1926~,1926~,1926,1926,1926-1927,1926-1927,1926-1927,1926-1927,1927,1927-1928,1927-1928~,1927-1928,1928,1928,1928-1929,1928-1929,1929,1929,1929,1929-1930~,1930,1930,1930,1930-1931,1930-1931,1931,1931,1931,1931-1932,1931-1932,1931-1932~,1932,1932-1933,1933,1933,1933,1933,1933,1933,1933-1934~,1934,1934,1934,1934-1935,1934-1935,1935,1935,1935,1935,1935-1936~,1936,1936,1936,1936-1937,1937,1937,1937,1937,1937-1938~,1938,1938,1938,1938,1938-1939,1939,1939,1939,1939,1939-1940~,1940,1940,1940,1940-1941,1941,1941,1941,1941-1942~,1942,1942,1942-1943,1943,1943,1943,1943-1944~,1944,1944-1945,1945,1945,1945-1946~,1946,1946-1947,1947,1947,1947-1948~,1948,1948,1949,1949~,1949-1950,1950,1950,1950-1951~".split(",");
   var ccState = { from: "", to: "" };
+  /* ---- Military land grants: the Kentucky Secretary of State's Land Office ---- */
+  function renderMilLand(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    function link(parent, href, text) { var a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; a.setAttribute("aria-label", text + " (opens in a new tab)"); parent.appendChild(a); return a; }
+    var JP = { ballard: 1, calloway: 1, carlisle: 1, fulton: 1, graves: 1, hickman: 1, marshall: 1, mccracken: 1 };
+    var statewide = document.body.hasAttribute("data-statewide"), slug = hubSlug();
+    add("h3", "", "Military Land Grants");
+    add("p", "", "Before Kentucky was a state, Virginia paid many of its Revolutionary War soldiers in land. A soldier received a warrant: a promise of so many acres, not a particular tract. To turn it into land, he, his heirs, or someone who bought the warrant filed an entry with the surveyor, had the land surveyed, and sent the papers to Frankfort for a governor's grant, also called a patent. The Kentucky Secretary of State's Land Office has indexed these records and put scans of them online, free.");
+    add("p", "", "Virginia set this land aside in a Military District: the land south of the Green River, west of the Cumberland Mountains, north of the Carolina line (today's Tennessee border), and east of the Tennessee River, with the Ohio River on the northwest.");
+    var yl = add("ul", "kc-years kc-one"), li1 = document.createElement("li"), li2 = document.createElement("li"); yl.appendChild(li1); yl.appendChild(li2);
+    link(li1, "https://web.sos.ky.gov/land/revwar.aspx", "Search the Revolutionary War Warrants");
+    link(li2, "https://web.sos.ky.gov/land/wtrm.aspx", "Search the West of Tennessee River Military Patents");
+    if (!statewide && JP[slug]) {
+      add("p", "kc-gnote", countyName() + " is in the Jackson Purchase, west of the Tennessee River. In the 1820s, Kentucky issued 242 patents here to Revolutionary War veterans, their heirs, or the people who bought their claims. Search them with the West of Tennessee River button above.");
+    } else if (statewide) {
+      add("p", "kc-gnote", "The West of Tennessee River patents are in the Jackson Purchase: today's Ballard, Calloway, Carlisle, Fulton, Graves, Hickman, Marshall, and McCracken Counties. In the 1820s, Kentucky issued 242 of them to Revolutionary War veterans, their heirs, or the people who bought their claims.");
+    }
+    add("h3", "", "Step by Step");
+    list("ol", [
+      "Search the Revolutionary War Warrants for the soldier's name. You can also search by warrant number, or by the name of someone he sold the warrant to. Try other spellings.",
+      "Open his warrant. It shows the warrant number and a scanned page from the warrants register.",
+      "Look at the field called Authorized. It lists the Kentucky patents his warrant paid for, marked VA (Virginia), OK (Old Kentucky), or WTRM (West of Tennessee River). Each one links to scans of that patent file. A star (*) beside a patent means his own warrant is inside that file.",
+      "Read the survey in the patent file. It names the creek or river the land lay on, and often the neighbors' tracts. That tells you where the land was and which county it is in today.",
+      "If the grant went to someone else, he probably sold his warrant. Those sales are called assignments, and the grant was issued to the last person who held the warrant.",
+      "To follow the land after the grant, look for deeds and wills at the county clerk's office of the county where the land lay. The Land Office does not hold those."
+    ]);
+    add("h3", "", "If You Don't Find Him");
+    list("ul", [
+      "The database covers 4,748 warrants Virginia issued to its own Revolutionary War veterans, from August 8, 1782, to October 29, 1793. Soldiers from other states are not in it.",
+      "If the Authorized field is blank, no Kentucky patent was found. The warrant may never have been used, or it may have been used in Virginia's Military District in Ohio.",
+      "Kentucky's military land covers only the French and Indian War, Lord Dunmore's War, and the Revolutionary War. Warrants for the War of 1812, the Mexican War, and the Civil War were federal and were used in other states, so they are not here.",
+      "For his service, look for his Revolutionary War pension or bounty-land file at the National Archives, free online."
+    ]);
+    var nl = add("ul", "kc-years kc-one"), li3 = document.createElement("li"); nl.appendChild(li3);
+    link(li3, "https://catalog.archives.gov/id/300022", "Revolutionary War pension and bounty-land files (National Archives)");
+    function drop(title) { var d = add("details"), sm = document.createElement("summary"); sm.textContent = title; sm.className = "kc-allsoc"; d.appendChild(sm); return d; }
+    function para(parent, text) { var e = document.createElement("p"); e.textContent = text; parent.appendChild(e); return e; }
+    function items(parent, rows) { var l = document.createElement("ul"); rows.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); parent.appendChild(l); return l; }
+    var d1 = drop("How many acres for what rank?");
+    para(d1, "Virginia set its own land bounty, much larger than the federal one. The Land Office lists these amounts for Virginia's Revolutionary War veterans:");
+    items(d1, [
+      "Soldier or sailor who served a three-year enlistment, or until the war ended: 100 acres",
+      "Noncommissioned officer who served a three-year enlistment: 200 acres",
+      "Soldier or sailor who served through the whole war: 400 acres",
+      "Noncommissioned officer who served through the whole war: 400 acres",
+      "Cornet, ensign, or lieutenant (subaltern): 2,000 to 2,666 acres",
+      "Surgeon's mate, surgeon, or chaplain: 2,666 to 8,000 acres",
+      "Captain: 3,000 to 4,666 acres",
+      "Major: 4,000 to 5,333 acres",
+      "Lieutenant colonel: 4,500 to 6,666 acres",
+      "Colonel: 5,000 to 8,888 acres",
+      "Brigadier general: 10,000 acres or more",
+      "Major general: 15,000 to 17,500 acres"
+    ]);
+    para(d1, "If a man died in service, his heirs received the same amount he would have.");
+    para(d1, "The acreage is a clue to rank, not proof. The officers' amounts overlap, one patent can combine several warrants, and warrants were often sold or split. To qualify at all, a man had to serve at least three years in a row in a Virginia or Continental unit. Militia service did not count.");
+    var rp = para(d1, "His rank and length of service are written on his Virginia land office military certificate, kept by the Library of Virginia: ");
+    link(rp, "https://lva-virginia.libguides.com/bounty-claims/home", "Revolutionary War bounty land claims (Library of Virginia)");
+    var acr = para(d1, "Source: the Land Office's ");
+    link(acr, "https://www.sos.ky.gov/land/military/revwar/Pages/Revolutionary-War-Allotments.aspx", "Revolutionary War Allotments"); acr.appendChild(document.createTextNode(" page, restated here."));
+    var d2 = drop("Virginia land or federal land?");
+    para(d2, "Kentucky's military patents came from Virginia's warrants, because Kentucky was part of Virginia during the Revolution. Congress also promised land, on a much smaller scale. Its 1776 resolution gave a private or noncommissioned officer 100 acres, an ensign 150, a lieutenant 200, a captain 300, a major 400, a lieutenant colonel 450, and a colonel 500. In 1780 it added 850 acres for a brigadier general and 1,100 for a major general.");
+    para(d2, "Those federal warrants were used in the U.S. Military District of Ohio, not in Kentucky. Later federal bounty land, for the War of 1812, the Mexican War, and the acts that followed, was used in public-land states such as Missouri and Illinois, never in Kentucky.");
+    para(d2, "So a Kentucky military patent points to Virginia service in the Revolution, or earlier in the French and Indian War or Lord Dunmore's War. A federal bounty-land application may still be in his National Archives pension file, linked above.");
+    add("h3", "", "Copies and Help");
+    var p = add("p", "", "The scans online are free. Paper copies can be ordered from the Land Office with its ");
+    link(p, "https://web.sos.ky.gov/land/orderform.aspx", "order form"); p.appendChild(document.createTextNode(". You don't pay in advance; an invoice comes with your copies. For questions, call the Land Office at (502) 564-3490, or read its "));
+    link(p, "https://www.sos.ky.gov/land/military/revwar/Pages/Research.aspx", "research help"); p.appendChild(document.createTextNode("."));
+    add("p", "kc-gnote", "Sources: Kentucky Secretary of State, Land Office (sos.ky.gov); the National Archives; and the Library of Virginia. Facts are restated in KHGN's own words. These links open those sites in a new tab. KHGN, Inc. is not affiliated with any of them. This guide is for family history only and is not legal advice about land titles.");
+  }
   function renderCourts(box) {
     function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
     function list(items) { var l = add("ul"); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
@@ -1817,6 +1889,7 @@
         menuButton(m, "Kentucky Maps", function () { openPanel("kymaps", crier); }).setAttribute("aria-label", "Kentucky Maps: old maps of Kentucky at the Library of Congress");
         menuButton(m, "Records of Congress", function () { openPanel("congress", crier); }).setAttribute("aria-label", "Records of Congress: search Kentucky in legislative records at the Library of Congress");
         menuButton(m, "Kentucky Court Cases", function () { openPanel("courts", crier); }).setAttribute("aria-label", "Kentucky Court Cases: find Kentucky Reports volumes by year at case.law"); }
+      menuButton(m, "Military Land Grants", function () { openPanel("milland", crier); }).setAttribute("aria-label", "Military Land Grants: find Revolutionary War land in Kentucky at the Secretary of State's Land Office");
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
     }, has["town-crier"] ? ["town-crier"] : []);
 
