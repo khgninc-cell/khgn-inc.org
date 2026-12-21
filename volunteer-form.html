@@ -80,8 +80,8 @@
   </div>
 
   <div class="ways">
-    <div class="way"><b>Use this form</b>Fill it out below, and we&rsquo;ll get back to you.</div>
-    <div class="way"><b>Or message us on Facebook</b>Send a message to <a href="https://www.facebook.com/KHGNINC/" target="_blank" rel="noopener">KHGN&rsquo;s Facebook Page</a>. Either way works.</div>
+    <div class="way"><b>Use this form</b>Fill it out below. It gets your answers ready to send to us on Facebook Messenger.</div>
+    <div class="way"><b>Or message us directly</b>Send a message to KHGN&rsquo;s Facebook Page on <a href="https://m.me/KHGNINC" target="_blank" rel="noopener">Messenger</a>. Either way works.</div>
   </div>
 
   <div class="card">
@@ -147,7 +147,7 @@
         <span>I am 20 years of age or older, and I agree that KHGN may contact me about volunteering using the information above. <span class="req">*</span></span>
       </label>
 
-      <button type="submit" class="primary-btn" id="submit-btn">Send volunteer interest</button>
+      <button type="submit" class="primary-btn" id="submit-btn">Get my answers ready to send</button>
       <div class="status" id="status" role="status" aria-live="polite"></div>
     </form>
   </div>
@@ -165,6 +165,7 @@
 // email program with their answers filled in, and shows them a copy they can send another way.
 const FORM_ENDPOINT = "";
 const CONTACT_EMAIL = "volunteer@khgn-inc.org";
+const MESSENGER_URL = "https://m.me/KHGNINC";
 
 const COUNTIES = ["Adair","Allen","Anderson","Ballard","Barren","Bath","Bell","Boone","Bourbon","Boyd","Boyle","Bracken","Breathitt","Breckinridge","Bullitt","Butler","Caldwell","Calloway","Campbell","Carlisle","Carroll","Carter","Casey","Christian","Clark","Clay","Clinton","Crittenden","Cumberland","Daviess","Edmonson","Elliott","Estill","Fayette","Fleming","Floyd","Franklin","Fulton","Gallatin","Garrard","Grant","Graves","Grayson","Green","Greenup","Hancock","Hardin","Harlan","Harrison","Hart","Henderson","Henry","Hickman","Hopkins","Jackson","Jefferson","Jessamine","Johnson","Kenton","Knott","Knox","LaRue","Laurel","Lawrence","Lee","Leslie","Letcher","Lewis","Lincoln","Livingston","Logan","Lyon","McCracken","McCreary","McLean","Madison","Magoffin","Marion","Marshall","Martin","Mason","Meade","Menifee","Mercer","Metcalfe","Monroe","Montgomery","Morgan","Muhlenberg","Nelson","Nicholas","Ohio","Oldham","Owen","Owsley","Pendleton","Perry","Pike","Powell","Pulaski","Robertson","Rockcastle","Rowan","Russell","Scott","Shelby","Simpson","Spencer","Taylor","Todd","Trigg","Trimble","Union","Warren","Washington","Wayne","Webster","Whitley","Wolfe","Woodford"];
 const countySelect = document.getElementById('county');
@@ -204,27 +205,34 @@ function summary(d){
     (d.message ? '\n\n' + d.message : '');
 }
 
+function copyText(text, btn, label){
+  const done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = label; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ btn.textContent = 'Select the text above to copy it'; }); }
+  else { btn.textContent = 'Select the text above to copy it'; }
+}
+
 function showFallback(d){
   const text = summary(d);
   statusEl.className = 'status ok';
   statusEl.innerHTML = '';
-  const b = document.createElement('b'); b.textContent = 'Almost done: please send your answers to finish.'; statusEl.appendChild(b);
-  const p1 = document.createElement('p'); p1.style.margin = '0';
-  p1.textContent = 'Your email program should have opened with your answers filled in. Press Send there. If nothing opened, copy your answers below and email them to ' + CONTACT_EMAIL + ', or paste them into a message to KHGN\u2019s Facebook Page.';
-  statusEl.appendChild(p1);
+  const b = document.createElement('b'); b.textContent = 'Almost done: send your answers to KHGN on Facebook Messenger.'; statusEl.appendChild(b);
+  const ol = document.createElement('ol'); ol.style.margin = '6px 0 8px'; ol.style.paddingLeft = '22px';
+  ['Press Copy my answers.', 'Press Open Messenger. A chat with KHGN\u2019s Facebook Page opens.', 'Paste your answers into the message (Ctrl+V, or press and hold, then Paste), and send it.'].forEach(function(t){ const li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+  statusEl.appendChild(ol);
   const pre = document.createElement('pre'); pre.textContent = text; statusEl.appendChild(pre);
   const copy = document.createElement('button'); copy.type = 'button'; copy.className = 'copy-btn'; copy.textContent = 'Copy my answers';
-  copy.addEventListener('click', function(){
-    const done = function(){ copy.textContent = 'Copied'; setTimeout(function(){ copy.textContent = 'Copy my answers'; }, 1600); };
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ copy.textContent = 'Select the text above to copy it'; }); }
-    else { copy.textContent = 'Select the text above to copy it'; }
-  });
+  copy.addEventListener('click', function(){ copyText(text, copy, 'Copy my answers'); });
   statusEl.appendChild(copy);
+  const open = document.createElement('a'); open.className = 'copy-btn'; open.href = MESSENGER_URL; open.target = '_blank'; open.rel = 'noopener';
+  open.textContent = 'Open Messenger'; open.style.display = 'inline-block'; open.style.textDecoration = 'none';
+  statusEl.appendChild(open);
+  const p2 = document.createElement('p'); p2.style.margin = '10px 0 0';
+  p2.textContent = 'No Facebook account? Email your answers to ' + CONTACT_EMAIL + ' instead.';
+  statusEl.appendChild(p2);
   const copyAddr = document.createElement('button'); copyAddr.type = 'button'; copyAddr.className = 'copy-btn'; copyAddr.textContent = 'Copy the email address';
-  copyAddr.addEventListener('click', function(){
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(CONTACT_EMAIL).then(function(){ copyAddr.textContent = 'Copied'; setTimeout(function(){ copyAddr.textContent = 'Copy the email address'; }, 1600); }); }
-  });
+  copyAddr.addEventListener('click', function(){ copyText(CONTACT_EMAIL, copyAddr, 'Copy the email address'); });
   statusEl.appendChild(copyAddr);
+  copy.focus();
 }
 
 form.addEventListener('submit', async (e) => {
@@ -237,7 +245,6 @@ form.addEventListener('submit', async (e) => {
 
   if(!FORM_ENDPOINT){
     showFallback(d);
-    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(summary(d));
     return;
   }
 
@@ -255,7 +262,7 @@ form.addEventListener('submit', async (e) => {
   }catch(err){
     showFallback(d);
   }finally{
-    btn.disabled = false; btn.textContent = 'Send volunteer interest';
+    btn.disabled = false; btn.textContent = 'Get my answers ready to send';
   }
 });
 </script>
