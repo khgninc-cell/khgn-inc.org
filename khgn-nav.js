@@ -24,6 +24,7 @@
     { label: "Home",                  href: "/index.html",           match: ["", "index.html"] },
     { label: "Search Records",        href: "/search.html",          match: ["search.html"] },
     { label: "County Hubs",           href: "/socialmedia.html",     match: ["socialmedia.html", "counties"] },
+    { label: "Community",             href: "/counties/kentucky/community.html", match: [] },
     { label: "Volunteer Recruitment", href: "/get-involved.html",    match: ["get-involved.html", "recruiting.html"] },
     { label: "Donation Portal",       href: "/donation-portal.html", match: ["donation-portal.html"] },
     { label: "Volunteer Training",    href: "/training.html",        match: ["training.html"] },

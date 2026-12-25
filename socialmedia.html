@@ -80,8 +80,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <p class="legal">KHGN, Inc. is the filed assumed name of Kentucky History and Genealogy Network, Inc., a 501(c)(3) nonprofit. They are one and the same organization.</p>
 
 <section id="hubs-intro">
+<div id="khgn-chooser"></div>
+<script src="/khgn-chooser.js" defer></script>
 <h2>Every County Has a Hub</h2>
-<p>Each of Kentucky&rsquo;s 120 counties has its own free County Hub, a home page for that county&rsquo;s history and families. Choose your county below to start exploring.</p>
+<p>Every one of Kentucky&rsquo;s 120 counties has three free places on KHGN: its <strong>County Hub</strong> for finding records, its <strong>Town Crier</strong> for stories from the old newspapers, and its <strong>Community</strong> for the Facebook groups. Search for your county above, or browse the list below.</p>
 <details class="whats" id="whats">
 <summary>What&rsquo;s on a County Hub? &#9662;</summary>
 <div class="whats-body">
@@ -103,13 +105,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <h2>Kentucky Statewide Hub</h2>
 <p>The statewide home of Kentucky History and Genealogy Network, Inc. Search old newspapers from across Kentucky, find photos, get research help, and join our six statewide Facebook groups: our official page, our main group, and groups for genealogy records, DNA, cemeteries, and tall tales and folklore.</p>
 <a class="hub-btn" href="counties/kentucky/">Visit the Kentucky Statewide Hub</a>
-<p style="margin:16px 0 0"><strong>Looking for your county?</strong> Find it below, listed in alphabetical order. Each County Hub links to its own county&rsquo;s Facebook group. <a href="#county-find">Find your county &darr;</a></p>
+<p style="margin:16px 0 0"><strong>Looking for your county?</strong> Find it below, listed in alphabetical order. Each County Hub links to its own county&rsquo;s Facebook group. <a href="#khgn-chooser">Search for your county &uarr;</a></p>
 </section>
 
 <section>
 <h2>Kentucky&rsquo;s 120 Counties</h2>
-<div class="find"><label for="county-find" style="font-weight:700">Find a county:</label><input type="search" id="county-find" placeholder="Type a county name" autocomplete="off"></div>
-<p class="status" id="find-status" role="status" aria-live="polite"></p>
 <div class="jump-bar" id="jump-bar"><a href="#county-a">A</a> <a href="#county-b">B</a> <a href="#county-c">C</a> <a href="#county-d">D</a> <a href="#county-e">E</a> <a href="#county-f">F</a> <a href="#county-g">G</a> <a href="#county-h">H</a> <span aria-hidden="true">I</span> <a href="#county-j">J</a> <a href="#county-k">K</a> <a href="#county-l">L</a> <a href="#county-m">M</a> <a href="#county-n">N</a> <a href="#county-o">O</a> <a href="#county-p">P</a> <span aria-hidden="true">Q</span> <a href="#county-r">R</a> <a href="#county-s">S</a> <a href="#county-t">T</a> <a href="#county-u">U</a> <span aria-hidden="true">V</span> <a href="#county-w">W</a> <span aria-hidden="true">X</span> <span aria-hidden="true">Y</span> <span aria-hidden="true">Z</span></div>
 <h3 class="letter" id="county-a">A <a class="top-link" href="#top">Back to top ↑</a></h3>
 <ul class="county-list">

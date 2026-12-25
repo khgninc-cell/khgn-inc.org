@@ -577,56 +577,6 @@
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();
 
-/* ==================================================================
-   KHGN, Inc. — Section tabs (County Hub / The Town Crier /
-   Search Records / Training), shown on every county hub and every
-   Town Crier page, plus a large Town Crier masthead link on the hub.
-   The same block is in khgn-town-crier.js; keep the two in step.
-   ================================================================== */
-(function () {
-  function slugOf() { var m = location.pathname.match(/\/counties\/([a-z0-9-]+)\//i); return m ? m[1].toLowerCase() : ""; }
-  function init() {
-    var b = document.body;
-    if (!b.hasAttribute("data-county-ticker") || document.querySelector(".khgn-sections")) { return; }
-    var slug = slugOf(); if (!slug) { return; }
-    var onCrier = /\/town-crier\.html$/i.test(location.pathname);
-    var name = b.getAttribute("data-county-ticker"), sw = b.hasAttribute("data-statewide");
-    var css = document.createElement("style");
-    css.textContent =
-      ".khgn-sections{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 20px;padding:0;list-style:none}" +
-      ".khgn-sections a{display:inline-flex;align-items:center;min-height:54px;padding:12px 22px;border-radius:10px;font:700 19px 'Public Sans',Arial,sans-serif;text-decoration:none;background:#1C140F;color:#EDE0C8;border:2px solid #B08D57}" +
-      ".khgn-sections a:hover{background:#3A2C20;color:#F6D57A}" +
-      ".khgn-sections a[aria-current=page]{background:#D4AF6A;color:#1C140F;border-color:#D4AF6A}" +
-      ".khgn-sections a:focus-visible{outline:4px solid #F6D57A;outline-offset:3px}" +
-      ".khgn-crier-link{display:block;margin:0 0 22px;border-radius:10px;overflow:hidden;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);border:3px solid #D4AF6A}" +
-      ".khgn-crier-link img{display:block;width:100%;height:auto}" +
-      ".khgn-crier-link span{display:block;padding:14px 18px;background:#D4AF6A;color:#1C140F;font:800 22px 'Public Sans',Arial,sans-serif;text-align:center}" +
-      ".khgn-crier-link:hover span,.khgn-crier-link:focus-visible span{background:#F6D57A}" +
-      ".khgn-crier-link:focus-visible{outline:4px solid #F6D57A;outline-offset:3px}";
-    document.head.appendChild(css);
-    var nav = document.createElement("nav"); nav.setAttribute("aria-label", "KHGN sections");
-    var ul = document.createElement("ul"); ul.className = "khgn-sections"; nav.appendChild(ul);
-    var base = "/counties/" + slug + "/";
-    [["County Hub", base, !onCrier],
-     ["The Town Crier", base + "town-crier.html", onCrier],
-     ["Search Records", "/search.html?county=" + encodeURIComponent(slug), false],
-     ["Training", "/tipple-trial.html", false]].forEach(function (t) {
-      var li = document.createElement("li"), a = document.createElement("a");
-      a.href = t[1]; a.textContent = t[0];
-      if (t[2]) { a.setAttribute("aria-current", "page"); }
-      li.appendChild(a); ul.appendChild(li);
-    });
-    var h1 = document.querySelector("h1"), legal = document.querySelector("p.legal");
-    var after = onCrier ? (document.querySelector(".tc-masthead") || h1) : (legal || h1);
-    if (!after) { return; }
-    after.parentNode.insertBefore(nav, after.nextSibling);
-    if (!onCrier) {
-      var a = document.createElement("a"); a.className = "khgn-crier-link"; a.href = base + "town-crier.html";
-      var img = document.createElement("img"); img.src = base + "crier.jpg"; img.width = 1640; img.height = 856; img.alt = "";
-      var sp = document.createElement("span"); sp.textContent = "Read The Town Crier, " + (sw ? "Statewide" : name) + " Edition \u2192";
-      a.appendChild(img); a.appendChild(sp);
-      nav.parentNode.insertBefore(a, nav.nextSibling);
-    }
-  }
-  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
-})();
+
+/* Section tabs (County Hub / The Town Crier / Community / Search Records / Training) */
+(function () { if (document.querySelector('script[src="/khgn-sections.js"]')) { return; } var s = document.createElement("script"); s.src = "/khgn-sections.js"; s.defer = true; document.head.appendChild(s); })();
