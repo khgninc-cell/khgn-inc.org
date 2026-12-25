@@ -37,6 +37,11 @@
     box.appendChild(inp);
     var list = document.createElement("ul"); list.id = "kch-list"; list.className = "kch-list"; list.setAttribute("role", "listbox"); list.setAttribute("aria-label", "Matching counties"); list.hidden = true; box.appendChild(list);
     var status = document.createElement("p"); status.className = "kch-status"; status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite"); box.appendChild(status);
+    if (!/socialmedia\.html$/i.test(location.pathname)) {
+      var browse = document.createElement("p"); browse.style.cssText = "margin:12px 0 0;font-size:18px";
+      var ba = document.createElement("a"); ba.href = "/socialmedia.html#statewide"; ba.textContent = "Or browse all 120 counties";
+      ba.style.cssText = "color:#D4AF6A;font-weight:700"; browse.appendChild(ba); box.appendChild(browse);
+    }
     var step2 = document.createElement("div"); step2.hidden = true; box.appendChild(step2);
     var lab2 = document.createElement("p"); lab2.className = "kch-step2"; step2.appendChild(lab2);
     var grid = document.createElement("div"); grid.className = "kch-paths"; step2.appendChild(grid);
