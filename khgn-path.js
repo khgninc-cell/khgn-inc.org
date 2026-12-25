@@ -16,7 +16,9 @@
     { file: "tipple-trial-level-4.html",       label: "Level 4",    href: "/Tipple-Trial-level-4.html" },
     { file: "tipple-trial-final-quiz.html",    label: "Final Review", href: "/Tipple-Trial-final-quiz.html" },
     { file: "community-steward-flagging.html", label: "Flagging and Welcoming", href: "/community-steward-flagging.html" },
-    { file: "#volunteer",                      label: "Become a Volunteer", href: "/game-portal.html#enroll" }
+    { file: "perfect-post.html",               label: "The Perfect Post", href: "/perfect-post.html" },
+    { file: "writing-for-the-town-crier.html", label: "Writing for The Town Crier", href: "/writing-for-the-town-crier.html" },
+    { file: "#volunteer",                      label: "Become a Volunteer", href: "/get-involved.html#enroll" }
   ];
   var FB_PAGE = "https://www.facebook.com/KHGNINC/";
 
@@ -71,14 +73,30 @@
     box.className = "kp-next"; box.id = "become-a-volunteer";
     box.innerHTML =
       '<h2>What\u2019s Next: Become a KHGN Volunteer</h2>' +
-      '<p>You\u2019ve walked the public training path. If you\u2019d like to help moderate a county group, welcome new members, or serve on a Trail Route, here\u2019s how to take the next step:</p>' +
+      '<p>You\u2019ve walked the public training path. If you\u2019d like to help moderate a county group, welcome new members, write for The Town Crier, or serve on a Trail Route, here\u2019s how to take the next step:</p>' +
       '<ol>' +
-      '<li><strong>Send a message</strong> to <a href="' + FB_PAGE + '" target="_blank" rel="noopener">KHGN\u2019s Facebook Page</a> letting us know you\u2019ve completed the Tipple Trial.</li>' +
+      '<li><strong>Tell us about yourself.</strong> Fill in the <a href="/volunteer-form.html">volunteer form</a> and send it to <a href="' + FB_PAGE + '" target="_blank" rel="noopener">KHGN on Facebook</a>.</li>' +
       '<li><strong>Talk with us.</strong> We\u2019ll schedule a short phone call to meet you and go over the role that fits you.</li>' +
       '<li><strong>Get approved.</strong> Once approved, you\u2019ll receive access to your Trail Route training by email.</li>' +
       '</ol>' +
-      '<p><a class="kp-btn" href="' + FB_PAGE + '" target="_blank" rel="noopener">Message KHGN on Facebook</a>' +
-      '<a class="kp-btn kp-ghost" href="/game-portal.html#enroll">See the Trail Routes</a></p>';
+      '<p><a class="kp-btn" href="/volunteer-form.html">Open the volunteer form</a>' +
+      '<a class="kp-btn kp-ghost" href="/get-involved.html#paths">See all the paths</a></p>';
+    return box;
+  }
+
+  function pathMap() {
+    var box = document.createElement("section");
+    box.className = "kp-next kp-map"; box.id = "where-your-trail-goes";
+    box.innerHTML =
+      '<h2>Where Your Trail Goes</h2>' +
+      '<ol>' +
+      '<li><strong>Free for everyone (you are here):</strong> the Tipple Trial, Flagging and Welcoming, The Perfect Post, and Writing for The Town Crier. No sign-up needed.</li>' +
+      '<li><strong>Enroll:</strong> tell us about yourself on the <a href="/volunteer-form.html">volunteer form</a>, have a short call with us, and get approved.</li>' +
+      '<li><strong>Go across, choose a Trail Route:</strong> Community Advisory, Moderating on Facebook, or Workforce Development, with more routes on the way. Every route is listed equally.</li>' +
+      '<li><strong>Go up, climb toward leadership:</strong> from Community Steward, up your route\u2019s steps, to the Base of the Mountain, and on to the Mountain Top: committee and Director training.</li>' +
+      '</ol>' +
+      '<p>Upper-level Trail Route training is for enrolled volunteers. Training does not guarantee any position.</p>' +
+      '<p><a class="kp-btn kp-ghost" href="/get-involved.html">See all the ways to volunteer</a></p>';
     return box;
   }
 
@@ -93,11 +111,10 @@
       var wrap = document.querySelector(".wrap") || document.body;
       wrap.insertBefore(m, wrap.firstChild);
     }
-    if (STEPS[idx].file === "community-steward-flagging.html") {
-      var foot = document.querySelector(".wrap footer") || document.querySelector("footer");
-      var n = nextSteps();
-      if (foot && foot.parentNode) { foot.parentNode.insertBefore(n, foot); } else { document.body.appendChild(n); }
-    }
+    var last = STEPS[idx].file === "writing-for-the-town-crier.html";
+    var box = last ? nextSteps() : pathMap();
+    var foot = document.querySelector(".footer-note") || document.querySelector(".wrap footer") || document.querySelector("footer") || document.querySelector(".wrap > p.small:last-of-type");
+    if (foot && foot.parentNode) { foot.parentNode.insertBefore(box, foot); } else { (document.querySelector(".wrap") || document.body).appendChild(box); }
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();

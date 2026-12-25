@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Get Involved: Volunteer and Board Recruitment | KHGN, Inc.</title>
-<meta name="description" content="Volunteer with Kentucky History and Genealogy Network, Inc. (KHGN, Inc.): free training, volunteer Trail Routes, and open seats on the Board of Directors.">
+<title>Volunteer &amp; Training: Volunteer, Learn and Grow | KHGN, Inc.</title>
+<meta name="description" content="Volunteer with Kentucky History and Genealogy Network, Inc. (KHGN, Inc.). Start with free training anyone can take, then enroll and choose your path.">
 <link rel="canonical" href="https://khgn-inc.org/get-involved.html">
-<meta property="og:title" content="Volunteer and Board Recruitment | KHGN, Inc.">
-<meta property="og:description" content="Free training, volunteer Trail Routes, and open seats on the KHGN, Inc. Board of Directors.">
+<meta property="og:title" content="Volunteer &amp; Training: Volunteer, Learn and Grow | KHGN, Inc.">
+<meta property="og:description" content="Start with free training anyone can take, then enroll and choose your path with KHGN, Inc.">
 <meta property="og:url" content="https://khgn-inc.org/get-involved.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rye&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--walnut:#2B211A;--walnut-deep:#1C140F;--parchment:#EDE0C8;--parchment-dim:#E0D0AC;--ink:#221A12;--brass:#B08D57;--brass-bright:#D4AF6A;--rust:#A63D2F;--rust-bright:#C2503F;--sage:#6B8A5C;--line:#4A392A;}
+:root{--walnut:#2B211A;--walnut-deep:#1C140F;--parchment:#EDE0C8;--parchment-dim:#E0D0AC;--ink:#221A12;--brass:#B08D57;--brass-bright:#D4AF6A;--rust:#A63D2F;--rust-bright:#C2503F;--line:#4A392A;}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Public Sans',Arial,sans-serif;font-size:18px;line-height:1.65;background:var(--walnut);color:var(--parchment);}
 .hero{background:radial-gradient(ellipse at 50% -10%,rgba(176,141,87,.18),transparent 60%),var(--walnut);border-bottom:1px solid var(--line);padding:50px 20px 40px;text-align:center;}
@@ -20,92 +20,134 @@ body{margin:0;font-family:'Public Sans',Arial,sans-serif;font-size:18px;line-hei
 .hero h1{font-family:'Rye',Georgia,serif;font-weight:400;font-size:clamp(30px,6vw,42px);line-height:1.2;margin:0 0 12px;color:var(--parchment);text-shadow:0 2px 0 var(--walnut-deep);}
 .hero p{max-width:720px;margin:0 auto;color:var(--parchment-dim);}
 .wrap{max-width:1000px;margin:0 auto;padding:36px 20px 50px;}
-section{background:var(--parchment);color:var(--ink);border-radius:12px;border-top:4px solid var(--brass);box-shadow:0 10px 30px rgba(0,0,0,.35);padding:26px;margin-bottom:28px;}
-section h2{font-family:'Rye',Georgia,serif;font-weight:400;font-size:28px;margin:0 0 10px;color:var(--ink);}
-section p{color:#4A3A28;margin:0 0 14px;}
-section a{color:var(--rust);font-weight:700;}
-.steps{list-style:none;margin:6px 0 18px;padding:0;counter-reset:s;display:grid;gap:12px;}
-.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 64px;background:rgba(0,0,0,.04);border-radius:10px;}
-.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--rust);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;}
-.steps b{display:block;color:var(--ink);font-size:19px;}
-.btns{display:flex;flex-wrap:wrap;gap:12px;}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:18px;}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:28px;}
+section,.door{background:var(--parchment);color:var(--ink);border-radius:12px;border-top:4px solid var(--brass);box-shadow:0 10px 30px rgba(0,0,0,.35);padding:26px;}
+.door.enrolled{border-top-color:var(--rust);}
+section{margin-bottom:28px;}
+section h2,.door h2{font-family:'Rye',Georgia,serif;font-weight:400;font-size:27px;margin:0 0 10px;color:var(--ink);}
+section p,.door p{color:#4A3A28;margin:0 0 14px;}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:18px;margin:4px 10px 4px 0;}
 .btn-rust{background:var(--rust);color:#fff !important;}
 .btn-rust:hover{background:var(--rust-bright);}
 .btn-gold{background:var(--brass-bright);color:#1C140F !important;}
 .btn-gold:hover{background:#E0BE7E;}
 .btn-ghost{border:2px solid var(--rust);color:var(--rust) !important;}
 .btn-ghost:hover{background:var(--rust);color:#fff !important;}
-.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:8px 0 0;}
+.small{font-size:15.5px;color:#5E5242 !important;}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
 .route{background:#fff;border:1px solid #D8C7A3;border-radius:10px;padding:18px;}
 .route h3{font-family:'Rye',Georgia,serif;font-weight:400;font-size:21px;margin:0 0 6px;color:var(--ink);}
 .route p{font-size:16.5px;margin:0 0 10px;}
-.path{font-size:15px;color:#5E5242;border-top:1px solid #E5D7BB;padding-top:8px;}
-.path b{color:var(--ink);}
+.route ol{margin:0;padding-left:22px;font-size:16px;color:#4A3A28;}
+.route li{margin-bottom:3px;}
 .note{font-size:15.5px;color:var(--parchment-dim);text-align:center;margin:8px 0 0;}
 a:focus-visible{outline:3px solid var(--brass-bright);outline-offset:2px;}
 </style>
+<style>
+.steps-num{counter-reset:s;list-style:none;padding:0;margin:10px 0 0}
+.steps-num>li{counter-increment:s;position:relative;padding:0 0 14px 52px;font-size:18px}
+.steps-num>li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--rust);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:14px}
+.card{display:block;background:#fff8ea;border:2px solid #d8c39a;border-radius:12px;padding:18px;text-decoration:none;color:var(--ink)}
+a.card:hover{border-color:var(--rust)}
+a.card:focus-visible{outline:4px solid var(--rust);outline-offset:3px}
+.card .ct{display:block;font:800 20px 'Public Sans',Arial,sans-serif;color:var(--rust)}
+.card .cd{display:block;font-size:17px;margin:6px 0 8px;line-height:1.5}
+.card .cg{display:block;font-weight:800;font-size:16px;color:var(--ink)}
+.card .tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#2E7D32;color:#fff;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:12px}
+.path{background:#fff8ea;border:2px solid #d8c39a;border-radius:12px;padding:18px}
+.path h3{font-family:'Rye',Georgia,serif;font-weight:400;font-size:23px;margin:0 0 6px;color:var(--ink)}
+.route{margin:12px 0 0}
+.route b{display:block;font-size:18px}
+.route span{font-size:16.5px}
+.climb{list-style:none;padding:0;margin:10px 0 0}
+.climb li{padding:8px 0 8px 34px;position:relative;font-size:17px}
+.climb li::before{content:"\25B2";position:absolute;left:4px;top:8px;color:var(--rust)}
+.lead{font-size:20px}
+.gate{border-top-color:var(--rust)}
+</style>
 </head>
-<body class="page-recruiting">
+<body class="page-training">
 <div id="khgn-nav"></div>
 <script src="/khgn-nav.js"></script>
 
 <div class="hero">
-  <p class="eyebrow">Volunteer and Board Recruitment</p>
-  <h1>Volunteer with KHGN, Inc.</h1>
-  <p>Help Kentuckians discover their family history. Every volunteer role begins with free training, and every route grows at your own pace.</p>
+  <p class="eyebrow">Volunteer &amp; Training</p>
+  <h1>Volunteer, Learn and Grow</h1>
+  <p>Help Kentuckians discover their family history. It starts with free training that anyone can take, with no sign-up. When you are ready, enroll as a volunteer and choose where you want to go.</p>
+  <p style="margin-top:18px"><a class="btn btn-gold" href="/tipple-trial.html">Start the Tipple Trial</a><a class="btn btn-ghost" href="#enrolled" style="color:var(--parchment);border-color:var(--brass-bright)">Already enrolled?</a></p>
 </div>
 
 <div class="wrap">
 
-<section>
-  <h2>How to Become a Volunteer</h2>
-  <ol class="steps">
-    <li><b>Complete the Tipple Trial</b>Our free core training covers privacy, copyright, record release dates, and conflicts of interest. Take it at your own pace, in as many sittings as you like.</li>
-    <li><b>Send us a message</b>Message <a href="https://www.facebook.com/KHGNINC/" target="_blank" rel="noopener">KHGN&rsquo;s Facebook Page</a> letting us know you&rsquo;ve completed the Tipple Trial, and which kind of role interests you.</li>
-    <li><b>Talk with us</b>We&rsquo;ll schedule a short phone call to meet you and go over the role that fits you best.</li>
-    <li><b>Get approved and start your route</b>Once approved, you&rsquo;ll receive access to your Trail Route training by email.</li>
+<section id="start">
+  <h2>Step 1: Start here, free and open to everyone</h2>
+  <p class="lead">These lessons teach the basics every KHGN volunteer, and every good group member, uses. Take them in any order, at your own pace, on your phone or computer. No account is needed.</p>
+  <div class="cards">
+    <a class="card" href="/tipple-trial.html"><span class="tag">Begin here</span><span class="ct">The Tipple Trial</span><span class="cd">KHGN&rsquo;s core training: privacy, copyright, record release dates, and conflicts of interest, through real-life scenarios.</span><span class="cg">Start the Tipple Trial &rarr;</span></a>
+    <a class="card" href="/perfect-post.html"><span class="tag">New</span><span class="ct">The Perfect Post</span><span class="cd">How to share a find on Facebook so people notice it, reply to it, and can check it for themselves.</span><span class="cg">Learn the Perfect Post &rarr;</span></a>
+    <a class="card" href="/writing-for-the-town-crier.html"><span class="tag">New</span><span class="ct">Writing for The Town Crier</span><span class="cd">How to clip a story from an old newspaper at the Library of Congress, transcribe it, and send it in for your county&rsquo;s Town Crier.</span><span class="cg">Learn to write for The Town Crier &rarr;</span></a>
+    <a class="card" href="/community-steward-flagging.html"><span class="ct">Flagging and Welcoming</span><span class="cd">Spot posts that break the rules, flag them the right way, and help new members feel at home.</span><span class="cg">Start Flagging and Welcoming &rarr;</span></a>
+    <a class="card" href="/proving-your-claim.html"><span class="ct">Proving Your Claim</span><span class="cd">Weigh evidence carefully, testing each record the way the land office checked every claim.</span><span class="cg">Learn to prove a claim &rarr;</span></a>
+  </div>
+</section>
+
+<section id="enroll">
+  <h2>Step 2: Enroll as a volunteer</h2>
+  <p>Finished the Tipple Trial? Here is how to join KHGN&rsquo;s volunteers.</p>
+  <ol class="steps-num">
+    <li><strong>Tell us about yourself.</strong> Fill in the <a href="/volunteer-form.html">volunteer form</a>, then send your answers to KHGN by Facebook Messenger. Tell us which path interests you and any experience you already have.</li>
+    <li><strong>Talk with us.</strong> We&rsquo;ll schedule a short phone call to meet you and go over the role that fits you best.</li>
+    <li><strong>Get approved.</strong> Once approved, you&rsquo;ll receive access to your Trail Route training by email.</li>
   </ol>
-  <div class="btns">
-    <a class="btn btn-gold" href="/tipple-trial.html">Start the Tipple Trial</a>
-    <a class="btn btn-rust" href="https://www.facebook.com/KHGNINC/" target="_blank" rel="noopener">Message KHGN on Facebook</a>
-  </div>
+  <p><a class="btn btn-rust" href="/volunteer-form.html">Open the volunteer form</a><a class="btn btn-ghost" href="https://www.facebook.com/KHGNINC/" target="_blank" rel="noopener">Message KHGN on Facebook</a></p>
 </section>
 
-<section>
-  <h2>Volunteer Trail Routes</h2>
-  <p>Each route is a series of steps you climb as your experience grows. Start at the first step, and move up when you&rsquo;re ready.</p>
-  <div class="routes">
-    <div class="route">
-      <h3>Moderating on Facebook</h3>
-      <p>Help keep KHGN&rsquo;s county and statewide groups welcoming, accurate, and on topic.</p>
-      <p class="path"><b>Route:</b> Contributing Steward &rarr; Moderator &rarr; County Administrator &rarr; District Administrator &rarr; Regional Administrator</p>
-      <p class="path">District Administrators support a small group of County Administrators, carrying their questions and reports up to the Board and committees, and bringing guidance back down, so no one carries too much alone.</p>
+<section id="paths">
+  <h2>Step 3: Choose your path</h2>
+  <p>After enrolling, every volunteer starts as a Community Steward. From there, you can go across to a Trail Route, and up toward leadership, at your own pace.</p>
+  <div class="paths">
+    <div class="path">
+      <h3>Go across: choose a Trail Route</h3>
+      <p>Each Trail Route belongs to one of KHGN&rsquo;s subcommittees. Pick the one that fits you. Every route is listed equally.</p>
+      <div class="route"><b>Community Advisory</b><span>Carry the public&rsquo;s voice to KHGN&rsquo;s leadership, and close the loop. Community Steward &rarr; Contributing Steward &rarr; Regional Advisor</span></div>
+      <div class="route"><b>Moderating on Facebook</b><span>Keep KHGN&rsquo;s groups welcoming, accurate, and on topic. Community Steward &rarr; Contributing Steward &rarr; Moderator &rarr; County Administrator &rarr; District Administrator &rarr; Regional Administrator</span></div>
+      <div class="route"><b>Workforce Development</b><span>Welcome new volunteers, guide them through training, and help them find the right route. Community Steward &rarr; Trail Greeter &rarr; Trail Guide &rarr; Pathfinder &rarr; Trailblazer &rarr; Trailkeeper</span></div>
+      <p style="margin-top:12px"><em>More Trail Routes are on the way.</em></p>
     </div>
-    <div class="route">
-      <h3>Workforce Development</h3>
-      <p>Welcome new volunteers, guide them through training, and help them find the right route.</p>
-      <p class="path"><b>Route:</b> Trail Greeter &rarr; Trail Guide &rarr; Pathfinder &rarr; Trailblazer &rarr; Trailkeeper</p>
-    </div>
-    <div class="route">
-      <h3>Community Advisory</h3>
-      <p>Be the public&rsquo;s voice inside KHGN, sharing what&rsquo;s working and what could be better.</p>
-      <p class="path"><b>Route:</b> Regional Advisor</p>
+    <div class="path">
+      <h3>Go up: climb toward leadership</h3>
+      <p>Like the families who set out for Kentucky, every volunteer&rsquo;s journey has stages.</p>
+      <ul class="climb">
+        <li><strong>The Trailhead:</strong> the free training above, open to everyone.</li>
+        <li><strong>Joining the Caravan:</strong> the Tipple Trial, the essentials every traveler needs.</li>
+        <li><strong>Trail Routes:</strong> your chosen route, one level at a time, for enrolled volunteers.</li>
+        <li><strong>The Base of the Mountain:</strong> your route complete, with experience and trust earned along the way.</li>
+        <li><strong>The Mountain Top:</strong> committee and Director training.</li>
+      </ul>
+      <p style="margin-top:12px"><a href="/game-portal.html#the-climb">See the whole journey at the Trailhead &rarr;</a></p>
     </div>
   </div>
-  <p style="margin-top:16px"><a class="btn btn-ghost" href="/game-portal.html#enroll">See the Trail Routes at the Trailhead</a></p>
+  <p class="small" style="margin-top:16px">Volunteer roles only: the journey leads to greater responsibility within KHGN&rsquo;s volunteer network, never paid work. Training does not guarantee any position.</p>
 </section>
 
-<section>
+<section id="enrolled" class="gate">
+  <h2>Already enrolled?</h2>
+  <p>Go to Training Home, KHGN&rsquo;s private training area for enrolled volunteers. Trail Route training is behind this gate.</p>
+  <p><a class="btn btn-rust" href="https://training.khgn-inc.org/">Go to Training Home</a></p>
+  <p class="small">You&rsquo;ll be asked to sign in with the email address KHGN approved for you. A one-time code will be sent to that address. Your training progress is saved on the device you use.</p>
+</section>
+
+<section id="board">
   <h2>Serve on the Board of Directors</h2>
   <p>KHGN, Inc. has open seats on its Board of Directors. Directors help guide the organization&rsquo;s work through committees such as Communication, Secretary, Finance, and Grant and Fundraising. Directors serve two-year terms, with elections held every year for half of the seats, so the Board grows steadily.</p>
   <p>If you&rsquo;d like to learn about serving as a Director, send us a message and we&rsquo;ll be glad to talk with you.</p>
-  <div class="btns">
-    <a class="btn btn-rust" href="https://www.facebook.com/KHGNINC/" target="_blank" rel="noopener">Ask about Board service</a>
-  </div>
+  <p><a class="btn btn-ghost" href="https://www.facebook.com/KHGNINC/" target="_blank" rel="noopener">Ask about Board service</a></p>
 </section>
 
-<p class="note">KHGN, Inc. is the filed assumed name of Kentucky History and Genealogy Network, Inc., a 501(c)(3) nonprofit. Trailhead Training is unaccredited volunteer education. This page does not collect any personal information.</p>
+<p class="small" style="color:var(--parchment-dim)">KHGN, Inc. is the filed assumed name of Kentucky History and Genealogy Network, Inc., a 501(c)(3) nonprofit. Trailhead Training is unaccredited volunteer education. This page does not collect any personal information.</p>
+
 </div>
 </body>
 </html>
