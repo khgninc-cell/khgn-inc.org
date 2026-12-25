@@ -61,6 +61,24 @@
    Obituaries join an issue when their source names one of the papers
    in news.txt; otherwise they show with the other newspapers.
    ================================================================== */
+/* ==================================================================
+   KHGN, Inc. — Forwarder: The Town Crier moved to its own page
+   ------------------------------------------------------------------
+   Old links to a hub's Town Crier (#issue=..., #town-crier, #tc-...,
+   #cat=...) open the same place on counties/<county>/town-crier.html.
+   ================================================================== */
+(function () {
+  var m = location.pathname.match(/^\/counties\/([a-z0-9-]+)\/(index\.html)?$/i);
+  if (!m) { return; }
+  function go() {
+    if (/^#(issue=|town-crier|tc-|cat=)/i.test(location.hash)) {
+      location.replace("/counties/" + m[1].toLowerCase() + "/town-crier.html" + location.hash);
+    }
+  }
+  go();
+  window.addEventListener("hashchange", go);
+})();
+
 (function () {
   "use strict";
   var SEARCH_MIN = 3;
@@ -422,6 +440,10 @@
     }
 
     /* place The Town Crier after the County Hub content, before the closing note */
+    /* The Town Crier now has its own page (town-crier.html). The hub keeps
+       it hidden, only for its data (the menus and the ticker use it). */
+    window.KHGN_TC_ITEMS = arts.length + obits.length;
+    wrap.hidden = true;
     var note = document.querySelector("body > .small-note");
     if (note) { note.parentNode.insertBefore(wrap, note); } else { document.body.appendChild(wrap); }
 
@@ -1355,14 +1377,13 @@
       if (s && !stash.contains(s) && !panel.contains(s)) { stash.appendChild(s); }
     });
     var crier = document.getElementById("town-crier");
-    if (crier && !crierPlaced) {
+    if (crier && !crier.hidden && !crierPlaced) {
       crierPlaced = true;
       var m = crier.querySelector(".tc-mast"), b = crier.querySelector(".tc-break"), n = crier.querySelector(".tc-notice");
       if (m) { m.parentNode.removeChild(m); }
       if (b) { b.parentNode.removeChild(b); }
       if (n && n.parentNode) { n.parentNode.hidden = true; }
-      frontSub.textContent = "News from " + countyName() + "\u2019s old newspapers, transcribed by KHGN volunteers from items at least 100 years old.";
-      bar.parentNode.insertBefore(crier, bar.nextSibling);
+            bar.parentNode.insertBefore(crier, bar.nextSibling);
     }
     if (!hashDone && /^#(about|photos)$/.test(location.hash)) {
       var want = location.hash.slice(1), ws = document.getElementById(want);
@@ -1371,10 +1392,10 @@
   }
   function buildFront() {
     front = document.createElement("div"); front.className = "kc-front"; front.id = "kc-front";
-    var h = document.createElement("h2"); h.textContent = "The Town Crier"; front.appendChild(h);
-    var hear = document.createElement("p"); hear.className = "kc-hear"; hear.textContent = "Hear ye, hear ye! Read all about it!"; front.appendChild(hear);
+    var h = document.createElement("h2"); h.textContent = "Search " + countyName() + " Records"; front.appendChild(h);
+    var hear = document.createElement("p"); hear.className = "kc-hear"; hear.textContent = "Where to look, and how to use what you find."; front.appendChild(hear);
     frontSub = document.createElement("p"); frontSub.className = "kc-fsub";
-    frontSub.textContent = "Stories from " + countyName() + "\u2019s old newspapers are on the way. Until then, use the menus below to read the old papers at the Library of Congress.";
+    frontSub.textContent = "Use the menus below for records, research guides, maps, and the old newspapers at the Library of Congress. For stories transcribed from the old papers, read The Town Crier.";
     front.appendChild(frontSub);
     warn = document.createElement("p"); warn.className = "kc-warn";
     var wb = document.createElement("b"); wb.textContent = "Newspapers are leads, not proof. "; warn.appendChild(wb);
@@ -1411,13 +1432,13 @@
     addLink("/search.html" + (hubSlug ? "?county=" + encodeURIComponent(hubSlug) : ""), "Search Records", "kc-search").setAttribute("aria-label", "Search Records: search every county's clippings, obituaries and photographs");
 
     var cats = CATS.filter(function (id) { return has[id]; });
-    var tcCats = (has["town-crier"] && window.KHGN_SHOW_CATEGORY && window.KHGN_CATEGORIES) ? window.KHGN_CATEGORIES : [];
+    var tcCats = window.KHGN_CATEGORIES || [];
     if (cats.length || tcCats.length) {
       addDrop("Categories", "", function (m) {
         if (has.photos) { menuLink(m, "#photos", has.photos); }
         if (tcCats.length) {
           tcCats.forEach(function (c) {
-            menuButton(m, c.name + " (" + c.count + ")", function () { closeDrop(); window.KHGN_SHOW_CATEGORY(c.name); });
+            menuLink(m, "town-crier.html#cat=" + encodeURIComponent(c.name), c.name + " (" + c.count + ")");
           });
         } else {
           ["tc-feuds", "tc-obituaries"].forEach(function (id) { if (has[id]) { menuLink(m, "#" + id, has[id]); } });
@@ -1427,7 +1448,7 @@
     }
 
     var crier = addDrop("The Town Crier", "kc-tc", function (m) {
-      if (has["town-crier"]) { menuLink(m, "#town-crier", "The Town Crier"); }
+      menuLink(m, "town-crier.html", "Read The Town Crier");
       /* Read a Newspaper: the county's list of papers if it has one,
          otherwise the Library of Congress calendar of every issue */
       if (papers && papers.length) {
@@ -1456,13 +1477,11 @@
       if (!cal) { cal = []; }
       (guides || []).forEach(function (g, gi) { if (!guided[gi] && !(papers && papers.length)) { guided[gi] = 1; guideBtn(guides.length === 1 && !cal.length ? "Read a Newspaper" : "Guide: " + g.paper, gi); } });
       if (cal.length || Object.keys(guided).length || (papers && papers.length)) { /* done */ }
-      else if (document.getElementById("tc-read")) {
-        menuLink(m, "#tc-read", "Read a Newspaper");
+      else if ((window.KHGN_ISSUES || []).length) {
+        menuLink(m, "town-crier.html#tc-read", "Read a Newspaper");
       }
-      if (document.getElementById("tc-find")) {
-        menuLink(m, "#tc-searchbox", "Search for a Name").addEventListener("click", function () {
-          setTimeout(function () { var f = document.getElementById("tc-find"); if (f) { f.focus({ preventScroll: true }); } }, 400);
-        });
+      if ((window.KHGN_TC_ITEMS || 0) >= 3) {
+        menuLink(m, "town-crier.html#tc-searchbox", "Search for a Name");
       }
       menuButton(m, "Search the Newspapers", function () { openPanel("newssearch", crier); }).setAttribute("aria-label", "Search the Newspapers: search old newspapers at the Library of Congress");
       (maps || []).forEach(function (g, mi) {

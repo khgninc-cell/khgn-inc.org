@@ -546,6 +546,8 @@
     function fromHash(scroll) {
       var m = location.hash.match(/^#issue=([a-z0-9-]+)$/i);
       if (m) { selectIssue(m[1].toLowerCase(), scroll); return true; }
+      var mc = location.hash.match(/^#cat=(.+)$/i);
+      if (mc) { var cn = decodeURIComponent(mc[1]); setTimeout(function () { showCategory(cn, true); }, 50); return true; }
       return false;
     }
     if (!fromHash(true) && location.hash && /^#(town-crier|tc-)/.test(location.hash)) {
