@@ -24,6 +24,7 @@
     { label: "Home",                  href: "/index.html",           match: ["", "index.html"] },
     { label: "Search Records",        href: "/search.html",          match: ["search.html"] },
     { label: "County Hubs",           href: "/socialmedia.html",     match: ["socialmedia.html", "counties"] },
+    { label: "The Town Crier",        href: "/town-crier.html",      match: ["town-crier.html"] },
     { label: "Community",             href: "/counties/kentucky/community.html", match: [] },
     { label: "Volunteer & Training",  href: "/get-involved.html",    match: ["get-involved.html", "recruiting.html", "training.html", "game-portal.html", "perfect-post.html", "writing-for-the-town-crier.html", "volunteer-form.html", "tipple-trial.html", "tipple-trial-level-2.html", "tipple-trial-level-3.html", "tipple-trial-level-4.html", "tipple-trial-final-quiz.html", "community-steward-flagging.html", "proving-your-claim.html"] },
     { label: "Donation Portal",       href: "/donation-portal.html", match: ["donation-portal.html"] }

@@ -29,7 +29,8 @@
       ".kch-d{display:block;font-size:18px;margin:6px 0 8px;line-height:1.45}" +
       ".kch-g{display:block;font-weight:700;font-size:17px;color:#D4AF6A}";
     document.head.appendChild(css);
-    var h = document.createElement("h2"); h.textContent = "Start with your county"; box.appendChild(h);
+    var mode = box.getAttribute("data-mode") || "";
+    var h = document.createElement("h2"); h.textContent = mode === "crier" ? "Find your county\u2019s edition" : "Start with your county"; box.appendChild(h);
     var lab = document.createElement("label"); lab.htmlFor = "kch-county"; lab.textContent = "1. Type your county\u2019s name"; box.appendChild(lab);
     var inp = document.createElement("input"); inp.type = "text"; inp.id = "kch-county"; inp.autocomplete = "off"; inp.spellcheck = false;
     inp.placeholder = "For example: Knox"; inp.setAttribute("role", "combobox"); inp.setAttribute("aria-autocomplete", "list");
@@ -37,7 +38,7 @@
     box.appendChild(inp);
     var list = document.createElement("ul"); list.id = "kch-list"; list.className = "kch-list"; list.setAttribute("role", "listbox"); list.setAttribute("aria-label", "Matching counties"); list.hidden = true; box.appendChild(list);
     var status = document.createElement("p"); status.className = "kch-status"; status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite"); box.appendChild(status);
-    if (!/socialmedia\.html$/i.test(location.pathname)) {
+    if (!mode && !/socialmedia\.html$/i.test(location.pathname)) {
       var browse = document.createElement("p"); browse.style.cssText = "margin:12px 0 0;font-size:18px";
       var ba = document.createElement("a"); ba.href = "/socialmedia.html#statewide"; ba.textContent = "Or browse all 120 counties";
       ba.style.cssText = "color:#D4AF6A;font-weight:700"; browse.appendChild(ba); box.appendChild(browse);
@@ -50,6 +51,7 @@
       ["The Town Crier", "Read the stories", "Stories transcribed by KHGN volunteers from the county's old newspapers.", "town-crier.html"],
       ["Community", "Join the conversation", "The Homestead (county group), the General Store (district group), and the Courthouse (KHGN's statewide groups) on Facebook.", "community.html"]
     ];
+    if (mode === "crier") { paths = [["The Town Crier", "Read the edition", "Stories transcribed by KHGN volunteers from the county's old newspapers, with a link to every original page.", "town-crier.html"]]; }
     var links = paths.map(function (p) {
       var a = document.createElement("a"); a.className = "kch-path";
       var t = document.createElement("span"); t.className = "kch-t"; t.textContent = p[0];
@@ -62,7 +64,7 @@
     function norm(t) { return t.toLowerCase().replace(/\s*\(statewide\)|\s+county\b.*$/g, "").replace(/[^a-z]/g, ""); }
     function choose(c, focusFirst) {
       inp.value = c[1]; closeList();
-      lab2.textContent = "2. Choose where to go in " + c[1].replace(" (statewide)", "");
+      lab2.textContent = mode === "crier" ? "2. Open the " + c[1].replace(" (statewide)", " Statewide") + " Edition" : "2. Choose where to go in " + c[1].replace(" (statewide)", "");
       links.forEach(function (l) { l.a.href = "/counties/" + c[0] + "/" + l.file; l.g.textContent = l.verb + " \u2192"; });
       step2.hidden = false; status.textContent = "";
       try { localStorage.setItem(KEY, c[0]); } catch (e) {}
