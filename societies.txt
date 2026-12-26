@@ -1,0 +1,10 @@
+# KHGN, Inc. — Local historical and genealogical societies, by county
+# ---------------------------------------------------------------
+# One society per line:   County | Society name | Website (optional) | Note (optional)
+# Example (remove the # to use a line):
+# Knox | Knox County Historical Society | https://example.org | Meets monthly in Barbourville.
+#
+# Rules: list a society only after it has confirmed it is active and
+# agrees to be listed. Never list a society that has closed.
+# KHGN, Inc. is independent of, and not affiliated with, any society.
+# Lines starting with # are notes and are not shown on the hubs.
