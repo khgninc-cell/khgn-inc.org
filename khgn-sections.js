@@ -43,6 +43,25 @@
       if (t[2]) { a.setAttribute("aria-current", "page"); }
       li.appendChild(a); ul.appendChild(li);
     });
+    /* Research Guides: on the Town Crier pages, one click to each hub guide */
+    var gp = null, gb = null;
+    if (here === "crier") {
+      var gli = document.createElement("li"); gb = document.createElement("button");
+      gb.type = "button"; gb.textContent = "Research Guides \u25BE";
+      gb.setAttribute("aria-expanded", "false"); gb.setAttribute("aria-controls", "khgn-guides");
+      gli.appendChild(gb); ul.appendChild(gli);
+      gp = document.createElement("div"); gp.id = "khgn-guides"; gp.className = "khgn-train"; gp.hidden = true;
+      var sw = slug === "kentucky", nm = sw ? "Kentucky" : (b.getAttribute("data-county-ticker") || "");
+      var G = [["papers", nm + " Newspapers at the Library of Congress"], ["newssearch", "Search the Newspapers"], ["locphotos", "Photos at the Library of Congress"], ["milland", "Military Land Grants"]];
+      var S = [["courts", "Kentucky Court Cases"], ["kymaps", "Kentucky Maps"], ["congress", "Records of Congress"], ["civilwar", "Civil War Soldier Photos"], ["uss", "Battleship USS Kentucky"]];
+      var html = '<h2>Research Guides</h2><p>Free guides that open on the ' + (sw ? "Statewide" : nm) + ' Hub.</p>';
+      G.forEach(function (g) { html += '<a class="ghost" href="' + base + '#' + g[0] + '">' + g[1] + '</a>'; });
+      html += '<p style="margin-top:12px">Statewide guides:</p>';
+      S.forEach(function (g) { html += '<a class="ghost" href="/counties/kentucky/#' + g[0] + '">' + g[1] + '</a>'; });
+      html += '<p style="margin-top:12px"><a href="' + base + '#help">Research Help</a></p>';
+      gp.innerHTML = html;
+      nav.appendChild(gp);
+    }
     /* Volunteer & Training: a dropdown that says what the training is at first glance */
     var tli = document.createElement("li"), tb = document.createElement("button");
     tb.type = "button"; tb.textContent = "Volunteer & Training \u25BE";
@@ -54,10 +73,16 @@
       '<p>Then learn <strong>The Perfect Post</strong> and <strong>Writing for The Town Crier</strong>, and enroll as a volunteer when you are ready to choose your path.</p>' +
       '<a href="/tipple-trial.html">Start the Tipple Trial</a><a class="ghost" href="/get-involved.html">See all the ways to volunteer</a>';
     nav.appendChild(tp);
-    function setOpen(o) { tp.hidden = !o; tb.setAttribute("aria-expanded", o ? "true" : "false"); }
+    function setOpen(o) { tp.hidden = !o; tb.setAttribute("aria-expanded", o ? "true" : "false"); if (o && gp) { setG(false); } }
+    function setG(o) { if (!gp) { return; } gp.hidden = !o; gb.setAttribute("aria-expanded", o ? "true" : "false"); if (o) { setOpen(false); } }
     tb.addEventListener("click", function () { setOpen(tp.hidden); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !tp.hidden) { setOpen(false); tb.focus(); } });
-    document.addEventListener("click", function (e) { if (!tp.hidden && !nav.contains(e.target)) { setOpen(false); } });
+    if (gb) { gb.addEventListener("click", function () { setG(gp.hidden); }); }
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") { return; }
+      if (!tp.hidden) { setOpen(false); tb.focus(); }
+      if (gp && !gp.hidden) { setG(false); gb.focus(); }
+    });
+    document.addEventListener("click", function (e) { if (!nav.contains(e.target)) { setOpen(false); setG(false); } });
     var after = here === "crier" ? document.querySelector(".tc-masthead") : null;
     after = after || document.querySelector("p.legal") || document.querySelector("h1");
     if (after) { after.parentNode.insertBefore(nav, after.nextSibling); }
