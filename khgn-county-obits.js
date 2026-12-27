@@ -807,10 +807,10 @@
       ".kc-panel .kc-gnote{font-size:15px;color:#C9B994}",
       ".kc-panel ul.kc-years{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}",
       ".kc-panel ul.kc-years li{margin:0}",
-      ".kc-panel ul.kc-years a{display:block;text-align:center;padding:12px 6px;border:2px solid #D4AF6A;border-radius:10px;text-decoration:none;font-size:19px}",
+      ".kc-panel ul.kc-years a{display:block;text-align:center;white-space:normal;overflow-wrap:anywhere;padding:12px 6px;border:2px solid #D4AF6A;border-radius:10px;text-decoration:none;font-size:19px}",
       ".kc-panel ul.kc-years a:hover{background:#3A2C20}",
-      ".kc-panel ul.kc-years.kc-one{grid-template-columns:minmax(0,max-content)}",
-      ".kc-panel ul.kc-years.kc-one a{padding:12px 20px}",
+      ".kc-panel ul.kc-years.kc-one{grid-template-columns:minmax(0,max-content);max-width:100%}",
+      ".kc-panel ul.kc-years.kc-one a{padding:12px 20px;white-space:normal}",
       ".kc-panel .kc-pick{border-left:4px solid #D4AF6A;background:#1C140F;padding:8px 14px;margin:0 0 12px}",
       ".kc-panel .kc-pick p{margin:4px 0}",
       ".kc-panel ol{margin:0 0 10px;padding-left:24px}",
@@ -1216,7 +1216,7 @@
     if (!researchWait) {
       researchWait = [];
       var s = document.createElement("script");
-      s.src = "/research.js?v=20261227c";
+      s.src = "/research.js?v=20261227d";
       s.onload = function () {
         var w = researchWait; researchWait = null;
         if (window.KHGN_RESEARCH) { window.KHGN_RESEARCH.init(researchCtx()); }

@@ -547,9 +547,9 @@
     add("p", "", "These maps show more than roads. They mark churches, schools, and cemeteries along roads that have since been moved, closed, or forgotten. That makes them a strong aid for finding an old family cemetery.");
     var holder = add("div");
     if (statewide) {
-      add("p", "kc-gnote", "Each county hub lists that county's own maps by year. Choose a county from the County Hubs to see them.", holder);
+      add("p", "kc-gnote", "Each county hub lists that county's own maps by year. Choose a county from the County Hubs to see them. Below are the Kentucky road maps of 1929 and 1939.", holder);
       var sl = add("ul", "kc-years", "", holder);
-      [["1929KYF", "Kentucky road map, 1929 (front)"], ["1929KYB", "Kentucky road map, 1929 (back)"], ["1939KYF", "Kentucky road map, 1939 (front)"], ["1939KYB", "Kentucky road map, 1939 (back)"]].forEach(function (m) { var li = document.createElement("li"); sl.appendChild(li); link(li, BASE + m[0] + ".pdf", m[1], "the Transportation Cabinet's site"); });
+      [["1929KYF", "1929 front"], ["1929KYB", "1929 back"], ["1939KYF", "1939 front"], ["1939KYB", "1939 back"]].forEach(function (m) { var li = document.createElement("li"); sl.appendChild(li); link(li, BASE + m[0] + ".pdf", m[1], "the Transportation Cabinet's site"); });
     } else {
       add("p", "kc-hint", "Loading the " + cname + " County maps\u2026", holder);
       fetch("/road-maps.txt").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
@@ -562,7 +562,7 @@
         });
         if (!rows.length) { add("p", "kc-hint", "We couldn't find maps for " + cname + " County. Try the Cabinet's Historical Maps page below.", holder); return; }
         rows.sort(function (a, b) { return a.year - b.year || (a.file < b.file ? -1 : 1); });
-        add("p", "", cname + " County maps, oldest first. Each opens the map at the Transportation Cabinet's site. They are large files, so give them a moment to open.", holder);
+        add("p", "", cname + " County maps by year, oldest first. Each opens the map at the Transportation Cabinet's site. They are large files, so give them a moment to open.", holder);
         var ul = add("ul", "kc-years", "", holder);
         rows.forEach(function (r) {
           var lbl = r.year, part = r.file.match(/\((\d)of\d\)/), rev = r.file.match(/Rev\.([\d\-]+)/);
@@ -570,7 +570,8 @@
           if (r.side === "Front" || r.side === "Back") { lbl += " (" + r.side.toLowerCase() + ")"; }
           if (rev) { lbl += " (revised " + rev[1].replace("-", "\u2013") + ")"; }
           var li = document.createElement("li"); ul.appendChild(li);
-          link(li, BASE + encodeURIComponent(r.file) + ".pdf", cname + " County, " + lbl, "the Transportation Cabinet's site");
+          var a = link(li, BASE + encodeURIComponent(r.file) + ".pdf", lbl, "the Transportation Cabinet's site");
+          a.setAttribute("aria-label", cname + " County map, " + lbl + " (opens the Transportation Cabinet's site in a new tab)");
         });
         if (Number(rows[0].year) > 1949) { add("p", "kc-gnote", "The Cabinet's list has no 1930s or 1940s map for " + cname + " County. The Kentucky State Archives, below, may have one.", holder); }
       }).catch(function () { holder.textContent = ""; add("p", "kc-hint", "The map list didn't load. Please try again in a moment.", holder); });
