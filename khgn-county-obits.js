@@ -1216,7 +1216,7 @@
     if (!researchWait) {
       researchWait = [];
       var s = document.createElement("script");
-      s.src = "/research.js";
+      s.src = "/research.js?v=20261227";
       s.onload = function () {
         var w = researchWait; researchWait = null;
         if (window.KHGN_RESEARCH) { window.KHGN_RESEARCH.init(researchCtx()); }
