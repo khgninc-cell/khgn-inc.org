@@ -991,7 +991,7 @@
     var c = document.createElement("button"); c.type = "button"; c.className = "kc-close"; c.textContent = "Close";
     c.addEventListener("click", function () { closePanel(); if (opener) { opener.focus(); } });
     panel.appendChild(c);
-    panel.setAttribute("aria-label", kind === "glance" ? countyName() + " at a Glance" : kind === "photos" ? "Photographs" : kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "uss" ? "Battleship USS Kentucky" : kind === "courts" ? "Kentucky Court Cases" : kind === "milland" ? "Military Land Grants" : kind === "freedmen" ? "Freedmen's Bureau Records" : kind === "nara" ? "The National Archives" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : kind === "training" ? "KHGN Training: the Tipple Trial" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
+    panel.setAttribute("aria-label", kind === "glance" ? countyName() + " at a Glance" : kind === "photos" ? "Photographs" : kind === "help" ? "Research Help" : kind === "papers" ? (papersTitle || "Newspapers") : kind === "locphotos" ? "Photos at the Library of Congress" : kind === "newssearch" ? "Search the Newspapers at the Library of Congress" : kind === "civilwar" ? "Civil War Soldier Photos" : kind === "uss" ? "Battleship USS Kentucky" : kind === "courts" ? "Kentucky Court Cases" : kind === "milland" ? "Military Land Grants" : kind === "freedmen" ? "Freedmen's Bureau Records" : kind === "nara" ? "The National Archives" : kind === "roadmaps" ? "Old County Road Maps" : kind === "congress" ? "Kentucky in the Records of Congress" : kind === "kymaps" ? "Kentucky Maps at the Library of Congress" : kind === "training" ? "KHGN Training: the Tipple Trial" : gm ? (guides[Number(gm[1])].paper + " reading guide") : mm ? (maps[Number(mm[1])].paper + " town map guide") : "About KHGN, Inc.");
     if (helpBtn) { helpBtn.setAttribute("aria-expanded", String(kind === "help")); }
     panel.focus(); offsets();
   }
@@ -1198,7 +1198,7 @@
   /* ---- Research guides: kept in research.js, loaded the first time one is opened ----
        To add a guide: write it in research.js, add its kind to RESEARCH below,
        and add its menu button and panel name in this file. */
-  var RESEARCH = { locphotos: 1, newssearch: 1, uss: 1, civilwar: 1, congress: 1, kymaps: 1, courts: 1, milland: 1, freedmen: 1, nara: 1, training: 1 };
+  var RESEARCH = { locphotos: 1, newssearch: 1, uss: 1, civilwar: 1, congress: 1, kymaps: 1, courts: 1, milland: 1, freedmen: 1, nara: 1, roadmaps: 1, training: 1 };
   var trainingHref = "/tipple-trial.html", pendingPreset = null, researchWait = null;
   /* the papers list and reading guides set Search the Newspapers to their own paper;
      until the guides file has loaded, remember the choice here */
@@ -1216,7 +1216,7 @@
     if (!researchWait) {
       researchWait = [];
       var s = document.createElement("script");
-      s.src = "/research.js?v=20261227b";
+      s.src = "/research.js?v=20261227c";
       s.onload = function () {
         var w = researchWait; researchWait = null;
         if (window.KHGN_RESEARCH) { window.KHGN_RESEARCH.init(researchCtx()); }
@@ -1497,14 +1497,15 @@
       menuButton(m, "Military Land Grants", function () { openPanel("milland", crier); }).setAttribute("aria-label", "Military Land Grants: find Revolutionary War land in Kentucky at the Secretary of State's Land Office");
       menuButton(m, "Freedmen's Bureau Records", function () { openPanel("freedmen", crier); }).setAttribute("aria-label", "Freedmen's Bureau Records: search 1865 to 1872 records at the Smithsonian");
       menuButton(m, "The National Archives", function () { openPanel("nara", crier); }).setAttribute("aria-label", "The National Archives: the 1950 Census, Camp Nelson, and the free National Archives Catalog");
+      menuButton(m, "Old County Road Maps", function () { openPanel("roadmaps", crier); }).setAttribute("aria-label", "Old County Road Maps: 1930s to today, with churches, schools, and cemeteries, at the Kentucky Transportation Cabinet");
       if (!document.body.hasAttribute("data-statewide")) { menuLink(m, "/counties/kentucky/", "More Kentucky Guides (Court Cases, Maps, Congress, Civil War Photos) on the Statewide Hub"); }
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
     }, has["town-crier"] ? ["town-crier"] : []);
     /* Direct links to a guide: khgn-inc.org/counties/<county>/#courts opens that guide.
-       Names: papers, newssearch, locphotos, milland, freedmen, nara, help, and on the statewide hub
+       Names: papers, newssearch, locphotos, milland, freedmen, nara, roadmaps, help, and on the statewide hub
        civilwar, uss, kymaps, congress, courts. */
     (function () {
-      var DIRECT = { papers: 1, newssearch: 1, locphotos: 1, milland: 1, freedmen: 1, nara: 1, help: 1, civilwar: 1, uss: 1, kymaps: 1, congress: 1, courts: 1 };
+      var DIRECT = { papers: 1, newssearch: 1, locphotos: 1, milland: 1, freedmen: 1, nara: 1, roadmaps: 1, help: 1, civilwar: 1, uss: 1, kymaps: 1, congress: 1, courts: 1 };
       function fromHash() {
         var k = (location.hash || "").replace(/^#/, "").toLowerCase();
         if (!DIRECT[k] || (k !== "help" && k !== "papers" && !RESEARCH[k])) { return; }
