@@ -580,3 +580,28 @@
 
 /* Section tabs (County Hub / The Town Crier / Community / Search Records / Training) */
 (function () { if (document.querySelector('script[src="/khgn-sections.js"]')) { return; } var s = document.createElement("script"); s.src = "/khgn-sections.js"; s.defer = true; document.head.appendChild(s); })();
+
+/* District group buttons: read from /districts.txt, so they stay current.
+   Each line: Group name | Facebook link | County, County, County */
+(function () {
+  function init() {
+    var b = document.body, tabs = document.querySelector("body > .tabs") || document.querySelector(".tabs");
+    if (!tabs || b.hasAttribute("data-statewide") || tabs.querySelector(".tab-district")) { return; }
+    var county = (b.getAttribute("data-county-ticker") || "").replace(/\s+county$/i, "").trim().toLowerCase();
+    if (!county) { return; }
+    fetch("/districts.txt").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      var after = tabs.querySelector('a[href*="kentuckhistoryandgenealogynetwork"]');
+      t.split(/\r?\n/).forEach(function (line) {
+        line = line.trim(); if (!line || line.charAt(0) === "#") { return; }
+        var p = line.split("|").map(function (x) { return x.trim(); });
+        if (p.length < 3 || !/^https:\/\/www\.facebook\.com\//.test(p[1])) { return; }
+        var cs = p[2].split(",").map(function (x) { return x.trim().toLowerCase(); });
+        if (cs.indexOf(county) === -1) { return; }
+        var a = document.createElement("a"); a.className = "tab tab-fb tab-district"; a.href = p[1]; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = p[0].replace(/ County Kentucky History and Genealogy Network, Inc\.$/, "") + " District Group on Facebook";
+        if (after) { tabs.insertBefore(a, after); } else { tabs.appendChild(a); }
+      });
+    }).catch(function () {});
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
+})();
