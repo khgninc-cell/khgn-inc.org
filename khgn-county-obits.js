@@ -1447,7 +1447,7 @@
       }, cats);
     }
 
-    var crier = addDrop("The Town Crier", "kc-tc", function (m) {
+    var crier = addDrop("Research Guides", "kc-tc", function (m) {
       menuLink(m, "town-crier.html", "Read The Town Crier");
       /* Read a Newspaper: the county's list of papers if it has one,
          otherwise the Library of Congress calendar of every issue */
@@ -1495,6 +1495,7 @@
         menuButton(m, "Records of Congress", function () { openPanel("congress", crier); }).setAttribute("aria-label", "Records of Congress: search Kentucky in legislative records at the Library of Congress");
         menuButton(m, "Kentucky Court Cases", function () { openPanel("courts", crier); }).setAttribute("aria-label", "Kentucky Court Cases: find Kentucky Reports volumes by year at case.law"); }
       menuButton(m, "Military Land Grants", function () { openPanel("milland", crier); }).setAttribute("aria-label", "Military Land Grants: find Revolutionary War land in Kentucky at the Secretary of State's Land Office");
+      if (!document.body.hasAttribute("data-statewide")) { menuLink(m, "/counties/kentucky/", "More Kentucky Guides (Court Cases, Maps, Congress, Civil War Photos) on the Statewide Hub"); }
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
     }, has["town-crier"] ? ["town-crier"] : []);
 
