@@ -1498,6 +1498,21 @@
       if (!document.body.hasAttribute("data-statewide")) { menuLink(m, "/counties/kentucky/", "More Kentucky Guides (Court Cases, Maps, Congress, Civil War Photos) on the Statewide Hub"); }
       menuButton(m, "Research Help", function () { openPanel("help", crier); });
     }, has["town-crier"] ? ["town-crier"] : []);
+    /* Direct links to a guide: khgn-inc.org/counties/<county>/#courts opens that guide.
+       Names: papers, newssearch, locphotos, milland, help, and on the statewide hub
+       civilwar, uss, kymaps, congress, courts. */
+    (function () {
+      var DIRECT = { papers: 1, newssearch: 1, locphotos: 1, milland: 1, help: 1, civilwar: 1, uss: 1, kymaps: 1, congress: 1, courts: 1 };
+      function fromHash() {
+        var k = (location.hash || "").replace(/^#/, "").toLowerCase();
+        if (!DIRECT[k] || (k !== "help" && k !== "papers" && !RESEARCH[k])) { return; }
+        if (panel.getAttribute("data-kind") === k && !panel.hidden) { return; }
+        openPanel(k, crier);
+        setTimeout(function () { try { panel.scrollIntoView({ block: "start" }); } catch (e) {} }, 80);
+      }
+      setTimeout(fromHash, 300);
+      window.addEventListener("hashchange", fromHash);
+    })();
 
     var statewide = document.body.hasAttribute("data-statewide");
     addDrop(statewide ? "County Hubs" : "Border Counties", "", function (m) {
