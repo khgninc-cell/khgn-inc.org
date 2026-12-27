@@ -493,12 +493,51 @@
       "Type dates as month/day/year. Most records are from 1865 to 1872.",
       "The full text is still being typed by volunteers, so some pages can only be found by name, place, and date for now."
     ]);
-    add("p", "kc-gnote", "Source: Freedmen's Bureau Search Portal, National Museum of African American History and Culture, Smithsonian Institution. This link opens the Smithsonian's site in a new tab. KHGN, Inc. is not affiliated with the Smithsonian. These records are more than 150 years old.");
+    add("p", "kc-gnote", "Source: Freedmen's Bureau Search Portal, National Museum of African American History and Culture, Smithsonian Institution. Original records: National Archives (NARA), Record Group 105; Kentucky field offices, microfilm publication M1904. This link opens the Smithsonian's site in a new tab. KHGN, Inc. is not affiliated with the Smithsonian or the National Archives. These records are more than 150 years old.");
+  }
+
+  /* ---- National Archives (NARA): free records online ---- */
+  function renderNARA(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    function link(parent, href, text) { var a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; a.setAttribute("aria-label", text + " (opens the National Archives site in a new tab)"); parent.appendChild(a); return a; }
+    function btn(href, text) { var yl = add("ul", "kc-years kc-one"), li = document.createElement("li"); yl.appendChild(li); return link(li, href, text); }
+    var statewide = document.body.hasAttribute("data-statewide"), cn = statewide ? "" : countyName().replace(/\s+County$/i, "") + " County";
+    add("h3", "", "The National Archives");
+    add("p", "", "The National Archives and Records Administration (NARA) keeps the records of the federal government: census pages, military and pension files, land records, court cases, and more. Only part of it is online, but what is online is free. This guide points to the parts that help most with Kentucky families.");
+    add("h3", "", "The 1950 Census");
+    add("p", "", "The 1950 Census was released in 2022, after the 72 years the law requires. NARA put every page online, free, and you can search it by name.");
+    btn("https://1950census.archives.gov/", "Search the 1950 Census");
+    list("ol", [
+      "Type the first and last name of the head of the household.",
+      "Choose Kentucky, then " + (cn ? cn : "the county") + ". Narrowing by county gives far fewer, better matches.",
+      "The names were read by a computer, so try other spellings. If you can't find a name, browse the county's pages instead.",
+      "Open the page and read the whole household. Write down the sheet and line number."
+    ]);
+    add("h3", "", "Camp Nelson Deaths and Burials, 1864–1865");
+    add("p", "", "Camp Nelson, in Jessamine County, was a large Union Army camp. Many United States Colored Troops enlisted and trained there, and refugee families lived there. NARA has put 259 of these records online, arranged alphabetically. A soldier's record gives his name, rank, unit, cause and date of death, and where he was buried. Records from the camp's Colored Refugee Home and Freedman's Hospital give the person's name, height, and date of death.");
+    add("p", "kc-hint", "On the page, scroll to \"Inside this Series\" and press \"click here\" to see all 259 names and search within them.");
+    btn("https://catalog.archives.gov/id/279423", "Camp Nelson Death and Burial Records");
+    add("h3", "", "Search the National Archives Catalog");
+    add("p", "", "The Catalog is NARA's search for everything it holds. Tens of millions of pages are scanned and can be read online.");
+    btn("https://catalog.archives.gov/", "Search the National Archives Catalog");
+    list("ul", [
+      "Type a name or a place with the word Kentucky, such as a county name and \"Kentucky.\"",
+      "After you search, use the filter for records that are available online, so you see only what you can read today.",
+      "Put a phrase in quotes. Use OR between spellings, such as Smith OR Smyth.",
+      "Many results are descriptions only. That tells you the record exists, even if it isn't scanned yet."
+    ]);
+    add("h3", "", "Freedmen's Bureau Records");
+    add("p", "", "The originals of Kentucky's Freedmen's Bureau records are at the National Archives: Record Group 105, microfilm publication M1904, 133 rolls. To search them by name, use KHGN's Freedmen's Bureau Records guide.");
+    var fp = add("p"), fa = document.createElement("a"); fa.href = "#freedmen"; fa.textContent = "Open the Freedmen's Bureau Records guide"; fp.appendChild(fa);
+    add("h3", "", "What Isn't Online");
+    add("p", "", "Most of NARA's holdings, including most military service and pension files, are not online yet. Some sites that sell memberships have copies of NARA records. KHGN does not link to paid sites. Check the free Catalog first, and ask in your county's Facebook group for help.");
+    add("p", "kc-gnote", "Source: National Archives and Records Administration (archives.gov). These links open NARA's site in a new tab. KHGN, Inc. is not affiliated with the National Archives or any government agency.");
   }
 
   var RENDER = {
     locphotos: renderLocPhotos, newssearch: renderNewsSearch, uss: renderUSS, civilwar: renderCivilWar,
-    congress: renderCongress, kymaps: renderKyMaps, courts: renderCourts, milland: renderMilLand, freedmen: renderFreedmen, training: renderTraining
+    congress: renderCongress, kymaps: renderKyMaps, courts: renderCourts, milland: renderMilLand, freedmen: renderFreedmen, nara: renderNARA, training: renderTraining
   };
   window.KHGN_RESEARCH = {
     kinds: Object.keys(RENDER),

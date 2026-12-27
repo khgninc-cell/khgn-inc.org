@@ -52,7 +52,7 @@
       gli.appendChild(gb); ul.appendChild(gli);
       gp = document.createElement("div"); gp.id = "khgn-guides"; gp.className = "khgn-train"; gp.hidden = true;
       var sw = slug === "kentucky", nm = sw ? "Kentucky" : (b.getAttribute("data-county-ticker") || "");
-      var G = [["papers", nm + " Newspapers at the Library of Congress"], ["newssearch", "Search the Newspapers"], ["locphotos", "Photos at the Library of Congress"], ["milland", "Military Land Grants"], ["freedmen", "Freedmen's Bureau Records"]];
+      var G = [["papers", nm + " Newspapers at the Library of Congress"], ["newssearch", "Search the Newspapers"], ["locphotos", "Photos at the Library of Congress"], ["milland", "Military Land Grants"], ["freedmen", "Freedmen's Bureau Records"], ["nara", "The National Archives"]];
       var S = [["courts", "Kentucky Court Cases"], ["kymaps", "Kentucky Maps"], ["congress", "Records of Congress"], ["civilwar", "Civil War Soldier Photos"], ["uss", "Battleship USS Kentucky"]];
       var html = '<h2>Research Guides</h2><p>Free guides that open on the ' + (sw ? "Statewide" : nm) + ' Hub.</p>';
       G.forEach(function (g) { html += '<a class="ghost" href="' + base + '#' + g[0] + '">' + g[1] + '</a>'; });
