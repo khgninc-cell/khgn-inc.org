@@ -466,9 +466,39 @@
     t.href = "/game-portal.html"; t.textContent = "See all our training at the Trailhead"; p.appendChild(t);
   }
 
+  /* ---- Freedmen's Bureau Records (Smithsonian NMAAHC search portal) ---- */
+  function renderFreedmen(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    function link(parent, href, text) { var a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; a.setAttribute("aria-label", text + " (opens the Smithsonian's site in a new tab)"); parent.appendChild(a); return a; }
+    var statewide = document.body.hasAttribute("data-statewide"), cn = statewide ? "" : countyName().replace(/\s+County$/i, "");
+    add("h3", "", "Freedmen's Bureau Records");
+    add("p", "", "After the Civil War, the federal government set up the Bureau of Refugees, Freedmen, and Abandoned Lands, known as the Freedmen's Bureau. From 1865 to 1872, its offices kept records of people who had just come out of slavery: labor contracts, marriages, schools, rations, medical care, and complaints. For many African American families, these are the first records that name their ancestors after slavery. The Bureau had field offices in Kentucky.");
+    add("p", "", "The Smithsonian's National Museum of African American History and Culture has put more than 1.7 million pages of these records into one free search. Volunteers indexed the names, dates, and places, and volunteers are still typing up the full text.");
+    var yl = add("ul", "kc-years kc-one"), li = document.createElement("li"); yl.appendChild(li);
+    link(li, "https://nmaahc.si.edu/explore/freedmens-bureau", "Search the Freedmen's Bureau Records");
+    add("h3", "", "Step by Step");
+    list("ol", [
+      "Open the search. Type the person's first and last name.",
+      "In the Location box, type " + (cn ? "\"" + cn + " County\" or the name of a nearby town" : "a Kentucky county or town") + ". Spell out \"Kentucky\" in full, not \"KY.\"",
+      "After you search, use the filters beside the results to narrow by State, County, or City.",
+      "Open a record to see the scanned page. Read the whole page: one page often lists a family, or a whole group of workers on one farm.",
+      "Write down the record's details, including its microfilm publication and page, so you or others can find it again."
+    ]);
+    add("h3", "", "Search Tips");
+    list("ul", [
+      "Try other spellings and nicknames, such as \"Wm\" for William. Clerks wrote names the way they heard them.",
+      "Many people are listed by first name only, or with the surname of a former owner. Try a first name with the county.",
+      "Put a phrase in quotes, such as a plantation or a town name.",
+      "Type dates as month/day/year. Most records are from 1865 to 1872.",
+      "The full text is still being typed by volunteers, so some pages can only be found by name, place, and date for now."
+    ]);
+    add("p", "kc-gnote", "Source: Freedmen's Bureau Search Portal, National Museum of African American History and Culture, Smithsonian Institution. This link opens the Smithsonian's site in a new tab. KHGN, Inc. is not affiliated with the Smithsonian. These records are more than 150 years old.");
+  }
+
   var RENDER = {
     locphotos: renderLocPhotos, newssearch: renderNewsSearch, uss: renderUSS, civilwar: renderCivilWar,
-    congress: renderCongress, kymaps: renderKyMaps, courts: renderCourts, milland: renderMilLand, training: renderTraining
+    congress: renderCongress, kymaps: renderKyMaps, courts: renderCourts, milland: renderMilLand, freedmen: renderFreedmen, training: renderTraining
   };
   window.KHGN_RESEARCH = {
     kinds: Object.keys(RENDER),
