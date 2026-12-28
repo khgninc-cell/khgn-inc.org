@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Town Crier Story Form | KHGN, Inc.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--walnut:#2B211A;--walnut-deep:#1C140F;--parchment:#EDE0C8;--parchment-dim:#E0D0AC;--ink:#221A12;--brass:#B08D57;--brass-bright:#D4AF6A;--rust:#A63D2F;--rust-bright:#C2503F;--line:#4A392A;}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Public Sans',Arial,sans-serif;font-size:19px;line-height:1.6;background:var(--walnut);color:var(--parchment);}
+.hero{border-bottom:1px solid var(--line);padding:40px 20px 30px;text-align:center;}
+.hero .eyebrow{font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-bright);margin:0 0 8px;}
+.hero h1{font-family:'Rye',Georgia,serif;font-weight:400;font-size:clamp(30px,6vw,42px);margin:0 0 10px;}
+.hero p{max-width:720px;margin:0 auto;color:var(--parchment-dim);}
+.wrap{max-width:860px;margin:0 auto;padding:30px 18px 50px;}
+section{background:var(--parchment);color:var(--ink);border-radius:12px;border-top:4px solid var(--brass);box-shadow:0 10px 30px rgba(0,0,0,.35);padding:24px;margin-bottom:24px;}
+section h2{font-family:'Rye',Georgia,serif;font-weight:400;font-size:26px;margin:0 0 10px;}
+.how{margin:0;padding-left:26px}
+.how li{margin-bottom:6px}
+.field{margin:0 0 22px}
+.field label,.field .lbl{display:block;font-weight:800;font-size:20px;margin-bottom:6px;color:var(--ink)}
+.field .opt{font-weight:500;font-size:16px;color:#6B5A44}
+.hint{font-size:17px;color:#4A3A28;margin:6px 0 0}
+input[type=text],input[type=url],input[type=date],input[type=number],select,textarea{width:100%;font:inherit;font-size:20px;padding:12px 14px;border:2px solid #8C7553;border-radius:8px;background:#fff;color:#1C140F}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+textarea{min-height:220px;line-height:1.5}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.row>.field{flex:1 1 220px}
+.check{display:flex;align-items:center;gap:10px;font-size:18px;margin-top:8px}
+.check input{width:24px;height:24px}
+.warn{display:none;background:#FCE8E4;border:2px solid var(--rust);color:#6A1E14;border-radius:8px;padding:10px 12px;margin-top:8px;font-size:17px;font-weight:600}
+.warn.show{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 22px;border-radius:10px;font:inherit;font-weight:800;font-size:20px;border:0;cursor:pointer;margin:6px 10px 6px 0}
+.btn-rust{background:var(--rust);color:#fff}
+.btn-rust:hover{background:var(--rust-bright)}
+.btn-gold{background:var(--brass-bright);color:#1C140F}
+.btn-ghost{background:transparent;border:2px solid var(--rust);color:var(--rust)}
+#out{width:100%;min-height:260px;font:17px/1.55 Consolas,Menlo,monospace;background:#1C140F;color:#EDE0C8;border-radius:10px;padding:14px;border:0}
+.status{font-weight:800;color:#2E6B2E;font-size:18px;min-height:1.4em}
+.small{font-size:16px;color:var(--parchment-dim)}
+</style>
+</head>
+<body>
+<div id="khgn-nav"></div>
+<script src="/khgn-nav.js"></script>
+<div class="hero">
+  <p class="eyebrow">For KHGN Town Crier transcribers</p>
+  <h1>Town Crier Story Form</h1>
+  <p>Fill in the boxes, press Copy, and paste your story into the Town Crier group. The form puts everything in the right order for the website.</p>
+</div>
+<div class="wrap">
+<section>
+  <h2>How This Works</h2>
+  <ol class="how">
+    <li>Fill in the boxes below. Each box has a short tip underneath.</li>
+    <li>Press <strong>Add this story</strong>. You can add more stories from the same paper, one after another.</li>
+    <li>Press <strong>Copy my stories</strong>, then paste them into a post in the Town Crier group, or into a message to KHGN.</li>
+  </ol>
+  <p class="hint">This form does not save or send anything by itself. Nothing leaves your computer until you paste it.</p>
+</section>
+
+<section aria-labelledby="h-story">
+  <h2 id="h-story">Your Story</h2>
+  <div class="row">
+    <div class="field"><label for="f-county">County</label>
+      <select id="f-county"><option value="">Choose a county</option><option value="kentucky">Statewide (all of Kentucky)</option>
+<option value="adair">Adair</option>
+<option value="allen">Allen</option>
+<option value="anderson">Anderson</option>
+<option value="ballard">Ballard</option>
+<option value="barren">Barren</option>
+<option value="bath">Bath</option>
+<option value="bell">Bell</option>
+<option value="boone">Boone</option>
+<option value="bourbon">Bourbon</option>
+<option value="boyd">Boyd</option>
+<option value="boyle">Boyle</option>
+<option value="bracken">Bracken</option>
+<option value="breathitt">Breathitt</option>
+<option value="breckinridge">Breckinridge</option>
+<option value="bullitt">Bullitt</option>
+<option value="butler">Butler</option>
+<option value="caldwell">Caldwell</option>
+<option value="calloway">Calloway</option>
+<option value="campbell">Campbell</option>
+<option value="carlisle">Carlisle</option>
+<option value="carroll">Carroll</option>
+<option value="carter">Carter</option>
+<option value="casey">Casey</option>
+<option value="christian">Christian</option>
+<option value="clark">Clark</option>
+<option value="clay">Clay</option>
+<option value="clinton">Clinton</option>
+<option value="crittenden">Crittenden</option>
+<option value="cumberland">Cumberland</option>
+<option value="daviess">Daviess</option>
+<option value="edmonson">Edmonson</option>
+<option value="elliott">Elliott</option>
+<option value="estill">Estill</option>
+<option value="fayette">Fayette</option>
+<option value="fleming">Fleming</option>
+<option value="floyd">Floyd</option>
+<option value="franklin">Franklin</option>
+<option value="fulton">Fulton</option>
+<option value="gallatin">Gallatin</option>
+<option value="garrard">Garrard</option>
+<option value="grant">Grant</option>
+<option value="graves">Graves</option>
+<option value="grayson">Grayson</option>
+<option value="green">Green</option>
+<option value="greenup">Greenup</option>
+<option value="hancock">Hancock</option>
+<option value="hardin">Hardin</option>
+<option value="harlan">Harlan</option>
+<option value="harrison">Harrison</option>
+<option value="hart">Hart</option>
+<option value="henderson">Henderson</option>
+<option value="henry">Henry</option>
+<option value="hickman">Hickman</option>
+<option value="hopkins">Hopkins</option>
+<option value="jackson">Jackson</option>
+<option value="jefferson">Jefferson</option>
+<option value="jessamine">Jessamine</option>
+<option value="johnson">Johnson</option>
+<option value="kenton">Kenton</option>
+<option value="knott">Knott</option>
+<option value="knox">Knox</option>
+<option value="larue">Larue</option>
+<option value="laurel">Laurel</option>
+<option value="lawrence">Lawrence</option>
+<option value="lee">Lee</option>
+<option value="leslie">Leslie</option>
+<option value="letcher">Letcher</option>
+<option value="lewis">Lewis</option>
+<option value="lincoln">Lincoln</option>
+<option value="livingston">Livingston</option>
+<option value="logan">Logan</option>
+<option value="lyon">Lyon</option>
+<option value="madison">Madison</option>
+<option value="magoffin">Magoffin</option>
+<option value="marion">Marion</option>
+<option value="marshall">Marshall</option>
+<option value="martin">Martin</option>
+<option value="mason">Mason</option>
+<option value="mccracken">McCracken</option>
+<option value="mccreary">McCreary</option>
+<option value="mclean">McLean</option>
+<option value="meade">Meade</option>
+<option value="menifee">Menifee</option>
+<option value="mercer">Mercer</option>
+<option value="metcalfe">Metcalfe</option>
+<option value="monroe">Monroe</option>
+<option value="montgomery">Montgomery</option>
+<option value="morgan">Morgan</option>
+<option value="muhlenberg">Muhlenberg</option>
+<option value="nelson">Nelson</option>
+<option value="nicholas">Nicholas</option>
+<option value="ohio">Ohio</option>
+<option value="oldham">Oldham</option>
+<option value="owen">Owen</option>
+<option value="owsley">Owsley</option>
+<option value="pendleton">Pendleton</option>
+<option value="perry">Perry</option>
+<option value="pike">Pike</option>
+<option value="powell">Powell</option>
+<option value="pulaski">Pulaski</option>
+<option value="robertson">Robertson</option>
+<option value="rockcastle">Rockcastle</option>
+<option value="rowan">Rowan</option>
+<option value="russell">Russell</option>
+<option value="scott">Scott</option>
+<option value="shelby">Shelby</option>
+<option value="simpson">Simpson</option>
+<option value="spencer">Spencer</option>
+<option value="taylor">Taylor</option>
+<option value="todd">Todd</option>
+<option value="trigg">Trigg</option>
+<option value="trimble">Trimble</option>
+<option value="union">Union</option>
+<option value="warren">Warren</option>
+<option value="washington">Washington</option>
+<option value="wayne">Wayne</option>
+<option value="webster">Webster</option>
+<option value="whitley">Whitley</option>
+<option value="wolfe">Wolfe</option>
+<option value="woodford">Woodford</option>
+      </select>
+      <p class="hint">Choose the county the story is about.</p></div>
+    <div class="field"><label for="f-paper">Paper</label>
+      <select id="f-paper"><option value="">Choose the county first</option></select>
+      <input type="text" id="f-paper-other" placeholder="Paper name and town" style="display:none;margin-top:8px" aria-label="Paper name and town">
+      <p class="hint">Choose the newspaper from the list. Not listed? Choose "Another paper" and type its name and town.</p></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="f-date">Date</label>
+      <input type="date" id="f-date" min="1780-01-01">
+      <p class="hint">The date printed on the paper, such as January 13, 1905.</p>
+      <p class="warn" id="w-date" role="alert"></p></div>
+    <div class="field"><label for="f-page">Page</label>
+      <input type="number" id="f-page" min="1" inputmode="numeric">
+      <p class="hint">The page number the story is on.</p></div>
+  </div>
+  <div class="field"><label for="f-headline">Headline as printed</label>
+    <input type="text" id="f-headline">
+    <label class="check"><input type="checkbox" id="f-nohead"> This story has no headline</label>
+    <p class="hint">Type the headline exactly as the paper printed it. No headline? Check the box, and type a short title in the next box.</p></div>
+  <div class="field"><label for="f-title">Title for the website</label>
+    <input type="text" id="f-title">
+    <p class="hint">This fills in by itself: the headline plus the month and year. You may change it.</p></div>
+  <div class="row">
+    <div class="field"><label for="f-cat">Category</label>
+      <select id="f-cat"></select>
+      <p class="hint">Pick the best fit. Not sure? Choose "Not sure" and we will pick one.</p></div>
+    <div class="field"><label for="f-cat2">Second category <span class="opt">(only if it fits two)</span></label>
+      <select id="f-cat2"></select>
+      <p class="hint">Example: a soldier who came home and started school fits Military and Schools and Learning.</p></div>
+  </div>
+  <div class="field"><label for="f-place">Place <span class="opt">(if you know it)</span></label>
+    <input type="text" id="f-place">
+    <p class="hint">The town, creek, or community the story is about, such as "Jett's Creek." Not sure? Leave it blank.</p></div>
+  <div class="field"><label for="f-link">Zoomed link</label>
+    <input type="url" id="f-link" placeholder="https://www.loc.gov/resource/...">
+    <p class="hint"><strong>Use the zoomed-in link to the start of the story.</strong> On the Library of Congress page, find the story and zoom in until its headline and first lines fill the screen. Then copy the web address from the bar at the top of your browser and paste it here. Don't use the scissors Clip tool: a clip shows only the boxed part, and readers can't move around to read the rest. Open your link once to make sure it shows your story, zoomed in.</p>
+    <p class="warn" id="w-link" role="alert"></p></div>
+  <div class="field"><label for="f-more">Where it continues <span class="opt">(only if the story runs on)</span></label>
+    <input type="text" id="f-more">
+    <p class="hint">If the story runs down the column or onto another page, send only the zoomed link to the start. If you read it in pieces, start each new piece with the last line of the piece before it, so nothing is missed. Here, just say where it continues, such as "next column" or "continued on page 4."</p></div>
+  <div class="field"><label for="f-pen">Pen name <span class="opt">(optional)</span></label>
+    <input type="text" id="f-pen">
+    <p class="hint">The name you would like for credit. Leave it blank for no credit.</p></div>
+  <div class="field"><label for="f-text">Transcription</label>
+    <textarea id="f-text"></textarea>
+    <p class="hint">Type it word for word, old spellings and all. Mark a printer's mistake like this: [sic, correct word]. Can't read a word? Type [illegible]. Don't fix, shorten, or add anything. If the story was in several clips, type it once, start to finish.</p></div>
+  <p class="warn" id="w-all" role="alert"></p>
+  <button type="button" class="btn btn-rust" id="b-add">Add this story</button>
+  <button type="button" class="btn btn-ghost" id="b-clear">Clear the story boxes</button>
+</section>
+
+<section aria-labelledby="h-out">
+  <h2 id="h-out">Ready to Paste</h2>
+  <p class="hint" id="out-count">No stories added yet.</p>
+  <textarea id="out" readonly aria-label="Your stories, ready to paste"></textarea>
+  <p class="status" id="status" role="status"></p>
+  <button type="button" class="btn btn-gold" id="b-copy">Copy my stories</button>
+  <button type="button" class="btn btn-rust" id="b-save">Save as a file</button>
+  <button type="button" class="btn btn-ghost" id="b-start">Start over</button>
+  <p class="hint"><strong>Three ways to send them:</strong> paste into a post in the group; or, in your county's album, upload a picture of the clip and paste everything into the photo's caption (keep it all in the caption, not in a comment); or press <strong>Save as a file</strong> and upload that file to the group's Files section.</p>
+  <p class="hint">After you paste, a KHGN reviewer checks three things: the link opens the right story, the words match the clip, and the paper is more than 100 years old.</p>
+</section>
+<p class="small">This form does not collect or store any information. Nothing is sent anywhere until you paste it yourself.</p>
+</div>
+<script>
+(function () {
+  var CATS = ["Local News", "Community Letters", "Obituaries and Deaths", "Marriages", "Schools and Learning", "Courts and Crime", "Feuds", "Military", "Business and Advertisements", "Candidates and Elections", "Covered Bridges"];
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function $(id) { return document.getElementById(id); }
+  var c1 = $("f-cat"), c2 = $("f-cat2");
+  c1.add(new Option("Choose a category", "")); c2.add(new Option("None", ""));
+  CATS.forEach(function (c) { c1.add(new Option(c, c)); c2.add(new Option(c, c)); });
+  c1.add(new Option("Not sure", "?"));
+  var stories = [], titleEdited = false;
+
+  function countyName() { var o = $("f-county").selectedOptions[0]; return o && o.value ? (o.value === "kentucky" ? "Statewide" : o.textContent) : ""; }
+  $("f-county").addEventListener("change", function () {
+    var slug = this.value, sel = $("f-paper");
+    sel.innerHTML = ""; sel.add(new Option(slug ? "Loading the papers\u2026" : "Choose the county first", ""));
+    if (!slug) { return; }
+    fetch("/counties/" + slug + "/newspapers.txt").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      sel.innerHTML = ""; sel.add(new Option("Choose the paper", ""));
+      t.split(/\r?\n/).forEach(function (line) {
+        if (!line.trim() || line.charAt(0) === "#" || /^Title:/i.test(line)) { return; }
+        var p = line.split("|").map(function (x) { return x.trim(); });
+        if (p.length >= 2 && p[0]) { var label = p[0] + " (" + p[1] + ", Ky.)"; sel.add(new Option(label, label)); }
+      });
+      sel.add(new Option("Another paper (type it)", "other"));
+    }).catch(function () { sel.innerHTML = ""; sel.add(new Option("Another paper (type it)", "other")); sel.value = "other"; $("f-paper-other").style.display = "block"; });
+  });
+  $("f-paper").addEventListener("change", function () { $("f-paper-other").style.display = this.value === "other" ? "block" : "none"; });
+
+  function parts() { var v = $("f-date").value; if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { return null; } var p = v.split("-").map(Number); return { y: p[0], m: p[1], d: p[2], iso: v }; }
+  function autoTitle() {
+    if (titleEdited) { return; }
+    var h = $("f-nohead").checked ? "" : $("f-headline").value.trim().replace(/[.\s]+$/, ""), d = parts();
+    $("f-title").value = h ? h + (d ? ", " + MONTHS[d.m - 1] + " " + d.y : "") : "";
+  }
+  $("f-title").addEventListener("input", function () { titleEdited = !!this.value.trim(); });
+  ["f-headline", "f-date"].forEach(function (id) { $(id).addEventListener("input", autoTitle); });
+  $("f-nohead").addEventListener("change", function () { $("f-headline").disabled = this.checked; autoTitle(); });
+
+  function checkDate() {
+    var d = parts(), w = $("w-date"), lim = new Date().getFullYear() - 100;
+    if (d && d.y > lim) { w.textContent = "This paper is less than 100 years old. The Town Crier only uses papers more than 100 years old (from " + lim + " or earlier)."; w.classList.add("show"); return false; }
+    w.classList.remove("show"); return true;
+  }
+  function checkLink() {
+    var v = $("f-link").value.trim(), w = $("w-link"), msg = "";
+    if (v && !/^https:\/\/www\.loc\.gov\//.test(v)) { msg = "This link isn't from the Library of Congress. Please zoom in on the story at the Library of Congress and copy the web address from your browser."; }
+    else if (v && /[?&]clip=/.test(v)) { msg = "This looks like a scissors Clip link. Readers can't move around a clip to read the rest. Please zoom in on the story instead, and copy the web address from your browser."; }
+    else if (v && !/[?&]r=/.test(v)) { msg = "This link may open the whole page, not zoomed in. Please zoom in on the start of the story, then copy the web address again."; }
+    w.textContent = msg; w.classList.toggle("show", !!msg); return !msg || /^https:\/\/www\.loc\.gov\//.test(v);
+  }
+  $("f-date").addEventListener("change", checkDate); $("f-link").addEventListener("input", checkLink);
+
+  function build() {
+    var w = $("w-all"), miss = [], d = parts();
+    if (!$("f-county").value) { miss.push("County"); }
+    var paper = $("f-paper").value === "other" ? $("f-paper-other").value.trim() : $("f-paper").value;
+    if (!paper) { miss.push("Paper"); }
+    if (!d) { miss.push("Date"); }
+    if (!$("f-page").value) { miss.push("Page"); }
+    if (!$("f-title").value.trim()) { miss.push("Title"); }
+    if (!$("f-link").value.trim()) { miss.push("Zoomed link"); }
+    if (!$("f-text").value.trim()) { miss.push("Transcription"); }
+    if (miss.length) { w.textContent = "Please fill in: " + miss.join(", ") + "."; w.classList.add("show"); return null; }
+    if (!checkDate()) { w.textContent = "Please check the date. The paper must be more than 100 years old."; w.classList.add("show"); return null; }
+    w.classList.remove("show");
+    var cat = c1.value === "?" ? "" : c1.value; if (c2.value && c2.value !== cat) { cat = cat ? cat + "; " + c2.value : c2.value; }
+    var L = [];
+    L.push("County: " + countyName());
+    L.push("Title: " + $("f-title").value.trim());
+    L.push("Category: " + (cat || "(not sure)"));
+    L.push("Date: " + d.iso);
+    L.push("Place: " + ($("f-place").value.trim() || "(not sure)"));
+    L.push("Source: " + paper + ", " + MONTHS[d.m - 1] + " " + d.d + ", " + d.y + ", page " + $("f-page").value);
+    L.push("Link: " + $("f-link").value.trim());
+    if ($("f-more").value.trim()) { L.push("Continues: " + $("f-more").value.trim()); }
+    L.push("Credit: " + ($("f-pen").value.trim() ? "'" + $("f-pen").value.trim() + "'" : "(none)"));
+    var head = $("f-nohead").checked ? "" : $("f-headline").value.trim();
+    if (head) { L.push(head); }
+    L.push($("f-text").value.trim());
+    return L.join("\n");
+  }
+  function show() {
+    $("out").value = stories.join("\n---\n") + (stories.length ? "\n---" : "");
+    $("out-count").textContent = stories.length ? stories.length + (stories.length === 1 ? " story" : " stories") + " ready to paste." : "No stories added yet.";
+  }
+  function clearStory() {
+    ["f-headline", "f-title", "f-place", "f-link", "f-more", "f-text"].forEach(function (id) { $(id).value = ""; });
+    $("f-nohead").checked = false; $("f-headline").disabled = false; c1.value = ""; c2.value = ""; titleEdited = false;
+    $("w-link").classList.remove("show");
+  }
+  $("b-add").addEventListener("click", function () {
+    var s = build(); if (!s) { $("w-all").scrollIntoView({ block: "center" }); return; }
+    stories.push(s); show(); clearStory();
+    $("status").textContent = "Story added. Add another from the same paper, or press Copy my stories.";
+    $("h-out").scrollIntoView({ behavior: "smooth" });
+  });
+  $("b-clear").addEventListener("click", clearStory);
+  $("b-start").addEventListener("click", function () { stories = []; show(); $("status").textContent = "Cleared. You can start a new set of stories."; });
+  $("b-save").addEventListener("click", function () {
+    var t = $("out").value; if (!t) { $("status").textContent = "Add a story first."; return; }
+    var d = parts(), pen = $("f-pen").value.trim().replace(/[^A-Za-z0-9]+/g, "");
+    var first = (stories[0] || "").match(/^County: (.*)$/m), cty = first ? first[1].replace(/[^A-Za-z]+/g, "") : "Story";
+    var dt = (stories[0] || "").match(/^Date: (\d{4}-\d{2}-\d{2})$/m);
+    var name = cty + "-" + (dt ? dt[1] : "story") + (pen ? "-" + pen : "") + ".txt";
+    var blob = new Blob([t.replace(/\n/g, "\r\n")], { type: "text/plain" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    $("status").textContent = "Saved as " + name + ". Upload it to the group's Files section.";
+  });
+  $("b-copy").addEventListener("click", function () {
+    var t = $("out").value; if (!t) { $("status").textContent = "Add a story first."; return; }
+    function done() { $("status").textContent = "Copied! Now paste it into the Town Crier group or a message to KHGN."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, fallback); } else { fallback(); }
+    function fallback() { var o = $("out"); o.removeAttribute("readonly"); o.select(); try { document.execCommand("copy"); done(); } catch (e) { $("status").textContent = "Select the text in the box and copy it by hand."; } o.setAttribute("readonly", ""); }
+  });
+})();
+</script>
+</body>
+</html>

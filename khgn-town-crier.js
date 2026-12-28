@@ -285,7 +285,8 @@
 
     /* "Search in" — show or search only one kind of story */
     var catCount = {};
-    arts.forEach(function (a) { var c = a.category || "Other"; catCount[c] = (catCount[c] || 0) + 1; });
+    function catsOf(a) { return (a.category || "Other").split(/\s*;\s*/).filter(Boolean); }
+    arts.forEach(function (a) { catsOf(a).forEach(function (c) { catCount[c] = (catCount[c] || 0) + 1; }); });
     if (obits.length) { catCount["Obituaries and Deaths"] = (catCount["Obituaries and Deaths"] || 0) + obits.length; }
     var catNames = Object.keys(catCount).sort();
     window.KHGN_CATEGORIES = catNames.map(function (c) { return { name: c, count: catCount[c] }; });
@@ -312,7 +313,7 @@
         var li = el("li"), link = el("a"); link.href = "#" + id;
         link.appendChild(document.createTextNode(a.title));
         if (a.place) { link.appendChild(el("span", "", a.place)); }
-        if (a.category) { link.appendChild(el("span", "tc-cat", a.category)); }
+        if (a.category) { catsOf(a).forEach(function (c) { link.appendChild(el("span", "tc-cat", c)); }); }
         if (a.feud) { link.appendChild(el("span", "tc-cat tc-feud", "Feud: " + a.feud)); }
         if (a.event) { link.appendChild(el("span", "tc-cat tc-event", "Event: " + a.event)); }
         if (a.source) { link.appendChild(el("span", "", a.source)); }
@@ -327,7 +328,7 @@
       var body = art.firstChild; body.id = a.id;
       if (a.category || a.feud || a.event) {
         var tags = el("p", "tc-tags");
-        if (a.category) { tags.appendChild(el("span", "tc-cat", a.category)); }
+        if (a.category) { catsOf(a).forEach(function (c) { tags.appendChild(el("span", "tc-cat", c)); }); }
         if (a.feud) { tags.appendChild(el("span", "tc-cat tc-feud", "Feud: " + a.feud)); }
         if (a.event) { tags.appendChild(el("span", "tc-cat tc-event", "Event: " + a.event)); }
         body.appendChild(tags);
@@ -343,9 +344,9 @@
       }
       var back = el("a", "", "Back to the list of articles"); back.href = arts.length ? "#tc-tocwrap" : "#town-crier"; links.appendChild(back);
       body.appendChild(links);
-      if (!feudMarked && /^feuds?$/i.test(a.category)) { art.id = "tc-feuds"; feudMarked = true; }
+      if (!feudMarked && catsOf(a).some(function (c) { return /^feuds?$/i.test(c); })) { art.id = "tc-feuds"; feudMarked = true; }
       wrap.appendChild(art);
-      items.push({ issue: a.issue, cat: a.category || "Other", box: art, toc: a.tocItem, text: (a.title + " " + a.place + " " + a.category + " " + a.feud + " " + a.event + " " + a.paras.join(" ")).toLowerCase() });
+      items.push({ issue: a.issue, cat: catsOf(a)[0], cats: catsOf(a), box: art, toc: a.tocItem, text: (a.title + " " + a.place + " " + a.category + " " + a.feud + " " + a.event + " " + a.paras.join(" ")).toLowerCase() });
     });
 
     if (obits.length) {
@@ -360,7 +361,7 @@
         if (o.source) { li.appendChild(el("span", "tc-osrc", "Source: " + o.source)); }
         if (o.credit) { li.appendChild(creditLine(o.credit)); }
         ol.appendChild(li);
-        items.push({ issue: o.issue, cat: "Obituaries and Deaths", box: li, toc: null, text: (o.name + " " + o.text).toLowerCase() });
+        items.push({ issue: o.issue, cat: "Obituaries and Deaths", cats: ["Obituaries and Deaths"], box: li, toc: null, text: (o.name + " " + o.text).toLowerCase() });
       });
       os.appendChild(ol);
       wrap.appendChild(os);
@@ -379,7 +380,7 @@
     function applyFilters(q) {
       var shown = 0;
       items.forEach(function (it) {
-        var ok = (!selIssue || it.issue === selIssue) && (!selCat || it.cat === selCat) && (!q || it.text.indexOf(q) !== -1);
+        var ok = (!selIssue || it.issue === selIssue) && (!selCat || it.cats.indexOf(selCat) !== -1) && (!q || it.text.indexOf(q) !== -1);
         it.box.hidden = !ok; if (it.toc) { it.toc.hidden = !ok; }
         if (ok) { shown++; }
       });
@@ -395,7 +396,7 @@
       chipBox.hidden = !selIssue;
       if (!selIssue) { return; }
       var cats = [];
-      items.forEach(function (it) { if ((!selIssue || it.issue === selIssue) && cats.indexOf(it.cat) === -1) { cats.push(it.cat); } });
+      items.forEach(function (it) { if (!selIssue || it.issue === selIssue) { it.cats.forEach(function (c) { if (cats.indexOf(c) === -1) { cats.push(c); } }); } });
       if (selCat && cats.indexOf(selCat) === -1) { selCat = ""; }
       cats.sort();
       [""].concat(cats).forEach(function (c) {
@@ -510,7 +511,7 @@
     }
 
     function scopeMsg() {
-      var n = items.filter(function (it) { return it.cat === selCat; }).length;
+      var n = items.filter(function (it) { return it.cats.indexOf(selCat) !== -1; }).length;
       return "Showing " + n + (n === 1 ? " story" : " stories") + " in " + selCat + ". Type a name above to search only these.";
     }
     function syncScope() {
