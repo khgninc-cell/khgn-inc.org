@@ -651,9 +651,39 @@
     add("p", "kc-gnote", "Source: American Battle Monuments Commission; National Archives (World War II Honor List of Dead and Missing, Kentucky, 1946, National Archives Identifier 305292); and U.S. Department of Veterans Affairs. These links open their sites in a new tab. KHGN, Inc. is not affiliated with any government agency.");
   }
 
+  /* ---- USGS Historical Topographic Maps (topoView) ---- */
+  function renderTopo(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    function btn(href, text) { var yl = add("ul", "kc-years kc-one"), li = document.createElement("li"), a = document.createElement("a"); yl.appendChild(li); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; a.setAttribute("aria-label", text + " (opens the U.S. Geological Survey site in a new tab)"); li.appendChild(a); return a; }
+    var statewide = document.body.hasAttribute("data-statewide"), cn = statewide ? "" : countyName().replace(/\s+County$/i, "");
+    add("h3", "", "Old Survey Maps, 1884 to 2006");
+    add("p", "", "Since the 1880s, the U.S. Geological Survey (USGS) has mapped the land: hills and hollows, creeks, ridges, roads, and the names people gave them. More than 178,000 of these maps, printed from 1884 to 2006, have been scanned and can be viewed and downloaded free through a USGS tool called topoView.");
+    add("p", "", "Most Kentucky counties have detailed maps from the 1950s and later. Some areas also have older maps, from the early 1900s, that show roads, creeks, towns, and place names with less detail. Some maps mark churches, schools, and cemeteries, but many small family cemeteries were left off.");
+    btn("https://ngmdb.usgs.gov/topoview/viewer/", "Open topoView");
+    add("h3", "", "Step by Step");
+    list("ol", [
+      "In the search box at the top, type a place and the word Kentucky: a town, a community, a creek, or " + (cn ? "\"" + cn + " County, Kentucky.\"" : "a county, such as \"Knox County, Kentucky.\""),
+      "The map moves to that place. Click on the spot you want.",
+      "A list of the maps that cover that spot appears, with the year each was printed. Each map is named for a town in it.",
+      "Start with the oldest year. Open it to view it, or download it to keep.",
+      "Open a newer year of the same map to see what changed."
+    ]);
+    add("h3", "", "Finding a Lost Cemetery");
+    list("ul", [
+      "Look at the names. A road, creek, branch, or hollow named for a cemetery, church, mill, or family often marks where one stood, such as a \"Cemetery Road\" or a \"Church Branch.\"",
+      "The fine print is hard to read in the viewer. You can try downloading the map (the JPEG or PDF choice) and opening it on your computer to enlarge it further. Results vary from map to map.",
+      "Note the creek and the ridge. Creeks and hills don't move, so they are the best way to find the same spot on a modern map.",
+      "Compare it with the county road maps from the 1930s and later. A cemetery on an old survey map may sit on a road that no longer exists.",
+      "Before you visit, ask the landowner's permission. Many old family cemeteries are on private land."
+    ]);
+    var rp = add("p"), ra = document.createElement("a"); ra.href = "#roadmaps"; ra.textContent = "Open the Old County Road Maps guide"; rp.appendChild(ra);
+    add("p", "kc-gnote", "Source: U.S. Geological Survey, Historical Topographic Map Collection, viewed through topoView. This link opens the USGS site in a new tab. KHGN, Inc. is not affiliated with the USGS or any government agency.");
+  }
+
   var RENDER = {
     locphotos: renderLocPhotos, newssearch: renderNewsSearch, uss: renderUSS, civilwar: renderCivilWar,
-    congress: renderCongress, kymaps: renderKyMaps, courts: renderCourts, milland: renderMilLand, freedmen: renderFreedmen, nara: renderNARA, roadmaps: renderRoadMaps, abmc: renderABMC, training: renderTraining
+    congress: renderCongress, kymaps: renderKyMaps, courts: renderCourts, milland: renderMilLand, freedmen: renderFreedmen, nara: renderNARA, roadmaps: renderRoadMaps, abmc: renderABMC, topo: renderTopo, training: renderTraining
   };
   window.KHGN_RESEARCH = {
     kinds: Object.keys(RENDER),
