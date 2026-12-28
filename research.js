@@ -597,9 +597,63 @@
     add("p", "kc-gnote", "Maps: Kentucky Transportation Cabinet, Division of Planning. KHGN links to these maps with the Cabinet's permission and does not copy or post them. KHGN, Inc. is not affiliated with the Transportation Cabinet or any government agency.");
   }
 
+  /* ---- American Battle Monuments Commission (overseas burials and the missing) ---- */
+  function renderABMC(box) {
+    function add(tag, cls, text, parent) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } (parent || box).appendChild(e); return e; }
+    function list(tag, items) { var l = add(tag); items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); }); return l; }
+    function btn(href, text, site) { var yl = add("ul", "kc-years kc-one"), li = document.createElement("li"), a = document.createElement("a"); yl.appendChild(li); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; a.setAttribute("aria-label", text + " (opens " + site + " in a new tab)"); li.appendChild(a); return a; }
+    add("h3", "", "Soldiers Buried Overseas: World War I and II");
+    add("p", "", "Many Kentucky families never brought their soldier home. If a grandfather or great-uncle died in World War I or World War II but has no grave here, he may rest in an American military cemetery overseas, or his name may be carved on a Wall of the Missing.");
+    add("p", "", "The American Battle Monuments Commission (ABMC) is the federal agency that cares for these cemeteries and memorials. Its free search covers more than 30,000 burials from World War I and more than 92,000 from World War II, along with those missing in action, lost, or buried at sea.");
+    var HONOR = {"adair":"1","allen":"1","anderson":"1","ballard":"1","barren":"1","bath":"2","bell":"2","boone":"2","bourbon":"2","boyd":"3","boyle":"3","bracken":"3","breathitt":"4","breckinridge":"4","bullitt":"4","butler":"4","caldwell":"5","calloway":"5","campbell":"5-6","carlisle":"6","carroll":"6","carter":"6","casey":"6","christian":"7","clark":"7","clay":"7","clinton":"7","crittenden":"8","cumberland":"8","daviess":"8","edmonson":"9","elliott":"9","estill":"9","fayette":"9-10","fleming":"10","floyd":"10-11","franklin":"11","fulton":"11","gallatin":"11","garrard":"11-12","grant":"12","graves":"12","grayson":"12","green":"12","greenup":"13","hancock":"13","hardin":"13","harlan":"13-14","harrison":"14","hart":"14-15","henderson":"15","henry":"15","hickman":"15","hopkins":"15-16","jackson":"16","jefferson":"16-20","jessamine":"20","johnson":"20-21","kenton":"21-22","knott":"22","knox":"22-23","larue":"23","laurel":"23","lawrence":"23","lee":"23-24","leslie":"24","letcher":"24","lewis":"24-25","lincoln":"25","livingston":"25","logan":"25","lyon":"25","madison":"26","magoffin":"27","marion":"27","marshall":"27","martin":"27","mason":"27-28","mccracken":"25-26","mccreary":"26","mclean":"26","meade":"28","menifee":"28","mercer":"28","metcalfe":"28","monroe":"28","montgomery":"29","morgan":"29","muhlenberg":"29","nelson":"29","nicholas":"30","ohio":"30","oldham":"30","owen":"30","owsley":"30","pendleton":"30","perry":"30-31","pike":"31-32","powell":"32","pulaski":"32-33","robertson":"33","rockcastle":"33","rowan":"33","russell":"33","scott":"33","shelby":"34","simpson":"34","spencer":"34","taylor":"34","todd":"34","trigg":"34","trimble":"34","union":"34-35","warren":"35","washington":"35","wayne":"35","webster":"36","whitley":"36","wolfe":"36","woodford":"36"};
+    var hcn = document.body.hasAttribute("data-statewide") ? "" : countyName().replace(/\s+County$/i, ""), hp = HONOR[hcn.toLowerCase()];
+    add("h3", "", hp ? hcn + " County's World War II Honor List" : "Kentucky's World War II Honor List, by County");
+    if (hp) {
+      var hr = hp.split("-"), pg = hr.length < 2 ? "page " + hp : "pages " + hr[0] + (Number(hr[1]) - Number(hr[0]) > 1 ? " through " : " and ") + hr[1];
+      add("p", "", "In 1946, the War Department printed a list of every Army and Army Air Forces soldier from Kentucky who died or was missing in World War II, arranged by county. " + hcn + " County's soldiers are on " + pg + ". Each entry gives the soldier's name, serial number, rank, and how he died.");
+    } else {
+      add("p", "", "In 1946, the War Department printed a list of every Army and Army Air Forces soldier from Kentucky who died or was missing in World War II, arranged by county, then by name. Each entry gives the soldier's name, serial number, rank, and how he died. Each county hub tells you which page to open.");
+    }
+    if (hp) {
+      var hrr = hp.split("-"), pl = add("ul", "kc-years");
+      for (var n = Number(hrr[0]); n <= Number(hrr[hrr.length - 1]); n++) {
+        var pli = document.createElement("li"), pa = document.createElement("a"); pl.appendChild(pli);
+        pa.href = "https://nara-media-001.s3.amazonaws.com/arcmedia/media/images/28/30/28-" + (2924 + n) + "a.gif"; pa.target = "_blank"; pa.rel = "noopener"; pa.textContent = "Page " + n;
+        pa.setAttribute("aria-label", hcn + " County Honor List, page " + n + " (opens the National Archives page image in a new tab)"); pli.appendChild(pa);
+      }
+      add("p", "kc-hint", "Each page holds several counties. Look for the county name in capital letters, then the names below it, listed A to Z. Zoom in to read the small print.");
+    }
+    btn("https://www.archives.gov/research/military/ww2/army-casualties/kentucky.html", hp ? "All Kentucky counties: the full Honor List" : "Open Kentucky's Honor List at the National Archives", "the National Archives site");
+    add("p", "kc-hint", "Connect the dots: find the name and serial number here, then search that serial number at ABMC, below, to see where he rests. Sailors and Marines are on a separate Kentucky list, arranged by name, not by county.");
+    var nv = add("p"), na = document.createElement("a"); na.href = "https://www.archives.gov/research/military/ww2/navy-casualties/kentucky.html"; na.target = "_blank"; na.rel = "noopener"; na.textContent = "Navy, Marine Corps, and Coast Guard casualties from Kentucky"; nv.appendChild(na);
+    add("h3", "", "Start Here: Kentucky's List at ABMC");
+    add("p", "", "ABMC lists everyone who entered the service from Kentucky. It is a long list, so it works best when you scroll it for a surname.");
+    btn("https://abmc.gov/db-place-entry/kentucky", "Kentucky Service Members at ABMC", "the ABMC site");
+    add("h3", "", "Search by Name");
+    btn("https://weremember.abmc.gov/s", "Search ABMC Burials and Memorials", "the ABMC site");
+    list("ol", [
+      "Type the last name, and the first name if you know it.",
+      "Choose Kentucky as the place of entry. This is the state where he entered the service, which is usually, but not always, his home state.",
+      "Choose the war to narrow the list.",
+      "Open his record. It shows his rank, unit, branch, date of death, awards, and where he is buried or where his name is listed on a memorial. Many records also have a short note about how he died.",
+      "Write down the cemetery and his grave location, or the memorial where his name is listed. Each record also offers a free Memorial Certificate you can print for the family."
+    ]);
+    add("h3", "", "Search Tips");
+    list("ul", [
+      "Try initials and nicknames. Records often use the name as the Army wrote it, such as \"Wm. H.\"",
+      "If you know his service number, search by that. It finds the right man even when the name is common.",
+      "No luck? He may have entered the service from another state. Change the place of entry to \"Any.\""
+    ]);
+    add("h3", "", "If He Was Brought Home");
+    add("p", "", "This search does not include soldiers who died overseas and were brought back to the United States for burial. For them, and for veterans buried in national cemeteries or with a government headstone, use the VA's Nationwide Gravesite Locator. It also lists veterans with government headstones in family and church cemeteries, including some Confederate soldiers, and spouses buried with veterans in national cemeteries. Search by last name, and add a first name or dates to narrow the list.");
+    btn("https://gravelocator.cem.va.gov/", "VA Nationwide Gravesite Locator", "the Department of Veterans Affairs site");
+    add("p", "", "The Honolulu Memorial also honors service members missing from the Korean and Vietnam Wars.");
+    add("p", "kc-gnote", "Source: American Battle Monuments Commission; National Archives (World War II Honor List of Dead and Missing, Kentucky, 1946, National Archives Identifier 305292); and U.S. Department of Veterans Affairs. These links open their sites in a new tab. KHGN, Inc. is not affiliated with any government agency.");
+  }
+
   var RENDER = {
     locphotos: renderLocPhotos, newssearch: renderNewsSearch, uss: renderUSS, civilwar: renderCivilWar,
-    congress: renderCongress, kymaps: renderKyMaps, courts: renderCourts, milland: renderMilLand, freedmen: renderFreedmen, nara: renderNARA, roadmaps: renderRoadMaps, training: renderTraining
+    congress: renderCongress, kymaps: renderKyMaps, courts: renderCourts, milland: renderMilLand, freedmen: renderFreedmen, nara: renderNARA, roadmaps: renderRoadMaps, abmc: renderABMC, training: renderTraining
   };
   window.KHGN_RESEARCH = {
     kinds: Object.keys(RENDER),
