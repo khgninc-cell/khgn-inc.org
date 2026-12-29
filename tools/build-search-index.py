@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""KHGN, Inc. maintenance tool: rebuild search-index.json (stories and obituaries) and the
-story counts on /town-crier.html from the county story files. Run from the site's top folder:
+"""KHGN, Inc. maintenance tool: rebuild search-index.json (stories and obituaries), the
+story counts on /town-crier.html, and sitemap.xml, from the site's files. Run from the site's top folder:
     python3 tools/build-search-index.py
 County facts and photograph records already in the index are kept as they are."""
 import json, os, re, datetime
@@ -49,6 +49,40 @@ def county_name(slug, old):
     return 'Kentucky' if slug == 'kentucky' else slug.title() + ' County'
 
 def read(p): return open(p, encoding='utf-8').read() if os.path.exists(p) else ''
+
+def git_date(paths):
+    import subprocess
+    best = ''
+    for p in paths:
+        if not os.path.exists(p): continue
+        d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', p], capture_output=True, text=True).stdout.strip()
+        if not d: d = datetime.date.today().isoformat()
+        best = max(best, d)
+    return best or datetime.date.today().isoformat()
+
+def build_sitemap():
+    SITE = 'https://khgn-inc.org'
+    skip = {'404.html', 'training.html'}
+    urls = [(SITE + '/', git_date(['index.html']))]
+    for f in sorted(os.listdir('.')):
+        if not f.endswith('.html') or f == 'index.html' or f in skip: continue
+        head = open(f, encoding='utf-8', errors='ignore').read(4000).lower()
+        if re.search(r'name="robots"\s+content="[^"]*noindex', head): continue
+        urls.append((SITE + '/' + f, git_date([f])))
+    for slug in sorted(os.listdir('counties')):
+        d = os.path.join('counties', slug)
+        if not os.path.isfile(os.path.join(d, 'index.html')): continue
+        urls.append((SITE + '/counties/%s/' % slug, git_date([os.path.join(d, 'index.html')])))
+        tc = os.path.join(d, 'town-crier.html')
+        if os.path.exists(tc):
+            urls.append((SITE + '/counties/%s/town-crier.html' % slug, git_date([tc] + [os.path.join(d, n) for n in ('news.txt', 'other-news.txt', 'obituaries.txt')])))
+        cm = os.path.join(d, 'community.html')
+        if os.path.exists(cm): urls.append((SITE + '/counties/%s/community.html' % slug, git_date([cm])))
+    with open('sitemap.xml', 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u, d in urls: f.write('  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, d))
+        f.write('</urlset>\n')
+    return len(urls)
 
 def main():
     idx = json.load(open('search-index.json', encoding='utf-8'))
@@ -105,6 +139,7 @@ def main():
         s = re.sub(r'Read the Statewide Edition \(\d+ stor(?:y|ies)\)', 'Read the Statewide Edition (%s)' % plural(counts['kentucky'][1]), s)
     open(p, 'w', encoding='utf-8').write(s)
     print('stories and obituaries:', len(recs), '| kept facts and photos:', len(keep), '| editions with stories:', len([k for k in counts if k != 'kentucky']))
+    print('sitemap pages:', build_sitemap())
     for sl, (cn, n) in sorted(counts.items()): print('  ', cn, n)
 
 if __name__ == '__main__': main()
