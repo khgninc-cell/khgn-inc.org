@@ -1,0 +1,24 @@
+# Wolfe County, stories from OTHER newspapers. Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Miscellaneous
+# Date is the issue date, written year-month-day, like 1905-01-13.
+Title: Masonic Officers at Lee City, January 1905
+Category: Lodges and Fraternal Orders
+Date: 1905-01-13
+Place: Lee City, Wolfe County, Kentucky
+Source: Breathitt County News (Jackson, Ky.), January 13, 1905, page 1
+Link: https://www.loc.gov/resource/sn86069667/1905-01-13/ed-1/?sp=1&r=0.277,0.688,0.186,0.097,0
+Credit: 'Tombstone,' statewide team
+Masonic Officers at Lee City
+The Masonic Lodge at Lee City elected the following Officers:
+H. L. Taulbee, M. W.
+J. D. Reynolds, S. W,
+Floyd Arnett, J. W.
+C. B. Allen, Treasurer
+J. S. Taulbee, Secretary
+William Williams, S. D.
+J. M. Mullins, J. D.
+---
