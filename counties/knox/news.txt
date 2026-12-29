@@ -1,8 +1,8 @@
 # Knox County, The Town Crier. Articles are separated by a line of three dashes ---
 # Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
-# Categories (use exactly one per article): Local News | Community Letters | Business and Advertisements |
-#   Candidates and Elections | Obituaries and Deaths | Marriages | Births | Courts and Crime | Feuds | Churches |
-#   Schools | Military | Miscellaneous
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Miscellaneous
 # Date is the issue date, written year-month-day, like 1904-02-19.
 Town Crier style: whole paper
 Title: King News, January 1922

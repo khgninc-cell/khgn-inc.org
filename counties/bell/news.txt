@@ -1,11 +1,11 @@
 # Bell County, The Town Crier. Articles are separated by a line of three dashes ---
 # Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
-# Categories (use exactly one per article): Local News | Community Letters | Business and Advertisements |
-#   Candidates and Elections | Obituaries and Deaths | Marriages | Births | Courts and Crime | Feuds | Churches |
-#   Schools | Military | Miscellaneous
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Miscellaneous
 # Date is the issue date, written year-month-day, like 1904-02-19.
 Title: Married at Knoxville: Robert Euster and Tillie Horr, June 1899
-Category: Marriages
+Category: Engagements and Marriages
 Date: 1899-06-17
 Place: Knoxville, Tennessee (the couple lived in Pineville, Bell County)
 Source: The Middlesborough News (Middlesborough, Ky.), June 17, 1899, page 7
@@ -16,16 +16,16 @@ Mr. and Mrs. Euster returned to this city Thursday evening, and yesterday went t
 ---
 # Owen County, The Town Crier. Articles are separated by a line of three dashes ---
 # Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
-# Categories (use exactly one per article): Local News | Community Letters | Business and Advertisements |
-#   Candidates and Elections | Obituaries and Deaths | Marriages | Births | Courts and Crime | Feuds | Churches |
-#   Schools | Military | Miscellaneous
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Miscellaneous
 # Date is the issue date, written year-month-day, like 1904-02-19.
 ---
 # Bell County, The Town Crier. Articles are separated by a line of three dashes ---
 # Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
-# Categories (use exactly one per article): Local News | Community Letters | Business and Advertisements |
-#   Candidates and Elections | Obituaries and Deaths | Marriages | Births | Courts and Crime | Feuds | Churches |
-#   Schools | Military | Miscellaneous
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Miscellaneous
 # Date is the issue date, written year-month-day, like 1904-02-19.
 Title: The Racket Store, J. Goodfriend, Proprietor, Advertisement, June 1899
 Category: Business and Advertisements
@@ -45,9 +45,9 @@ J. Goodfriend, Proprietor — Telephone 41
 ---
 # Bell County, The Town Crier. Articles are separated by a line of three dashes ---
 # Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
-# Categories (use exactly one per article): Local News | Community Letters | Business and Advertisements |
-#   Candidates and Elections | Obituaries and Deaths | Marriages | Births | Courts and Crime | Feuds | Churches |
-#   Schools | Military | Miscellaneous
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Miscellaneous
 # Date is the issue date, written year-month-day, like 1904-02-19.
 Title: Edwards House, Pineville, Advertisement, June 1899
 Category: Business and Advertisements
@@ -64,9 +64,9 @@ $2 per day — UNCLE DAN, Manager
 ---
 # Bell County, The Town Crier. Articles are separated by a line of three dashes ---
 # Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
-# Categories (use exactly one per article): Local News | Community Letters | Business and Advertisements |
-#   Candidates and Elections | Obituaries and Deaths | Marriages | Births | Courts and Crime | Feuds | Churches |
-#   Schools | Military | Miscellaneous
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Miscellaneous
 # Date is the issue date, written year-month-day, like 1904-02-19.
 Title: Announcement: J. Clifford McCain Takes Charge of the City Steam Laundry, June 1899
 Category: Business and Advertisements
@@ -119,9 +119,9 @@ M. S. CALLISON, Funeral Director and Embalmer. All that is latest and best in th
 ---
 # Bell County, The Town Crier. Articles are separated by a line of three dashes ---
 # Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
-# Categories (use exactly one per article): Local News | Community Letters | Business and Advertisements |
-#   Candidates and Elections | Obituaries and Deaths | Marriages | Births | Courts and Crime | Feuds | Churches |
-#   Schools | Military | Miscellaneous
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Miscellaneous
 # Date is the issue date, written year-month-day, like 1904-02-19.
 Title: A Life Sentence: Trial of D. M. Sampson, June 1899
 Category: Courts and Crime

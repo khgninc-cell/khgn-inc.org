@@ -1,8 +1,8 @@
 # Allen County, The Town Crier. Articles are separated by a line of three dashes ---
 # Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
-# Categories (use exactly one per article): Local News | Community Letters | Business and Advertisements |
-#   Candidates and Elections | Obituaries and Deaths | Marriages | Births | Courts and Crime | Feuds | Churches |
-#   Schools | Military | Miscellaneous
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Miscellaneous
 # Date is the issue date, written year-month-day, like 1919-01-09.
 Title: Prominent Doctor Dies Suddenly: Dr. A. L. Wagoner, January 1919
 Category: Obituaries and Deaths
@@ -20,7 +20,7 @@ The pall bearers are: W. H. Carlton, J. R. Bratton, Jesse Field, W. E. Lampkin, 
 The funeral party expects to reach Scottsville Monday.
 ---
 Title: Hinton-Mayhew: Roy Hinton and Tula Mayhew Married, January 1919
-Category: Marriages
+Category: Engagements and Marriages
 Date: 1919-01-09
 Source: The Citizen=Times (Scottsville, Ky.), January 9, 1919, page 2
 Link: https://www.loc.gov/resource/sn86069484/1919-01-09/ed-1/?sp=2&st=image&clip=2438,3443,657,541&ciw=723&rot=0
