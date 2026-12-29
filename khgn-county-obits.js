@@ -757,7 +757,7 @@
   var DEFAULT_ABOUT = [
     "Short: Independent of local historical and genealogical societies.",
     "## About KHGN, Inc.",
-    "KHGN, Inc. (Kentucky History and Genealogy Network, Inc.) is a 501(c)(3) nonprofit. It is independent of, and not affiliated with, any county historical or genealogical society. We encourage you to support your local society.",
+    "KHGN, Inc. (Kentucky History and Genealogy Network, Inc.) is a 501(c)(3) nonprofit. It is independent of, and not affiliated with, any county historical or genealogical society. We encourage you to visit your local society and library, and to take part in their programs.",
     "",
     "Our research is free. Volunteers transcribe items from public records and newspapers at least 100 years old, list the source for each one, and link to the original wherever we can."
   ].join("\n");
