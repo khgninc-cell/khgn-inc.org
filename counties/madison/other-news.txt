@@ -1,0 +1,24 @@
+# Madison County, stories from OTHER newspapers. Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Miscellaneous
+# Date is the issue date, written year-month-day, like 1915-10-28.
+Title: Richmond Heating and Plumbing Co., October 1915
+Category: Business and Advertisements
+Date: 1915-10-28
+Place: Richmond, Madison County, Kentucky
+Source: The Hazard Herald (Hazard, Ky.), October 28, 1915, page 4
+Link: https://www.loc.gov/resource/sn85052003/1915-10-28/ed-1/?sp=4
+Credit: 'Tombstone,' statewide team
+For Estimates and Information on
+Plumbing
+Water Supplies
+and Sewerage Systems
+Steam, Hot Air and Water Heating
+Electric Wiring and Engineering
+Call on or write
+RICHMOND HEATING AND PLUMBING CO.
+RICHMOND, KENTUCKY
+---
