@@ -2,7 +2,7 @@
 # Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
 # Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
 #   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
-#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Miscellaneous
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Faces and Places | Miscellaneous
 # Date is the issue date, written year-month-day, like 1915-10-28.
 Title: Professional Cards, October 1915
 Category: Business and Advertisements
@@ -73,4 +73,17 @@ See
 LEWIS HAYS, Jr., - Manager
 Office in Bowman & Morgan Bld.
 v5-11-1y Hazard, Ky.
+---
+Title: Sherman H. Campbell for County Court Clerk, June 1925
+Category: Candidates and Elections; Faces and Places
+Date: 1925-06-12
+Place: Yerkes, Perry County, Kentucky
+Source: The Hazard Herald (Hazard, Ky.), June 12, 1925, page 1
+Link: https://www.loc.gov/resource/sn85052003/1925-06-12/ed-1/?sp=1&r=0.481,0.713,0.806,0.419,0
+Credit: 'Tombstone,' statewide team
+[Photograph of a man in a suit and tie]
+SHERMAN H. CAMPBELL
+OF YERKES, KENTUCKY
+FOR COUNTY COURT CLERK
+Subject to the action of the Republican Primary, [illegible]st. 1925.
 ---

@@ -216,7 +216,7 @@ textarea{min-height:220px;line-height:1.5}
       <p class="hint">Pick the best fit. Not sure? Choose "Not sure" and we will pick one.</p></div>
     <div class="field"><label for="f-cat2">Second category <span class="opt">(only if it fits two)</span></label>
       <select id="f-cat2"></select>
-      <p class="hint">Example: a soldier who came home and started school fits Military and Schools and Learning.</p></div>
+      <p class="hint">Example: a soldier who came home and started school fits Military and Schools and Learning. A story with a printed photograph or drawing of a person or place also gets Faces and Places.</p></div>
   </div>
   <div class="field"><label for="f-place">Place <span class="opt">(if you know it)</span></label>
     <input type="text" id="f-place">
@@ -254,7 +254,7 @@ textarea{min-height:220px;line-height:1.5}
 </div>
 <script>
 (function () {
-  var CATS = ["Local News", "Community Letters", "Obituaries and Deaths", "Engagements and Marriages", "Visitors", "Lodges and Fraternal Orders", "Schools and Learning", "Courts and Crime", "Feuds", "Military", "Business and Advertisements", "Candidates and Elections", "Covered Bridges"];
+  var CATS = ["Local News", "Community Letters", "Obituaries and Deaths", "Engagements and Marriages", "Visitors", "Lodges and Fraternal Orders", "Faces and Places", "Schools and Learning", "Courts and Crime", "Feuds", "Military", "Business and Advertisements", "Candidates and Elections", "Covered Bridges"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function $(id) { return document.getElementById(id); }
   var c1 = $("f-cat"), c2 = $("f-cat2");
