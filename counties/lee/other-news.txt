@@ -1,0 +1,16 @@
+# Lee County, stories from OTHER newspapers. Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Faces and Places | Sports and Recreation | Mining and Industry | Miscellaneous
+# Date is the issue date, written year-month-day, like 1905-01-13.
+Title: Coal Mine and Land Sold, January 1905
+Category: Mining and Industry
+Date: 1905-01-13
+Place: Beattyville, Lee County, Kentucky
+Source: Breathitt County News (Jackson, Ky.), January 13, 1905, page 2
+Link: https://www.loc.gov/resource/sn86069667/1905-01-13/ed-1/?sp=2&st=image&r=0.493,0.705,0.32,0.127,0
+Credit: 'TreasureTradin'
+L. C. Norman & Son, wholesale coal merchants of Lexington, have sold their interest in coal mines operated by them in Lee county to the Central Coal Company of Lexington, which has been reorganized with J.C. Richardson, president, and Dr. J. E. Neely, secretary. Attilla Norman, son of L. C. Norman, has bought 640 acres of fine coal land on the L. & A. railroad near Beattyville and will shortly begin development.
+---
