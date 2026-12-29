@@ -20,6 +20,15 @@
       ".khgn-sections a{display:inline-flex;align-items:center;min-height:54px;padding:12px 22px;border-radius:10px;font:700 19px 'Public Sans',Arial,sans-serif;text-decoration:none;background:#1C140F;color:#EDE0C8;border:2px solid #B08D57}" +
       ".khgn-sections a:hover{background:#3A2C20;color:#F6D57A}" +
       ".khgn-sections a[aria-current=page]{background:#D4AF6A;color:#1C140F;border-color:#D4AF6A}" +
+      ".khgn-sections a[data-sec]{border-width:3px}" +
+      ".khgn-sections a[data-sec=hub]{border-color:#D4AF6A}" +
+      ".khgn-sections a[data-sec=crier]{border-color:#B5523F}" +
+      ".khgn-sections a[data-sec=community]{border-color:#4F86B8}" +
+      ".khgn-sections a[data-sec=search]{border-color:#7FA383}" +
+      ".khgn-sections a[data-sec=hub][aria-current=page]{background:#D4AF6A;color:#1C140F}" +
+      ".khgn-sections a[data-sec=crier][aria-current=page]{background:#7A2A1E;color:#fff;border-color:#B5523F}" +
+      ".khgn-sections a[data-sec=community][aria-current=page]{background:#2F5F8A;color:#fff;border-color:#4F86B8}" +
+      ".khgn-sections a[data-sec=search][aria-current=page]{background:#5E7D62;color:#fff;border-color:#7FA383}" +
       ".khgn-sections a:focus-visible{outline:4px solid #F6D57A;outline-offset:3px}" +
       ".khgn-sections button{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:12px 22px;border-radius:10px;font:700 19px 'Public Sans',Arial,sans-serif;background:#1C140F;color:#EDE0C8;border:2px solid #B08D57;cursor:pointer}" +
       ".khgn-sections button:hover,.khgn-sections button[aria-expanded=true]{background:#3A2C20;color:#F6D57A}" +
@@ -34,12 +43,12 @@
     var nav = document.createElement("nav"); nav.setAttribute("aria-label", "KHGN sections");
     var ul = document.createElement("ul"); ul.className = "khgn-sections"; nav.appendChild(ul);
     var base = "/counties/" + slug + "/";
-    [["County Hub", base, here === "hub"],
-     ["The Town Crier", base + "town-crier.html", here === "crier"],
-     ["Community", base + "community.html", here === "community"],
-     ["Search Records", "/search.html?county=" + encodeURIComponent(slug), false]].forEach(function (t) {
+    [["County Hub", base, here === "hub", "hub"],
+     ["The Town Crier", base + "town-crier.html", here === "crier", "crier"],
+     ["Community", base + "community.html", here === "community", "community"],
+     ["Search Records", "/search.html?county=" + encodeURIComponent(slug), false, "search"]].forEach(function (t) {
       var li = document.createElement("li"), a = document.createElement("a");
-      a.href = t[1]; a.textContent = t[0];
+      a.href = t[1]; a.textContent = t[0]; a.setAttribute("data-sec", t[3]);
       if (t[2]) { a.setAttribute("aria-current", "page"); }
       li.appendChild(a); ul.appendChild(li);
     });
