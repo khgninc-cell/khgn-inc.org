@@ -124,7 +124,7 @@ button{font:inherit;font-weight:800;font-size:20px;min-height:54px;padding:12px 
 (function () {
   "use strict";
   var RECS = [], ready = false;
-  var TYPES = ["Obituaries and Deaths","Engagements and Marriages","Births","Courts and Crime","Feuds","Churches","Schools","Military","Local News","Community Letters","Visitors","Lodges and Fraternal Orders","Business and Advertisements","Candidates and Elections","Miscellaneous","Photographs","County facts"];
+  var TYPES = ["Obituaries and Deaths","Engagements and Marriages","Births","Courts and Crime","Feuds","Churches","Schools and Learning","Military","Local News","Community Letters","Visitors","Lodges and Fraternal Orders","Business and Advertisements","Candidates and Elections","Miscellaneous","Photographs","County facts"];
   var $ = function (id) { return document.getElementById(id); };
   var form = $("f"), status = $("status"), out = $("results"), sec = $("results-sec");
 
@@ -196,7 +196,7 @@ button{font:inherit;font-weight:800;font-size:20px;min-height:54px;padding:12px 
     var found = [];
     RECS.forEach(function (r) {
       if (county && r.s !== county) { return; }
-      if (type && r.k !== type) { return; }
+      if (type && (r.k || "").split(/\s*;\s*/).indexOf(type) === -1) { return; }
       if (!isNaN(from) && (!r.y || r.y < from)) { return; }
       if (!isNaN(to) && (!r.y || r.y > to)) { return; }
       var text = hay(r), ranges = [];
