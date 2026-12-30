@@ -3,6 +3,7 @@
 # Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
 #   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
 #   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Faces and Places | Sports and Recreation | Mining and Industry | Miscellaneous
+# Photo: (optional) a zoomed link that opens on the photograph.
 # Date is the issue date, written year-month-day, like 1919-01-09.
 Title: Prominent Doctor Dies Suddenly: Dr. A. L. Wagoner, January 1919
 Category: Obituaries and Deaths
@@ -32,6 +33,7 @@ Date: 1913-03-06
 Place: Scottsville, Allen County, Kentucky
 Source: The Citizen (Scottsville, Ky.), March 6, 1913, page 1
 Link: https://www.loc.gov/resource/sn92056606/1913-03-06/ed-1/?sp=1&r=0.014,0.638,0.561,0.291,0
+Photo: https://www.loc.gov/resource/sn92056606/1913-03-06/ed-1/?sp=1&r=-0.073,0.188,0.807,0.419,0
 Credit: 'Tombstone,' statewide team
 A GOOD RECORD FOR HIS PLATFORM
 THURMAN B. DIXON
