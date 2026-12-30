@@ -1,0 +1,20 @@
+# Martin County, stories from OTHER newspapers. Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Faces and Places | Sports and Recreation | Mining and Industry | Miscellaneous
+# Date is the issue date, written year-month-day, like 1909-05-14.
+Title: David Delong Killed: Caught by a Rolling Saw Log, May 1909
+Category: Obituaries and Deaths; Mining and Industry
+Date: 1909-05-14
+Place: Near the Breaks of Sandy
+Source: The Big Sandy News (Louisa, Ky.), May 14, 1909, page 1
+Link: https://www.loc.gov/resource/sn83004226/1909-05-14/ed-1/?sp=1&r=0.407,0.787,0.292,0.152,0
+Credit: 'Tombstone,' statewide team
+DAVID DELONG KILLED.
+Caught by a Rolling Saw Log and Almost Instant Death Results.
+David Delong, of Martin County, was killed near the Breaks of Sandy last Friday by a log rolling over him.
+He was in the employ of the Yellow Poplar Lumber Company, and at the time of the accident was assisting in unloading a logging train. The logs were being run into the Levisa fork of Big Sandy river at a point opposite the mouth of Pound river in Virginia. A tram road brings the logs to the river at that point. Mr. Delong died in twelve minutes after the accident.
+Mr. Delong had been a faithful employee of this company filling many important positions. His father and people live in Martin county and his body was sent there for burial.
+The victim of this accident was about 35 years old and unmarried. He was a son of Hon. J. P. Delong, who represented the counties of Martin and Jahnson [sic, Johnson] in the Kentucky Legislature a few years ago. Miss Lutie Delong, formerly a teacher in the Kentucky Normal College at this place, is a sister of the man who was killed.
