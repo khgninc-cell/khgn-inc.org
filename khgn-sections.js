@@ -52,6 +52,32 @@
       if (t[2]) { a.setAttribute("aria-current", "page"); }
       li.appendChild(a); ul.appendChild(li);
     });
+    /* Categories: on the Town Crier pages, the same category list as the hub's menu */
+    var cp = null, cb = null;
+    if (here === "crier") {
+      var cli = document.createElement("li"); cb = document.createElement("button");
+      cb.type = "button"; cb.textContent = "Categories \u25BE";
+      cb.setAttribute("aria-expanded", "false"); cb.setAttribute("aria-controls", "khgn-cats");
+      cli.appendChild(cb); ul.appendChild(cli);
+      cp = document.createElement("div"); cp.id = "khgn-cats"; cp.className = "khgn-train"; cp.hidden = true;
+      nav.appendChild(cp);
+      cp.addEventListener("click", function (e) {
+        var a = e.target.closest ? e.target.closest("a[data-cat]") : null; if (!a) { return; }
+        e.preventDefault(); setC(false);
+        var c = a.getAttribute("data-cat");
+        if (window.KHGN_SHOW_CATEGORY) { window.KHGN_SHOW_CATEGORY(c); } else { location.hash = "cat=" + encodeURIComponent(c); }
+        var t = document.getElementById("town-crier"); if (t) { t.scrollIntoView({ behavior: "smooth" }); }
+      });
+    }
+    function fillCats() {
+      var list = window.KHGN_CATEGORIES || [];
+      if (!list.length) { cp.innerHTML = "<h2>Categories</h2><p>The stories are still loading. Please try again in a moment.</p>"; return; }
+      var h = "<h2>Categories</h2><p>Show only the stories of one kind.</p>";
+      list.forEach(function (c) { h += '<a class="ghost" href="#cat=' + encodeURIComponent(c.name) + '" data-cat="' + c.name.replace(/"/g, "&quot;") + '">' + c.name + " (" + c.count + ")</a>"; });
+      h += '<p style="margin-top:12px"><a href="#" data-cat="">Show all stories</a></p>';
+      cp.innerHTML = h;
+    }
+    function setC(o) { if (!cp) { return; } if (o) { fillCats(); setOpen(false); setG(false); } cp.hidden = !o; cb.setAttribute("aria-expanded", o ? "true" : "false"); }
     /* Research Guides: on the Town Crier pages, one click to each hub guide */
     var gp = null, gb = null;
     if (here === "crier") {
@@ -82,16 +108,18 @@
       '<p>Then learn <strong>The Perfect Post</strong> and <strong>Writing for The Town Crier</strong>, and enroll as a volunteer when you are ready to choose your path.</p>' +
       '<a href="/tipple-trial.html">Start the Tipple Trial</a><a class="ghost" href="/get-involved.html">See all the ways to volunteer</a>';
     nav.appendChild(tp);
-    function setOpen(o) { tp.hidden = !o; tb.setAttribute("aria-expanded", o ? "true" : "false"); if (o && gp) { setG(false); } }
-    function setG(o) { if (!gp) { return; } gp.hidden = !o; gb.setAttribute("aria-expanded", o ? "true" : "false"); if (o) { setOpen(false); } }
+    function setOpen(o) { tp.hidden = !o; tb.setAttribute("aria-expanded", o ? "true" : "false"); if (o && gp) { setG(false); } if (o) { setC(false); } }
+    function setG(o) { if (!gp) { return; } gp.hidden = !o; gb.setAttribute("aria-expanded", o ? "true" : "false"); if (o) { setOpen(false); setC(false); } }
     tb.addEventListener("click", function () { setOpen(tp.hidden); });
     if (gb) { gb.addEventListener("click", function () { setG(gp.hidden); }); }
+    if (cb) { cb.addEventListener("click", function () { setC(cp.hidden); }); }
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") { return; }
       if (!tp.hidden) { setOpen(false); tb.focus(); }
       if (gp && !gp.hidden) { setG(false); gb.focus(); }
+      if (cp && !cp.hidden) { setC(false); cb.focus(); }
     });
-    document.addEventListener("click", function (e) { if (!nav.contains(e.target)) { setOpen(false); setG(false); } });
+    document.addEventListener("click", function (e) { if (!nav.contains(e.target)) { setOpen(false); setG(false); setC(false); } });
     var after = here === "crier" ? document.querySelector(".tc-masthead") : null;
     after = after || document.querySelector("p.legal") || document.querySelector("h1");
     if (after) { after.parentNode.insertBefore(nav, after.nextSibling); }
