@@ -80,6 +80,7 @@ Date: 1925-06-12
 Place: Yerkes, Perry County, Kentucky
 Source: The Hazard Herald (Hazard, Ky.), June 12, 1925, page 1
 Link: https://www.loc.gov/resource/sn85052003/1925-06-12/ed-1/?sp=1&r=0.481,0.713,0.806,0.419,0
+Photo: https://www.loc.gov/resource/sn85052003/1925-06-12/ed-1/?sp=1&r=0.481,0.713,0.807,0.419,0
 Credit: 'Tombstone,' statewide team
 [Photograph of a man in a suit and tie]
 SHERMAN H. CAMPBELL
@@ -138,6 +139,7 @@ Date: 1925-06-12
 Place: Perry County, Kentucky
 Source: The Hazard Herald (Hazard, Ky.), June 12, 1925, page 2
 Link: https://www.loc.gov/resource/sn85052003/1925-06-12/ed-1/?sp=2&r=-0.02,0.729,0.338,0.176,0
+Photo: https://www.loc.gov/resource/sn85052003/1925-06-12/ed-1/?sp=2&r=-0.02,0.729,0.339,0.176,0
 Credit: 'Tombstone,' statewide team
 FOR SHERIFF
 RICHMOND COMBS
@@ -152,6 +154,7 @@ Date: 1925-06-19
 Place: Perry County, Kentucky
 Source: The Hazard Herald (Hazard, Ky.), June 19, 1925, page 2
 Link: https://www.loc.gov/resource/sn85052003/1925-06-19/ed-1/?sp=2&st=image&r=-0.008,1.042,0.406,0.211,0
+Photo: https://www.loc.gov/resource/sn85052003/1925-06-19/ed-1/?sp=2&st=image&r=-0.008,1.042,0.406,0.211,0
 Credit: 'Tombstone,' statewide team
 FOR COUNTY JUDGE
 [Photograph of a man in a suit and tie]
@@ -166,6 +169,7 @@ Date: 1925-06-19
 Place: Heiner, Perry County, Kentucky
 Source: The Hazard Herald (Hazard, Ky.), June 19, 1925, page 2
 Link: https://www.loc.gov/resource/sn85052003/1925-06-19/ed-1/?sp=2&st=image&r=0.021,0.955,0.196,0.102,0
+Photo: https://www.loc.gov/resource/sn85052003/1925-06-19/ed-1/?sp=2&st=image&r=-0.003,0.772,0.407,0.212,0
 Credit: 'Tombstone,' statewide team
 [Photograph of a woman wearing eyeglasses and a dark dress]
 MRS. MARY E. SMITH
@@ -178,6 +182,7 @@ Date: 1925-06-19
 Place: Perry County, Kentucky
 Source: The Hazard Herald (Hazard, Ky.), June 19, 1925, page 2
 Link: https://www.loc.gov/resource/sn85052003/1925-06-19/ed-1/?sp=2&st=image&r=0.508,0.291,0.702,0.364,0
+Photo: https://www.loc.gov/resource/sn85052003/1925-06-19/ed-1/?sp=2&st=image&r=0.508,0.291,0.702,0.364,0
 Credit: 'Tombstone,' statewide team
 [Photograph of a man in a suit and patterned tie]
 Vote For
@@ -192,6 +197,7 @@ Date: 1925-06-19
 Place: Perry County, Kentucky
 Source: The Hazard Herald (Hazard, Ky.), June 19, 1925, page 2
 Link: https://www.loc.gov/resource/sn85052003/1925-06-19/ed-1/?sp=2&st=image&r=0.538,0.749,0.702,0.364,0
+Photo: https://www.loc.gov/resource/sn85052003/1925-06-19/ed-1/?sp=2&st=image&r=0.523,0.755,0.674,0.35,0
 Credit: 'Tombstone,' statewide team
 PRICE NAPIER
 Candidate for Jailor
@@ -203,3 +209,21 @@ If nominated and elected I will give to my County four years of honest, sober an
 I earnestly solicit your vote and influence.
 PRICE NAPIER.
 ---
+Title: Candidates Who Are Advertising in the Herald, June 1925
+Category: Candidates and Elections
+Date: 1925-06-19
+Place: Perry County, Kentucky
+Source: The Hazard Herald (Hazard, Ky.), June 19, 1925, page 2
+Link: https://www.loc.gov/resource/sn85052003/1925-06-19/ed-1/?sp=2&st=image&r=0.196,0.084,0.489,0.254,0
+Credit: 'Tombstone,' statewide team
+CANDIDATES WHO ARE ADVERTISING IN THE HERALD
+COUNTY JUDGE: James Stacy; Robt. N. Begley; Manon Cornett; J. G. Campbell; Dr. M. E. Combs; J. A. Smith; Elmer E. Dixon
+COUNTY ATTORNEY: Sewell Combs; Wm. Ernest Faulkner
+COUNTY COURT CLERK: Bud Eversole; W. B. (Bill) Combs; Sherman H. Campbell; Mrs. Ella Hopkins
+SHERIFF: Van B. Combs; William Cornett; Justus S. Begley; A. B. (Bige) Combs; Richmond Combs; R. C. (Red Bob) Combs; Jake Fields
+JAILOR: Troy P. Combs; Goodloe Combs; W. C. Barton; Price Napier; S. C. (Doug) Vermillion; Mrs. Mary E. Smith
+MAGISTRATE, DISTRICT 4: John D. Fields; J. D. Caldwell; George M. Lawson
+MAGISTRATE, DISTRICT 5: W. V. Riggs; Frank Duncan; W. D. Sumner
+TAX COMMISSIONER: Farmer A. Johnson; Killus Combs
+CONSTABLE, DISTRICT 4: T. J. Wilder
+MAYOR OF HAZARD: Cash Eversole; J. H. Hammons
