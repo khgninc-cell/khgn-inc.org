@@ -121,6 +121,7 @@
       "#town-crier .tc-toc .tc-cat,#town-crier .tc-toc a span.tc-cat{display:inline-block;font-size:13px;padding:2px 10px;margin:4px 0 0;color:#F3E9D2;background:#3A2C20}",
       "#town-crier .tc-place{font-size:17px;font-weight:700;color:#7A3A1E;margin:0 0 2px}",
       "#town-crier .tc-src{font-size:15.5px;color:#5E5242;font-style:italic;margin:0 0 14px}",
+      "#town-crier .tc-note{background:#F4EEDF;border-left:5px solid #7A2A1E;padding:10px 14px;margin:12px 0;font-size:16px;color:#2B2419;font-family:Arial,Helvetica,sans-serif}",
       "#town-crier a.tc-photo{color:#7A2A1E;font-weight:700;text-decoration:underline;text-underline-offset:3px}",
       "#town-crier p.tc-p{font-size:19px;line-height:1.7;margin:0 0 10px;color:#221A12}",
       "#town-crier mark{background:#F6D57A;color:#221A12;padding:0 2px;border-radius:3px;scroll-margin-top:140px;scroll-margin-bottom:140px}",
@@ -341,6 +342,8 @@
         if (/^https?:\/\//i.test(a.photo) && /^\[photograph/i.test(p)) {
           var pp = el("p", "tc-p"), pa = el("a", "tc-photo", p + " \u2014 see the photograph"); pa.href = a.photo; pa.target = "_blank"; pa.rel = "noopener"; pp.appendChild(pa); body.appendChild(pp); return;
         }
+        var kn = p.match(/^\[KHGN(?:, Inc\.)? note:\s*([\s\S]*?)\]?$/i);
+        if (kn) { var np = el("p", "tc-note"); var nb = el("strong", "", "KHGN, Inc. note: "); np.appendChild(nb); np.appendChild(document.createTextNode(kn[1])); body.appendChild(np); return; }
         body.appendChild(hl(el("p", "tc-p"), p));
       });
       if (a.credit) { body.appendChild(creditLine(a.credit)); }
