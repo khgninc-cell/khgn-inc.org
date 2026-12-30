@@ -1,0 +1,69 @@
+# Jackson County, stories from OTHER newspapers. Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Faces and Places | Sports and Recreation | Mining and Industry | Miscellaneous
+# Date is the issue date, written year-month-day, like 1921-05-05.
+Title: Herd News, May 1921
+Category: Community Letters
+Date: 1921-05-05
+Place: Herd, Jackson County, Kentucky
+Source: The Citizen (Berea, Ky.), May 5, 1921, page 2
+Link: https://www.loc.gov/resource/sn85052076/1921-05-05/ed-1/?sp=2&r=0.023,0.191,0.316,0.164,0
+Credit: 'Tombstone,' statewide team
+JACKSON COUNTY
+Herd
+Herd, May 4.—Misses Jewell, Hazel and Opal McGeorge, Maggie and Alta Wyrick and Icy Farmer all of this place attended singing at Maulden last Sunday—Messrs. Thessie Flanery and Vester Smith attended singing at Union Sunday.—Mr. and Mrs. C. N. Shepherd and two children, Opal and Oscar, of Olin spent last Saturday night and Sunday with Mrs. Shepherd's parents, Mr. and Mrs. Stephen Farmer. — Mr. and Mrs. Dexter Welch of Welchburg spent last Sunday with Mr. and Mrs. Charlie Farmer.—Mr. and Mrs. Bige Anderson of Tyner spent last Saturday night with Mr. and Mrs. H. D. Farmer.—Mr. and Mrs. H. D. Farmer spent last Thursday and Friday night with Mr. and Mrs. Riley Simpson of Tyner.—R. H. Farmer has moved to Elias and Lige Raleigh has moved to the place vacated by Mr. Farmer.—Mr. and Mrs. M. P. Simpson of Elias spent from Friday until Sunday with relatives at this place.—Mrs. A. S. Frost spent last Thursday with Mrs. Mary Farmer.—Mrs. Lena Simpson and children, Bonnie and Earl, spent last Tuesday with Mrs. Belle Farmer.—Misses Maggie and Alta Wyrick and Jewell McGeorge took dinner with Icy Farmer last Sunday.—Mr. and Mrs. Minor Gordon and son, Ray, and Mrs. Martha Smith spent last Sunday with relatives at Chadwell.—Miss Icy Farmer attended the commencement at Annville last Tuesday.—E. B. Flanery has been helping make the new road to Bond today.—Mrs. Ethel McGeorge and daughter, Jewell, made a flying trip to Gray Hawk today.—Miss Ruby Davidson of Maulden.—spent last Saturday afternoon with Miss Icy Farmer.—Herman Simpson of Chadwell was visiting relatives at this place last week.
+---
+Title: Kerby Knob News, May 1921
+Category: Community Letters
+Date: 1921-05-05
+Place: Kerby Knob, Jackson County, Kentucky
+Source: The Citizen (Berea, Ky.), May 5, 1921, page 2
+Link: https://www.loc.gov/resource/sn85052076/1921-05-05/ed-1/?sp=2&r=0.03,0.695,0.425,0.22,0
+Credit: 'Tombstone,' statewide team
+Kerby Knob
+Kerby Knob, May 2.—The little daughter of Mr. and Mrs. M. J. Smith is seriously ill with erysipelas. She was taken to the Berea College hospital Friday for treatment.—Radie Johnson and Sallie Powell, who have been in school at McKee since October, came home Friday, the school being closed.—Vertie Johnson, who is in school at Danville writes she will be at home May 24.—Mr. and Mrs. Zach Thomas made a business trip to McKee Friday.—Mrs. Grace Benge is working in M. J. Smith's store this week.—Doss Williams and children and Mrs. Suda Williams visited at the home of Mr. and Mrs. Joe Carpenter Sunday.—Mr. and Mrs. J. W. Richardson of Panola recently visited the latter's parents, Mr. and Mrs. J. D. Hatfield.
+---
+Title: Wind Cave News, May 1921
+Category: Community Letters
+Date: 1921-05-05
+Place: Wind Cave, Jackson County, Kentucky
+Source: The Citizen (Berea, Ky.), May 5, 1921, page 2
+Link: https://www.loc.gov/resource/sn85052076/1921-05-05/ed-1/?sp=2&r=0.024,0.916,0.425,0.22,0
+Credit: 'Tombstone,' statewide team
+Wind Cave
+Wind Cave, April 29.—The fruit is all killed in this part.—Mrs. Delilah Lakes has been visiting her children on Wind Cave the last few days.—Walter Lakes has been very ill the last week, as a horse kicked him on the leg last Sunday. He is improving nicely.—Several from this place attended church at New Zion last Sunday; all report a nice time and a good meeting.—Mrs. Flora Judd has been very ill, but she is better and working in the store again.—Mrs. Perlina and Lou Povett were at Wind Cave shopping yesterday.—E. P. Lakes and Charley Lakes have been gone to Garrard county the last few days.—Andy Lakes is clearing a large new ground this spring.—Mr. and Mrs. G. B. Isaacs, Sr., were visiting their daughter last Saturday night, Mrs. Lottie Lakes.—Mrs. Anis Lakes was the guest of Mrs. Leonah Tyro last Sunday.—Mrs. Dutch Freeman is on Wind Cave for a few days. Hence Fox had a working last week.—Will Isaacs and Bige Spurlock were thru this vicinity this week canvassing.—Frank Jones of Berea was thru this vicinity yesterday selling dry goods.—J. S. Lakes is very busy planting corn today.
+---
+Title: Nathanton News, May 1921
+Category: Community Letters
+Date: 1921-05-05
+Place: Nathanton, Jackson County, Kentucky
+Source: The Citizen (Berea, Ky.), May 5, 1921, page 2
+Link: https://www.loc.gov/resource/sn85052076/1921-05-05/ed-1/?sp=2&r=0.178,0.409,0.354,0.184,0
+Credit: 'Tombstone,' statewide team
+Nathanton
+Nathanton, April 28. — Singing school is progresing [sic, progressing] very nively [sic, nicely] at "Old Union."—People have begun to plant corn in this vicinity.—Born to Mr. and Mrs. Eva Burns, a fine boy, named Levi.—Miss Ibby Clark has returned home from her daughter, Mrs. Lizzie Dulaney, Jackson, Ky., where she has spent the winter very pleasantly, she says.—Willie Baldwin and Birdie Marcum were married at the home of the bride Friday.—T. D. Caudill, Jr., has recently purchased an Aberdeen Angus bull from the A. D. Bradshaw herd, Danville, Ky.—D. C. Evans has been suffering with stomach trouble for several weeks, but is improving now.
+---
+Title: McKee News, May 1921
+Category: Community Letters; Schools and Learning
+Date: 1921-05-05
+Place: McKee, Jackson County, Kentucky
+Source: The Citizen (Berea, Ky.), May 5, 1921, page 2
+Link: https://www.loc.gov/resource/sn85052076/1921-05-05/ed-1/?sp=2&r=0.276,0.316,0.425,0.22,0
+Credit: 'Tombstone,' statewide team
+JACKSON COUNTY
+McKee
+McKee, May 4.—Born to Mrs. Hugh Harrison, April 23, a fine girl.—Mrs. Richard Glenn, who has been sick for some time, is no better.—Hugh Collier is visiting friends at Big Hill for a few days.—Supt. H. F. Minter is in Richmond this week attending a meeting of the county superintendents.—School at McKee closed Thursday evening with a nice program. Five students received their diplomas from the eighth grade—Lucille Fowler, Martha Baker, Margaret Neely, Lola Abney and Luther Neely.—Dr. Ingham from New York preached the baccalaureate sermon last Monday night. He also preached to a large crowd Sunday night.—Miss Viola Pas from Wisconsin and Miss Vermeer from Iowa, teachers of McKee Academy, will leave for their homes tomorrow. It is with a feeling of regret that the people of McKee see them leave, as they were splendid teachers and took an active part in church and Sunday-school work.—They made many friends while in McKee.—Miss Whitenack, matron of the girl's dormitory, will leave for her home in New York for a short vacation. She will return and resume her duties as before. We are glad to have Miss Whitenack back with us again.—Mrs. Ida Abney from Big Hill attended the commencement exercises at the Academy Thursday night.—A. W. Baker made a business trip to Irvine and Whitesburg last week.
+[KHGN note: McKee Academy is a fond memory for many Jackson County families. This note comes from local knowledge, not from the 1921 newspaper.]
+---
+Title: Gray Hawk News, May 1921
+Category: Community Letters; Courts and Crime
+Date: 1921-05-05
+Place: Gray Hawk, Jackson County, Kentucky
+Source: The Citizen (Berea, Ky.), May 5, 1921, page 2
+Link: https://www.loc.gov/resource/sn85052076/1921-05-05/ed-1/?sp=2&r=0.246,0.729,0.51,0.265,0
+Credit: 'Tombstone,' statewide team
+Gray Hawk
+Gray Hawk, May 2.—There is a hundred dollar reward for Walter Field being delivered to the jailor at McKee, Jackson county, Ky., for the killing of Dewey Tincher at Green Hall, Jackson county, Ky., in March.—J. B. Bingham and Miss Berie Tincher attended the commencement at Annville and report a fine time. Miss Lola Bingham was promoted to the tenth grade from Annville Institute. Our school closed the 26th with one of the best programs we have ever had at Gray Hawk, with a lot of visitors from New York and other parts.—Mrs. Jane Begley is very poorly at this writing.—Born to Mr. and Mrs. Boyd Farmer, a fine girl, Dr. Godbey the attending physician. Mother and baby doing fine.—Dr. Bingham of New York preached to a large crowd at Gray Hawk Sunday. We are glad to have such an able speaker visit us. We also had a solo by Miss Bruce, which added greatly to the service.
