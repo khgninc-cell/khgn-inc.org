@@ -228,6 +228,10 @@ textarea{min-height:220px;line-height:1.5}
   <div class="field"><label for="f-more">Where it continues <span class="opt">(only if the story runs on)</span></label>
     <input type="text" id="f-more">
     <p class="hint">If the story runs down the column or onto another page, send only the zoomed link to the start. If you read it in pieces, start each new piece with the last line of the piece before it, so nothing is missed. Here, just say where it continues, such as "next column" or "continued on page 4."</p></div>
+  <div class="field"><label for="f-photo">Photo link <span class="opt">(only if the story has a photograph)</span></label>
+    <input type="url" id="f-photo" placeholder="https://www.loc.gov/resource/...">
+    <p class="hint">If the story has a printed photograph, zoom in until the photo fills the screen, then copy the web address from your browser and paste it here. Readers will be able to click straight to the picture. In your transcription, describe the photo in square brackets, such as [Photograph of a man in a suit and tie]. If it is too dark to make out, write [Photograph, too dark to make out in this copy].</p>
+    <p class="warn" id="w-photo" role="alert"></p></div>
   <div class="field"><label for="f-pen">Pen name <span class="opt">(optional)</span></label>
     <input type="text" id="f-pen">
     <p class="hint">The name you would like for credit. Leave it blank for no credit.</p></div>
@@ -303,6 +307,14 @@ textarea{min-height:220px;line-height:1.5}
     w.textContent = msg; w.classList.toggle("show", !!msg); return !msg || /^https:\/\/www\.loc\.gov\//.test(v);
   }
   $("f-date").addEventListener("change", checkDate); $("f-link").addEventListener("input", checkLink);
+  function checkPhoto() {
+    var v = $("f-photo").value.trim(), w = $("w-photo"), msg = "";
+    if (v && !/^https:\/\/www\.loc\.gov\//.test(v)) { msg = "This link isn't from the Library of Congress. Please zoom in on the photo there and copy the web address from your browser."; }
+    else if (v && /[?&]clip=/.test(v)) { msg = "This looks like a scissors Clip link. Please zoom in on the photo instead, and copy the web address from your browser."; }
+    else if (v && !/[?&]r=/.test(v)) { msg = "This link may open the whole page. Please zoom in on the photo, then copy the web address again."; }
+    w.textContent = msg; w.classList.toggle("show", !!msg);
+  }
+  $("f-photo").addEventListener("input", checkPhoto);
 
   function build() {
     var w = $("w-all"), miss = [], d = parts();
@@ -327,6 +339,7 @@ textarea{min-height:220px;line-height:1.5}
     L.push("Source: " + paper + ", " + MONTHS[d.m - 1] + " " + d.d + ", " + d.y + ", page " + $("f-page").value);
     L.push("Link: " + $("f-link").value.trim());
     if ($("f-more").value.trim()) { L.push("Continues: " + $("f-more").value.trim()); }
+    if ($("f-photo").value.trim()) { L.push("Photo: " + $("f-photo").value.trim()); }
     L.push("Credit: " + ($("f-pen").value.trim() ? "'" + $("f-pen").value.trim() + "'" : "(none)"));
     var head = $("f-nohead").checked ? "" : $("f-headline").value.trim();
     if (head) { L.push(head); }
@@ -338,7 +351,7 @@ textarea{min-height:220px;line-height:1.5}
     $("out-count").textContent = stories.length ? stories.length + (stories.length === 1 ? " story" : " stories") + " ready to paste." : "No stories added yet.";
   }
   function clearStory() {
-    ["f-headline", "f-title", "f-place", "f-link", "f-more", "f-text"].forEach(function (id) { $(id).value = ""; });
+    ["f-headline", "f-title", "f-place", "f-link", "f-more", "f-photo", "f-text"].forEach(function (id) { $(id).value = ""; });
     $("f-nohead").checked = false; $("f-headline").disabled = false; c1.value = ""; c2.value = ""; titleEdited = false;
     $("w-link").classList.remove("show");
   }
