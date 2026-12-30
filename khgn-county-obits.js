@@ -406,7 +406,7 @@
       }
       body.appendChild(hl(el("h3"), a.title));
       if (a.place) { body.appendChild(hl(el("p", "tc-place"), a.place)); }
-      if (a.source) { body.appendChild(el("p", "tc-src", "From the " + a.source)); }
+      if (a.source) { body.appendChild(el("p", "tc-src", (/^the /i.test(a.source) ? "From " : "From the ") + a.source)); }
       a.paras.forEach(function (p) { body.appendChild(hl(el("p", "tc-p"), p)); });
       if (a.credit) { body.appendChild(creditLine(a.credit)); }
       var links = el("div", "tc-links");
