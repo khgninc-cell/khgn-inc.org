@@ -1,0 +1,16 @@
+# Perry County, stories from OTHER newspapers. Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Faces and Places | Sports and Recreation | Mining and Industry | Miscellaneous
+# Date is the issue date, written year-month-day, like 1904-03-26.
+Title: Prominent Citizen Killed by Lightning: Cam Baker, March 1904
+Category: Obituaries and Deaths
+Date: 1904-03-26
+Place: Hazard, Perry County, Kentucky
+Source: The Evening Bulletin (Maysville, Ky.), March 26, 1904, page 1
+Link: https://www.loc.gov/resource/sn87060190/1904-03-26/ed-1/?sp=1&r=0.218,1.136,0.225,0.117,0
+Credit: 'Tombstone,' statewide team
+Prominent Citizen Killed by Lightning
+Jackson, Ky., March 26.—It is reported here from Hazard that Cam Baker, a prominent citizen of Perry county, was struck and instantly killed by lightning while standing under a tree near the Presbyterian church in Hazard.
