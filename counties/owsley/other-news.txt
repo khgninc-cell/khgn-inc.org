@@ -1,0 +1,38 @@
+# Owsley County, stories from OTHER newspapers. Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Faces and Places | Sports and Recreation | Mining and Industry | Miscellaneous
+# Date is the issue date, written year-month-day, like 1915-07-22.
+Title: Scoville News, July 1915
+Category: Community Letters
+Date: 1915-07-22
+Place: Scoville, Owsley County, Kentucky
+Source: The Citizen (Berea, Ky.), July 22, 1915, page 8
+Link: https://www.loc.gov/resource/sn85052076/1915-07-22/ed-1/?sp=8&r=0.192,0.885,0.335,0.174,0
+Credit: 'Tombstone,' statewide team
+OWSLEY COUNTY
+Scoville
+Scoville, July 17.—Wet weather still continues.—The Buck Creek Graded School begins Monday, July 19, with Mr. and Mrs. W. A Adams and Miss Story as teachers.—The Rev. Mr. Watson of Booneville has been preaching at the Buck Creek Graded School House this week, each night. We are glad to have Brother Watson with us.—Farmers in this vicinity are about through harvesting their oats.—The canning factory was in operation one day last week. They canned beans and apples.—Clayton Rowland began his school at Pine Grove, last Monday.
+---
+Title: Earnestville News, July 1915
+Category: Community Letters; Obituaries and Deaths
+Date: 1915-07-22
+Place: Earnestville, Owsley County, Kentucky
+Source: The Citizen (Berea, Ky.), July 22, 1915, page 8
+Link: https://www.loc.gov/resource/sn85052076/1915-07-22/ed-1/?sp=8&r=0.19,1.061,0.335,0.174,0
+Credit: 'Tombstone,' statewide team
+Earnestville
+Earnestville, July 19.—Farmers are having quite a lot of trouble in saving their oat crop through this rainy weather. We have had so much rain for the last two months that the farmers haven't got to half work their corn. It is feared that the corn crop will be greatly damaged by not getting the proper cultivation. But all vegetable crops are the best that's been for many years.—There was an excursion run yesterday from Ida May to Natural Bridge. A good many people from this neighborhood went.—There were born to Mrs. Luther Creech of this place, yesterday, twin boy babies, which were dead. They will be buried today in one coffin. We extend our deepest sympathies to the bereaved parents.
+[KHGN note: This letter begins at the bottom of one column and continues at the top of the next.]
+---
+Title: Conkling News, July 1915
+Category: Community Letters
+Date: 1915-07-22
+Place: Conkling, Owsley County, Kentucky
+Source: The Citizen (Berea, Ky.), July 22, 1915, page 8
+Link: https://www.loc.gov/resource/sn85052076/1915-07-22/ed-1/?sp=8&r=0.304,0.125,0.403,0.209,0
+Credit: 'Tombstone,' statewide team
+Conkling
+Conkling, July 17.—Dr. A. M. Glass was called to see Kash McCollum, who is thought to have typhoid fever.—There was speaking at Wilson's stroe [sic, store], Friday, by Matt Dixon, C. W. Napier and R. B. Roberts, candidates for Commonwealth's Attorney.—Eld. J. N. Culton of Richmond was called to Flat Lick, Friday to assist Eld. J. W. Anderson in the ordination of deacons, William Isaacs and W. B. Metcalfe, who were chosen at a previous meeting.—We have had the hottest weather of the season the past week.—Eld. J. N. Culton will preach at Macedonia, Monday and Tuesday, July 19th and 20th.—Born on July 11th to Mr. and Mrs. Oscar Peters, a son. His name is Oakley.—Success to The Citizen.

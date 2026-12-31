@@ -1,0 +1,27 @@
+# Estill County, stories from OTHER newspapers. Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Faces and Places | Sports and Recreation | Mining and Industry | Miscellaneous
+# Date is the issue date, written year-month-day, like 1915-07-22.
+Title: Witt News, July 1915
+Category: Community Letters
+Date: 1915-07-22
+Place: Witt, Estill County, Kentucky
+Source: The Citizen (Berea, Ky.), July 22, 1915, page 8
+Link: https://www.loc.gov/resource/sn85052076/1915-07-22/ed-1/?sp=8&r=0.212,0.469,0.233,0.121,0
+Credit: 'Tombstone,' statewide team
+ESTILL COUNTY
+Witt
+Witt, July 19.—The heavy rains have done considerable damage to the farmers in this section. They have lost a great deal of their corn, wheat and oats.—Mr. and Mrs. Brutus Gum are being visited by her sister, Miss Edith Webber and neice [sic, niece], Miss Fay Poland, of Glencoe.—Miss Edna McGeorge and brother, Dan, attended church at Crooked Creek, Sunday.
+---
+Title: Locust Branch News, July 1915
+Category: Community Letters
+Date: 1915-07-22
+Place: Locust Branch, Estill County, Kentucky
+Source: The Citizen (Berea, Ky.), July 22, 1915, page 8
+Link: https://www.loc.gov/resource/sn85052076/1915-07-22/ed-1/?sp=8&r=0.215,0.593,0.233,0.121,0
+Credit: 'Tombstone,' statewide team
+Locust Branch
+Locust Branch, July 17.—The heaviest rain that has fallen in this vicinity fell last Monday afternoon. The creek and branches were the largest they have been for years. The creek overflowed the corn fields and done considerabie [sic, considerable] damage to the growing crops, fences and bridges.—Mrs. Crate Roberson and four children of Franklin, O., are visiting her daughter, Mrs. Susie Bicknell and mother and father at this place for a few weeks.—The Berea Extension wagon passed through this place last Thursday evening. They stopped at the Beaver Pond Church and represented Berea College. There was a big crowd out to hear the music and see the pictures. Everybody enjoyed it.—Euen Wells was bitten by a copperhead snake last week. He was throwing down hay from the barn and was bitten thru the hand, but is improving slowly. Bob Wells left last Thursday for Hamilton, O.—School began here last Monday. Herbert Richardson is the teacher.—McKinley Coyle began his school at the Bicknell Schoolhouse July 11.
