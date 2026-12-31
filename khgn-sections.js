@@ -38,7 +38,14 @@
       ".khgn-train p{margin:0 0 12px;color:#EDE0C8}" +
       ".khgn-train a{display:inline-block;margin:4px 10px 4px 0;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none;background:#D4AF6A;color:#1C140F}" +
       ".khgn-train a.ghost{background:transparent;color:#F6D57A;border:2px solid #D4AF6A}" +
-      ".khgn-train a:focus-visible{outline:4px solid #F6D57A;outline-offset:3px}";
+      ".khgn-train a:focus-visible{outline:4px solid #F6D57A;outline-offset:3px}" +
+      ".khgn-jump{display:none;align-items:center;justify-content:center;width:100%;min-height:56px;margin:0 0 14px;padding:12px 18px;border-radius:10px;background:#D4AF6A;color:#1C140F;font:800 20px 'Public Sans',Arial,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}" +
+      "#town-crier article{scroll-margin-top:84px}" +
+      ".khgn-jump:hover{background:#E0BE7E}.khgn-jump:focus-visible{outline:4px solid #F6D57A;outline-offset:3px}" +
+      "@media (max-width:640px){.khgn-jump{display:flex}" +
+      ".khgn-sections.is-crier{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
+      ".khgn-sections.is-crier li{display:flex}" +
+      ".khgn-sections.is-crier a,.khgn-sections.is-crier button{width:100%;min-height:48px;padding:8px 10px;font-size:16px;justify-content:center;text-align:center;line-height:1.25}}";
     document.head.appendChild(css);
     var nav = document.createElement("nav"); nav.setAttribute("aria-label", "KHGN sections");
     var ul = document.createElement("ul"); ul.className = "khgn-sections"; nav.appendChild(ul);
@@ -123,6 +130,26 @@
     var after = here === "crier" ? document.querySelector(".tc-masthead") : null;
     after = after || document.querySelector("p.legal") || document.querySelector("h1");
     if (after) { after.parentNode.insertBefore(nav, after.nextSibling); }
+    if (here === "crier") {
+      ul.classList.add("is-crier");
+      /* phones: a "Read the stories" button right under the masthead, and the Facebook buttons moved below the stories */
+      var jump = document.createElement("a"); jump.className = "khgn-jump"; jump.href = "#town-crier"; jump.textContent = "Read the stories \u2193"; jump.hidden = true;
+      nav.parentNode.insertBefore(jump, nav);
+      jump.addEventListener("click", function (e) {
+        var first = null, arts = document.querySelectorAll("#town-crier article");
+        for (var i = 0; i < arts.length; i++) { if (arts[i].offsetParent) { first = arts[i]; break; } }
+        if (first) { e.preventDefault(); first.scrollIntoView({ behavior: "smooth", block: "start" }); try { first.setAttribute("tabindex", "-1"); first.focus({ preventScroll: true }); } catch (x) {} }
+      });
+      var tries = 0, t = setInterval(function () {
+        var tc = document.getElementById("town-crier"), n = tc ? tc.querySelectorAll("article").length : 0;
+        if (n || ++tries > 50) {
+          clearInterval(t);
+          if (n) { jump.textContent = "Read the stories (" + n + ") \u2193"; jump.hidden = false; jump.removeAttribute("hidden"); }
+          var fb = document.querySelector("body > .tabs");
+          if (fb && tc && tc.parentNode === fb.parentNode) { tc.parentNode.insertBefore(fb, tc.nextSibling); }
+        }
+      }, 200);
+    }
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();
