@@ -87,7 +87,7 @@
 "metcalfe":["about.txt"],
 "monroe":["about.txt"],
 "montgomery":["about.txt", "newspapers.txt"],
-"morgan":["about.txt", "issues.txt", "newspapers.txt", "other-news.txt", "photos.txt"],
+"morgan":["about.txt", "issues.txt", "news.txt", "newspapers.txt", "other-news.txt", "photos.txt"],
 "muhlenberg":["about.txt", "newspapers.txt"],
 "nelson":["about.txt"],
 "nicholas":["about.txt"],
