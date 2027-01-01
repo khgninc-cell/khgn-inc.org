@@ -59,7 +59,7 @@
 "johnson":["about.txt", "photos.txt"],
 "kenton":["about.txt", "other-news.txt"],
 "kentucky":["about.txt", "news.txt", "other-news.txt"],
-"knott":["about.txt"],
+"knott":["about.txt", "other-news.txt"],
 "knox":["about.txt", "guide.txt", "issues.txt", "maps.txt", "news.txt", "newspapers.txt", "obituaries.txt", "other-news.txt", "photos.txt", "ticker.txt"],
 "larue":["about.txt"],
 "laurel":["about.txt", "other-news.txt", "photos.txt"],

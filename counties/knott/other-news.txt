@@ -1,0 +1,23 @@
+# Knott County, stories from OTHER newspapers. Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Faces and Places | Sports and Recreation | Mining and Industry | Miscellaneous
+# Date is the issue date, written year-month-day, like 1926-09-16.
+Title: Pinetop News, September 1926
+Category: Community Letters; Engagements and Marriages
+Date: 1926-09-16
+Place: Pinetop
+Source: The Mountain Eagle (Whitesburg, Ky.), September 16, 1926, page 1
+Link: https://www.loc.gov/resource/sn83025555/1926-09-16/ed-1/?sp=1&r=0.479,0.909,0.627,0.326,0
+Credit: 'Tombstone,' statewide team
+Pinetop
+Alex Vance, 49, led to the altar Mrs. Martha Sturgill, widow of David Sturgill Sherman Hall 18, took Miss Cora Bentley 17, for better or worse. The bride is a daughter of Jeff Bentley, late of Letcher county.
+Mmorial [sic, Memorial] services for Mrs. R. A. Richardson at Colson were well attended.
+Farmers are busy foddering and report large corn crops.
+The beech mast is the haviest [sic, heaviest] ever known and it looks like a heavy chestnut crop.
+Irvine Sturgill, traveling man, is suffering from pneumonia fever at his home here.
+Mr. and Mrs. Millard Seals welcomed a new daughter into their home.
+The infant daughter of Ewens Richardson was buried at Colson last Thursday.
+Well, great old Knott county will be boasting good roads in the near future and we welcome them.
