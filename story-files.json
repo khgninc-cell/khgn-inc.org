@@ -66,7 +66,7 @@
 "lawrence":["about.txt", "news.txt", "newspapers.txt"],
 "lee":["about.txt", "other-news.txt"],
 "leslie":["about.txt", "other-news.txt"],
-"letcher":["about.txt", "newspapers.txt", "other-news.txt"],
+"letcher":["about.txt", "news.txt", "newspapers.txt", "other-news.txt"],
 "lewis":["about.txt", "newspapers.txt"],
 "lincoln":["about.txt", "newspapers.txt"],
 "livingston":["about.txt"],
