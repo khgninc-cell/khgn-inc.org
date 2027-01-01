@@ -78,10 +78,21 @@
     return items;
   }
 
+  function hasFile(name) {
+    /* /story-files.json lists each county folder's files; skip ones that are not there */
+    var m = location.pathname.match(/\/counties\/([a-z0-9-]+)\//i);
+    if (!m || /\//.test(name)) { return Promise.resolve(true); }
+    if (!window.__khgnFiles) { window.__khgnFiles = fetch("/story-files.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+    var slug = m[1].toLowerCase();
+    return window.__khgnFiles.then(function (f) { return !(f && f.counties && f.counties[slug]) || f.counties[slug].indexOf(name) >= 0; });
+  }
   function load(url) {
-    return fetch(url, { cache: "no-cache" }).then(function (r) {
-      return r.ok ? r.text() : "";
-    }).catch(function () { return ""; });
+    return hasFile(url).then(function (ok) {
+      if (!ok) { return ""; }
+      return fetch(url, { cache: "no-cache" }).then(function (r) {
+        return r.ok ? r.text() : "";
+      }).catch(function () { return ""; });
+    });
   }
 
   var shell = null;

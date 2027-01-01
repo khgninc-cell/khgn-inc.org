@@ -67,6 +67,16 @@
    Old links to a hub's Town Crier (#issue=..., #town-crier, #tc-...,
    #cat=...) open the same place on counties/<county>/town-crier.html.
    ================================================================== */
+/* shared: which files a county folder has (see /story-files.json) */
+var khgnHasFile = window.khgnHasFile || function (name) {
+    /* /story-files.json lists which files each county folder has, so pages skip files that are not there (fewer "Not Found" errors). If the list cannot be read, every file is tried as before. */
+    var m = location.pathname.match(/\/counties\/([a-z0-9-]+)\//i);
+    if (!m || /\//.test(name)) { return Promise.resolve(true); }
+    if (!window.__khgnFiles) { window.__khgnFiles = fetch("/story-files.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+    var slug = m[1].toLowerCase();
+    return window.__khgnFiles.then(function (f) { return !(f && f.counties && f.counties[slug]) || f.counties[slug].indexOf(name) >= 0; });
+  };
+window.khgnHasFile = khgnHasFile;
 (function () {
   var m = location.pathname.match(/^\/counties\/([a-z0-9-]+)\/(index\.html)?$/i);
   if (!m) { return; }
@@ -87,7 +97,7 @@
   function slug(t) { return "tc-" + t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function getText(url) {
-    return fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; });
+    return khgnHasFile(url).then(function (ok) { return ok ? fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }) : ""; });
   }
 
   function normPaper(n) { return (n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -854,7 +864,7 @@
   }
 
   function visible(node) { return node && !node.hidden && node.offsetParent !== null; }
-  function getText(url) { return fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }); }
+  function getText(url) { return khgnHasFile(url).then(function (ok) { return ok ? fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }) : ""; }); }
 
   function countyInfo() {
     var county = document.body.getAttribute("data-county-ticker") || "this county";
@@ -1765,7 +1775,7 @@
     window.KHGN_PHOTOS = true;
     /* the statewide hub uses only the Library of Congress photo search, so it does not look for a photos.txt */
     if (document.body.hasAttribute("data-statewide")) { window.KHGN_PHOTOS_TEXT = ""; return; }
-    fetch("photos.txt", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; })
+    (typeof khgnHasFile === "function" ? khgnHasFile("photos.txt") : Promise.resolve(true)).then(function (ok) { return ok ? fetch("photos.txt", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }) : ""; })
       .then(function (t) { window.KHGN_PHOTOS_TEXT = t || ""; var p = parse(t); if (p.length) { build(p); } });
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }

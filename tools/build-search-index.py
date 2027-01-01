@@ -140,6 +140,14 @@ def main():
     open(p, 'w', encoding='utf-8').write(s)
     print('stories and obituaries:', len(recs), '| kept facts and photos:', len(keep), '| editions with stories:', len([k for k in counts if k != 'kentucky']))
     print('sitemap pages:', build_sitemap())
+    # which .txt files each county folder has, so pages skip files that are not there
+    files = {}
+    for d in sorted(os.listdir('counties')):
+        if os.path.isdir(os.path.join('counties', d)):
+            files[d] = sorted(f for f in os.listdir(os.path.join('counties', d)) if f.endswith('.txt'))
+    with open('story-files.json', 'w', encoding='utf-8') as f:
+        f.write('{"counties":{\n' + ',\n'.join(json.dumps(k) + ':' + json.dumps(v) for k, v in files.items()) + '\n}}\n')
+    print('story-files.json counties:', len(files))
     for sl, (cn, n) in sorted(counts.items()): print('  ', cn, n)
 
 if __name__ == '__main__': main()

@@ -48,6 +48,7 @@ button{font:inherit;font-weight:800;font-size:20px;min-height:54px;padding:12px 
 .rec mark{background:#F3D98B;color:var(--ink);padding:0 2px;border-radius:3px;}
 .rec .links a{display:inline-block;margin:4px 18px 0 0;}
 .small{font-size:15.5px;color:#5E5242;}
+.letters-q{border:2px solid #B08D57;border-radius:10px;padding:12px 16px;margin:0 0 16px;background:rgba(0,0,0,.03)}.letters-q p{margin:0 0 8px}.lq-links{display:flex;flex-wrap:wrap;gap:8px}.lq-links a{display:inline-block;padding:10px 14px;border-radius:8px;background:#2B211A;color:#F6D57A;font-weight:700;text-decoration:none}.lq-links a:hover{background:#4A392A}
 </style>
 </head>
 <body class="page-search">
@@ -65,6 +66,15 @@ button{font:inherit;font-weight:800;font-size:20px;min-height:54px;padding:12px 
 <section aria-labelledby="form-h">
   <h2 id="form-h">Search</h2>
   <p><b>Type a surname.</b> Everything else is optional. You can also search by a keyword alone, such as a town or a church.</p>
+  <div class="letters-q">
+    <p><b>Look inside the community letters.</b> Births, deaths and weddings are often tucked inside the neighborhood letters. These buttons search the letters for a word:</p>
+    <p class="lq-links">
+      <a href="?type=Community%20Letters&amp;keyword=born" data-kw="born">Births (&ldquo;born&rdquo;)</a>
+      <a href="?type=Community%20Letters&amp;keyword=died" data-kw="died">Deaths (&ldquo;died&rdquo;)</a>
+      <a href="?type=Community%20Letters&amp;keyword=married" data-kw="married">Marriages (&ldquo;married&rdquo;)</a>
+      <a href="?type=Community%20Letters&amp;keyword=visit" data-kw="visit">Visitors (&ldquo;visit&rdquo;)</a>
+    </p>
+  </div>
   <form id="f" role="search" novalidate>
     <div class="grid">
       <div class="field">
@@ -207,7 +217,8 @@ button{font:inherit;font-weight:800;font-size:20px;min-height:54px;padding:12px 
         ranges = hits;
       }
       if (kw) {
-        var i = text.toLowerCase().indexOf(kw.toLowerCase());
+        /* match at the start of a word, so "died" does not find "studied" */
+        var km = new RegExp((/^\w/.test(kw) ? "\\b" : "") + reEsc(kw), "i").exec(text), i = km ? km.index : -1;
         if (i === -1) { return; }
         if (!ranges.length) { ranges = [[i, i + kw.length]]; }
       }
@@ -272,6 +283,18 @@ button{font:inherit;font-weight:800;font-size:20px;min-height:54px;padding:12px 
   }
 
   form.addEventListener("submit", function (e) { e.preventDefault(); search(); });
+  /* letter buttons keep the county you picked, if any */
+  document.querySelectorAll(".lq-links a").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var q = new URLSearchParams(); q.set("type", "Community Letters"); q.set("keyword", a.getAttribute("data-kw"));
+      var c = new URLSearchParams(location.search).get("county") || $("county").value; if (c) { q.set("county", c); }
+      history.replaceState(null, "", "?" + q.toString());
+      ["surname", "given"].forEach(function (k) { $(k).value = ""; });
+      $("keyword").value = a.getAttribute("data-kw"); $("type").value = "Community Letters"; if (c) { $("county").value = c; }
+      search(); if (sec && sec.scrollIntoView) { sec.scrollIntoView({ behavior: "smooth" }); }
+    });
+  });
   $("clear").addEventListener("click", function () { form.reset(); out.innerHTML = ""; sec.hidden = true; history.replaceState(null, "", location.pathname); $("surname").focus(); });
 
   fetch("/search-index.json").then(function (r) { return r.json(); }).then(function (d) {

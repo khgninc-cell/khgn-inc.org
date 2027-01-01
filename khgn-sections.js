@@ -82,6 +82,14 @@
       var h = "<h2>Categories</h2><p>Show only the stories of one kind.</p>";
       list.forEach(function (c) { h += '<a class="ghost" href="#cat=' + encodeURIComponent(c.name) + '" data-cat="' + c.name.replace(/"/g, "&quot;") + '">' + c.name + " (" + c.count + ")</a>"; });
       h += '<p style="margin-top:12px"><a href="#" data-cat="">Show all stories</a></p>';
+      if (list.some(function (c) { return c.name === "Community Letters"; })) {
+        var sq = "/search.html?county=" + encodeURIComponent(slug) + "&type=Community%20Letters&keyword=";
+        h += '<p style="margin-top:12px">Mentioned in the community letters:</p>' +
+          '<a class="ghost" href="' + sq + 'born">Births (\u201cborn\u201d)</a>' +
+          '<a class="ghost" href="' + sq + 'died">Deaths (\u201cdied\u201d)</a>' +
+          '<a class="ghost" href="' + sq + 'married">Marriages (\u201cmarried\u201d)</a>' +
+          '<a class="ghost" href="' + sq + 'visit">Visitors (\u201cvisit\u201d)</a>';
+      }
       cp.innerHTML = h;
     }
     function setC(o) { if (!cp) { return; } if (o) { fillCats(); setOpen(false); setG(false); } cp.hidden = !o; cb.setAttribute("aria-expanded", o ? "true" : "false"); }

@@ -15,8 +15,16 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } return e; }
   function slug(t) { return "tc-" + t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function khgnHasFile(name) {
+    /* /story-files.json lists which files each county folder has, so pages skip files that are not there (fewer "Not Found" errors). If the list cannot be read, every file is tried as before. */
+    var m = location.pathname.match(/\/counties\/([a-z0-9-]+)\//i);
+    if (!m || /\//.test(name)) { return Promise.resolve(true); }
+    if (!window.__khgnFiles) { window.__khgnFiles = fetch("/story-files.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+    var slug = m[1].toLowerCase();
+    return window.__khgnFiles.then(function (f) { return !(f && f.counties && f.counties[slug]) || f.counties[slug].indexOf(name) >= 0; });
+  }
   function getText(url) {
-    return fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; });
+    return khgnHasFile(url).then(function (ok) { return ok ? fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }) : ""; });
   }
 
   function normPaper(n) { return (n || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, " ").trim(); }
