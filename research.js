@@ -272,7 +272,7 @@
     function link(parent, href, text) { var a = document.createElement("a"); a.href = href; a.target = "_blank"; a.rel = "noopener"; a.textContent = text; parent.appendChild(a); return a; }
     function url(words, y1, y2) {
       var w = String(words || "").replace(/[^\w\s'.-]/g, " ").trim().split(/\s+/).filter(Boolean);
-      return "https://www.loc.gov/maps/?q=kentucky" + (w.length ? "+" + w.map(encodeURIComponent).join("+") : "") + "&dates=" + y1 + "/" + y2;
+      return "https://www.loc.gov/search/?fa=original-format:map&q=kentucky" + (w.length ? "+" + w.map(encodeURIComponent).join("+") : "") + "&dates=" + y1 + "/" + y2;
     }
     add("h3", "", "Kentucky Maps");
     add("p", "", "The Library of Congress holds hundreds of old maps of Kentucky. They can show which county a place belonged to before newer counties were formed, which post office a family used, and how the railroads reached a town. Choose a kind of map below. Each opens the Library's maps from 1926 and earlier.");
@@ -289,6 +289,9 @@
       link(li2, /^https:/.test(g[1]) ? g[1] : url(g[1], g[2], g[3]), g[0]).setAttribute("aria-label", g[0] + " (opens loc.gov in a new tab)");
       li2.appendChild(document.createTextNode(": " + g[4]));
     });
+    var rm = add("p"); rm.appendChild(document.createTextNode("Looking for county road maps from the 1930s on, with churches, schools and cemeteries? "));
+    var rma = document.createElement("a"); rma.href = "#roadmaps"; rma.textContent = "Open the Old County Road Maps guide"; rma.addEventListener("click", function (e) { var b = [].slice.call(document.querySelectorAll("button")).filter(function (x) { return x.textContent.trim() === "Old County Road Maps"; })[0]; if (b) { e.preventDefault(); b.click(); } }); rm.appendChild(rma);
+    rm.appendChild(document.createTextNode(" (Kentucky Transportation Cabinet)."));
     var f = add("form", "kc-ns"); f.setAttribute("role", "search"); f.setAttribute("aria-label", "Search Kentucky maps");
     var l = add("label", "", "Search maps by a county, town, river, or other word", f); l.setAttribute("for", "kc-km-words");
     var inp = add("input", "", "", f); inp.type = "text"; inp.id = "kc-km-words"; inp.autocomplete = "off"; inp.value = kmState.words;
