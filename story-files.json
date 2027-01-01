@@ -69,7 +69,7 @@
 "letcher":["about.txt", "news.txt", "newspapers.txt", "other-news.txt"],
 "lewis":["about.txt", "newspapers.txt"],
 "lincoln":["about.txt", "newspapers.txt"],
-"livingston":["about.txt"],
+"livingston":["about.txt", "other-news.txt"],
 "logan":["about.txt"],
 "lyon":["about.txt"],
 "madison":["about.txt", "news.txt", "newspapers.txt", "other-news.txt", "ticker.txt"],
