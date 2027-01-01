@@ -569,11 +569,23 @@
       if (mc) { var cn = decodeURIComponent(mc[1]); setTimeout(function () { showCategory(cn, true); }, 50); return true; }
       return false;
     }
-    if (!fromHash(true) && location.hash && /^#(town-crier|tc-)/.test(location.hash)) {
-      var target = document.getElementById(location.hash.slice(1));
-      if (target) { target.scrollIntoView(); }
+    if (!fromHash(true) && location.hash) {
+      /* #town-crier, #tc-..., or a story's own id (the county ticker links to the newest stories) */
+      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target && (/^#(town-crier|tc-)/.test(location.hash) || target.tagName === "ARTICLE")) { setTimeout(function () { target.scrollIntoView(); }, 60); }
     }
     window.addEventListener("hashchange", function () { fromHash(true); });
+
+    /* a standing ask for volunteers, on every county edition */
+    if (!document.body.hasAttribute("data-statewide") && !document.getElementById("tc-vol")) {
+      var cn = document.body.getAttribute("data-county-ticker") || "this county";
+      var vol = el("p", "tc-vol"); vol.id = "tc-vol";
+      vol.appendChild(document.createTextNode("Help find and share more of " + cn + "\u2019s old news. "));
+      var va = el("a", "", "Ask about volunteering"); va.href = "/volunteer-form.html"; vol.appendChild(va);
+      vol.appendChild(document.createTextNode("."));
+      var vs = el("style"); vs.textContent = "#tc-vol{margin:22px 0 18px;padding:12px 16px;border:2px dashed #B08D57;border-radius:10px;font-size:18px;line-height:1.5;color:#EDE0C8}#tc-vol a{font-weight:700;color:#F6D57A}";
+      document.head.appendChild(vs); wrap.appendChild(vol);
+    }
 
     /* share the issue list with the county ticker */
     window.KHGN_ISSUES = issueOrder.map(function (k) { var is = issues[k]; return { key: k, paper: is.paper, date: is.date, label: niceDate(is.date), count: is.count, browse: is.links ? is.links.browse : "" }; });

@@ -650,6 +650,12 @@ window.khgnHasFile = khgnHasFile;
     }
     window.addEventListener("hashchange", function () { fromHash(true); });
 
+    /* share the 3 newest stories (by newspaper date) with the county ticker */
+    var dated = arts.map(function (a, i) { return { title: a.title, id: a.id, date: /^\d{4}-\d{2}-\d{2}/.test(a.date) ? a.date.slice(0, 10) : "", i: i }; });
+    dated.sort(function (x, y) { return x.date < y.date ? 1 : x.date > y.date ? -1 : y.i - x.i; });
+    window.KHGN_STORIES = dated.slice(0, 3);
+    try { document.dispatchEvent(new CustomEvent("khgn:stories", { detail: window.KHGN_STORIES })); } catch (e) {}
+
     /* share the issue list with the county ticker */
     window.KHGN_ISSUES = issueOrder.map(function (k) { var is = issues[k]; return { key: k, paper: is.paper, date: is.date, label: niceDate(is.date), count: is.count, browse: is.links ? is.links.browse : "" }; });
     try { document.dispatchEvent(new CustomEvent("khgn:issues", { detail: window.KHGN_ISSUES })); } catch (e) {}
@@ -666,7 +672,42 @@ window.khgnHasFile = khgnHasFile;
       var others = parseNews(r[2]); others.forEach(function (a) { a.other = true; });
       var arts = parseNews(r[0]).concat(others), obits = parseObits(r[1]), extra = parseIssues(r[3]);
       if (arts.length || obits.length || extra.length) { build(arts, obits, extra); }
+      if (!arts.length && !sw) { noStories(); }
     });
+  }
+
+  /* A county with no Town Crier stories yet: tell the ticker, and show a box asking for volunteers.
+     It goes away by itself once the county has its first story. */
+  function noStories() {
+    window.KHGN_STORIES = [];
+    try { document.dispatchEvent(new CustomEvent("khgn:stories", { detail: [] })); } catch (e) {}
+    if (document.getElementById("khgn-nostories")) { return; }
+    var cn = document.body.getAttribute("data-county-ticker") || "this county";
+    var st = el("style"); st.textContent = [
+      "#khgn-nostories{max-width:1100px;margin:18px auto;box-sizing:border-box;background:#1C140F;color:#EDE0C8;border:2px solid #D4AF6A;border-radius:12px;padding:16px 20px;font-size:18px;line-height:1.55}",
+      "#khgn-nostories h2{font-family:'Rye',Georgia,serif;font-weight:400;color:#D4AF6A;font-size:26px;margin:0 0 6px}",
+      "#khgn-nostories p{margin:0 0 12px;color:#EDE0C8}",
+      "#khgn-nostories .ns-btns{display:flex;flex-wrap:wrap;gap:10px}",
+      "#khgn-nostories .ns-btns a{display:inline-block;background:#D4AF6A;color:#1C140F;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:8px;font-size:18px}",
+      "#khgn-nostories .ns-btns a:focus-visible,#khgn-nostories .ns-btns a:hover{background:#F6D57A;outline:3px solid #FFF6E6}",
+      "@media (max-width:640px){#khgn-nostories{margin:14px 10px}#khgn-nostories .ns-btns a{flex:1 1 100%;text-align:center}}"
+    ].join("\n"); document.head.appendChild(st);
+    var box = el("section"); box.id = "khgn-nostories"; box.setAttribute("aria-labelledby", "khgn-nostories-h");
+    var h = el("h2", "", "No stories yet for " + cn); h.id = "khgn-nostories-h"; box.appendChild(h);
+    box.appendChild(el("p", "", "The Town Crier needs volunteers to transcribe this county\u2019s newspapers that are at least 100 years old. It\u2019s free, and training is provided."));
+    var bt = el("div", "ns-btns");
+    [["Ask about volunteering", "/volunteer-form.html"], ["How to write for the Town Crier", "/writing-for-the-town-crier.html"], ["Start the Tipple Trial", "/tipple-trial.html"]].forEach(function (x) {
+      var a = el("a", "", x[0]); a.href = x[1]; bt.appendChild(a);
+    });
+    box.appendChild(bt);
+    var tries = 0;
+    (function place() {
+      var front = document.querySelector(".kc-front") || document.querySelector(".kc-jump");
+      if (front && front.parentNode) { front.parentNode.insertBefore(box, front.nextSibling); return; }
+      if (++tries < 25) { setTimeout(place, 200); return; }
+      var note = document.querySelector("body > .small-note");
+      if (note) { note.parentNode.insertBefore(box, note); } else { document.body.appendChild(box); }
+    })();
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();

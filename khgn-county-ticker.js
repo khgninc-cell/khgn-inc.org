@@ -155,7 +155,33 @@
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(setSpeed); }
   }
 
-  function build(items, labelText, titleText) {
+  /* Newest stories and the volunteer ask (county hubs only, not the statewide hub).
+     With stories: the 3 newest first, then the usual items, then Volunteers Wanted.
+     With none yet: Volunteers Wanted first, then the usual items. */
+  var base = null, stories = null;
+  var statewide = document.body && document.body.hasAttribute("data-statewide");
+  function countyName() { var h = document.querySelector("[data-county-ticker]"); return (h && h.getAttribute("data-county-ticker")) || "this county"; }
+  function build(items, labelText, titleText) { base = { items: items, labelText: labelText, titleText: titleText }; compose(); }
+  function compose() {
+    if (!base) { return; }
+    var items = base.items.slice(), title = base.titleText, cn = countyName();
+    if (!statewide && stories) {
+      if (stories.length) {
+        var news = stories.map(function (st) { return { label: "New Story", text: st.title, href: "town-crier.html#" + encodeURIComponent(st.id) }; });
+        items = news.concat(items);
+        items.push({ label: "Volunteers Wanted", text: "Help find and share more of " + cn + "\u2019s old news. Ask about volunteering.", href: "/volunteer-form.html" });
+        title = title || fileTitle || "Read the Old Newspapers";
+      } else {
+        items.unshift({ label: "Volunteers Wanted", text: cn + " has no Town Crier stories yet. Help bring its old newspapers to life.", href: "/volunteer-form.html" });
+      }
+    }
+    var old = document.querySelector(".kt-bar"); if (old && old.parentNode && old !== shell) { old.parentNode.removeChild(old); }
+    draw(items, base.labelText, title);
+  }
+  function takeStories(list) { stories = list || []; compose(); }
+  document.addEventListener("khgn:stories", function (e) { takeStories(e.detail); });
+
+  function draw(items, labelText, titleText) {
     var nav = document.querySelector(".site-nav");
     if (shell && shell.parentNode) { shell.parentNode.removeChild(shell); }
     if (!nav || !items.length || document.querySelector(".kt-bar")) { return; }
@@ -228,6 +254,7 @@
 
   function init() {
     shell = makeShell();
+    if (window.KHGN_STORIES) { stories = window.KHGN_STORIES; }
     var holder = document.querySelector("[data-county-ticker]");
     var countyLabel = holder ? holder.getAttribute("data-county-ticker") : "";
     var countyFile = holder ? (holder.getAttribute("data-ticker-src") || "ticker.txt") : "";
