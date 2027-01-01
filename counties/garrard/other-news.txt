@@ -1,0 +1,18 @@
+# Garrard County, stories from OTHER newspapers. Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Faces and Places | Sports and Recreation | Mining and Industry | Miscellaneous
+# Date is the issue date, written year-month-day, like 1915-07-22.
+Title: Wallaceton News, July 1915
+Category: Community Letters
+Date: 1915-07-22
+Place: Wallaceton, Garrard County, Kentucky
+Source: The Citizen (Berea, Ky.), July 22, 1915, page 8
+Link: https://www.loc.gov/resource/sn85052076/1915-07-22/ed-1/?sp=8&r=0.64,1.05,0.29,0.151,0
+Credit: 'Tombstone,' statewide team
+GARRARD COUNTY
+Wallaceton
+Wallaceton, July 18.—O. L. Gabbard was very sick last week but is better now.—Mrs. Mollie Flanery of Illinois, who was called to see her sister, Mrs. Clay Brewer, of Island City, Owsley County, who is dangerously ill, stopped off here for a few days with her parents, Mr. and Mrs. Robert Peters, on her return home.—Henry Wylie of Willow Grove, Ill., is visiting friends and relatives here this week.—Mr. and Mrs. C. C. Blanton were called to Wallaceton, Sunday, on account of the illness of their daughter, Mrs. O. L. Gabbard.—Mrs. Addie Gentry was called to Jackson County last week on account of the sickness and death of her son, Leslie Bowlen's child.—Addie Guenn and children visited her parents, Mr. and Mrs. Reube Baker, at Preachersville, last week.—Robert Elliot and his cousin, Versie Willson, of Berea, entertained a number of their friends at the home of their grandparents, Mr. and Mrs. C. H. Baker, last Saturday night. Ice cream and cake were served as refreshments. All report a splendid time.—Our school begins today, July 19th, with Miss Mary Bowlen as teacher. We wish her much success throughout the school.
+[KHGN note: This letter begins in one column and continues at the top of the next.]
