@@ -1903,3 +1903,15 @@ window.khgnHasFile = khgnHasFile;
 
 /* Section tabs (County Hub / The Town Crier / Community / Search Records / Training) */
 (function () { if (document.querySelector('script[src="/khgn-sections.js"]')) { return; } var s = document.createElement("script"); s.src = "/khgn-sections.js"; s.defer = true; document.head.appendChild(s); })();
+
+/* ==================================================================
+   KHGN, Inc. — Load the hub "shelves" (khgn-hub-shelves.js) on the
+   120 county hub pages (not the statewide hub, not Town Crier pages).
+   ================================================================== */
+(function () {
+  if (!/^\/counties\/[a-z0-9-]+\/(index\.html)?$/i.test(location.pathname)) { return; }
+  if (!document.body || document.body.hasAttribute("data-statewide") || window.KHGN_SHELVES_LOADER) { return; }
+  window.KHGN_SHELVES_LOADER = true;
+  var s = document.createElement("script"); s.src = "/khgn-hub-shelves.js"; s.defer = true;
+  document.body.appendChild(s);
+})();
