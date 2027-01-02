@@ -88,7 +88,7 @@
 "monroe":["about.txt"],
 "montgomery":["about.txt", "newspapers.txt"],
 "morgan":["about.txt", "issues.txt", "news.txt", "newspapers.txt", "other-news.txt", "photos.txt"],
-"muhlenberg":["about.txt", "newspapers.txt"],
+"muhlenberg":["about.txt", "news.txt", "newspapers.txt"],
 "nelson":["about.txt"],
 "nicholas":["about.txt"],
 "ohio":["about.txt", "newspapers.txt"],
