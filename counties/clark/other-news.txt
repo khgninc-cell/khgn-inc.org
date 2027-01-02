@@ -1,0 +1,19 @@
+# Clark County, stories from OTHER newspapers. Same format as news.txt.
+# Articles are separated by a line of three dashes ---
+# Transcribed from the original. PROOFREAD word by word against the clipping before uploading.
+# Categories (use one, or two separated by ";"): Local News | Community Letters | Business and Advertisements |
+#   Candidates and Elections | Obituaries and Deaths | Engagements and Marriages | Births | Courts and Crime | Feuds | Churches |
+#   Schools and Learning | Military | Visitors | Lodges and Fraternal Orders | Faces and Places | Sports and Recreation | Mining and Industry | Miscellaneous
+# Date is the issue date, written year-month-day, like 1903-05-17.
+Title: Judge J. M. Benton, of Winchester, May 1903
+Category: Faces and Places; Courts and Crime
+Date: 1903-05-17
+Source: The Courier-Journal (Louisville, Ky.), May 17, 1903, Section 6, page 34
+Link: https://www.loc.gov/resource/sn83045188/1903-05-17/ed-1/?sp=34&r=0.811,0.358,0.304,0.158,0
+Photo: https://www.loc.gov/resource/sn83045188/1903-05-17/ed-1/?sp=34&r=0.811,0.358,0.304,0.158,0
+Place: Winchester
+Credit: 'Tombstone,' statewide team
+[Photograph of a bearded man with a mustache, wearing a dark suit and a bow tie]
+JUDGE J. M. BENTON,
+Of Winchester.
+[KHGN note: This portrait was printed on the same page as portraits of judges and others from Jackson, Breathitt County.]

@@ -23,7 +23,7 @@
 "carter":["about.txt"],
 "casey":["about.txt"],
 "christian":["about.txt", "newspapers.txt"],
-"clark":["about.txt", "newspapers.txt"],
+"clark":["about.txt", "newspapers.txt", "other-news.txt"],
 "clay":["about.txt", "other-news.txt"],
 "clinton":["about.txt"],
 "crittenden":["about.txt", "guide.txt", "issues.txt", "maps.txt", "news.txt", "newspapers.txt"],
